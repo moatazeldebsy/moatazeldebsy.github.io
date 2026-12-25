@@ -11,10 +11,12 @@ const experiences = [
     location: "Berlin",
     type: "Leadership",
     highlights: [
-      "Leading two platform teams (~10 engineers) focused on developer productivity and operational excellence",
-      "Designed and delivered an Internal Developer Platform (IDP) with self-service infrastructure",
-      "Reduced deployment lead time and defect rates by ~30% through CI/CD automation and golden paths",
-      "Led adoption of AI developer tools (GitHub Copilot) across engineering teams",
+      "Leading two platform teams of about 10 engineers across Germany and France, including hiring, coaching and performance",
+      "Leading engineering enablement and operational excellence work that supports about 25 engineering teams",
+      "Building self-service tools for engineering teams",
+      "Modernised CI/CD with golden paths and quality gates for more consistent delivery",
+      "Led adoption of GitHub Copilot and Claude Code, with a focus on safe usage and governance",
+      "Led incident management and cross-team response, with follow-up on root causes",
     ],
     skills: ["Kubernetes", "Terraform", "Backstage", "GitHub Actions", "AI Tools"],
   },
@@ -42,7 +44,7 @@ const experiences = [
     highlights: [
       "Led mobile quality engineering for Android and iOS apps serving millions of daily users",
       "Built and scaled automation frameworks (Espresso, XCUITest, Appium)",
-      "Integrated automated suites into CI/CD, reducing production defects by ~30%",
+      "Integrated automated testing, monitoring and quality feedback into CI/CD to improve release reliability",
     ],
     skills: ["Android", "iOS", "Espresso", "XCUITest", "Appium"],
   },
@@ -58,6 +60,21 @@ const experiences = [
       "Integrated testing into Kubernetes-based CI environments",
     ],
     skills: ["Kubernetes", "REST APIs", "Test Automation", "CI/CD"],
+  },
+  {
+    period: "2006 – 2016",
+    year: "2006",
+    title: "Earlier career in software development and testing",
+    company: "Integrant, Cequens, Salis IT Services and others",
+    location: "",
+    type: "Engineering",
+    highlights: [
+      "Automation Test Lead at Integrant",
+      "Test Lead / Scrum Master and Senior Test Engineer at Cequens",
+      "Senior Agile Test Engineer at Salis IT Services",
+      "Senior Software Developer at Smart IT, Web Developer at RAY-IT, Solution Developer at ITEC and Programming Instructor at YAT",
+    ],
+    skills: ["Test Automation", "Agile", "Software Development"],
   },
 ];
 
@@ -98,7 +115,7 @@ function TimelineCard({
       style={{ animationDelay: `${0.2 + index * 0.15}s` }}
     >
       {/* Left content or spacer */}
-      <div className={`hidden md:block ${isLeft ? "" : "order-1"}`}>
+      <div className="hidden md:block">
         {isLeft ? (
           <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} alignRight />
         ) : (
@@ -166,10 +183,12 @@ function CardContent({
           <Building2 className="w-3.5 h-3.5 text-accent/70" />
           {exp.company}
         </span>
-        <span className="flex items-center gap-1">
-          <MapPin className="w-3.5 h-3.5 text-accent/70" />
-          {exp.location}
-        </span>
+        {exp.location && (
+          <span className="flex items-center gap-1">
+            <MapPin className="w-3.5 h-3.5 text-accent/70" />
+            {exp.location}
+          </span>
+        )}
       </div>
 
       {/* Expand toggle */}

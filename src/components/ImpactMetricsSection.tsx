@@ -1,24 +1,24 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import { TrendingUp, Bug, Users, Rocket } from "lucide-react";
+import { CalendarDays, Network, Users, Rocket } from "lucide-react";
 
 const metrics = [
   {
-    icon: TrendingUp,
-    value: "~30%",
-    label: "Faster deployments",
-    detail: "Through CI/CD automation and golden paths at Aviv Group",
-  },
-  {
-    icon: Bug,
-    value: "~30%",
-    label: "Fewer production defects",
-    detail: "By integrating automated quality suites into delivery pipelines",
+    icon: Network,
+    value: "~25",
+    label: "Engineering teams supported",
+    detail: "Through enablement and operational excellence work at Aviv Group",
   },
   {
     icon: Users,
     value: "~10",
     label: "Engineers led",
-    detail: "Across two platform teams focused on DevEx and productivity",
+    detail: "In two platform teams across Germany and France",
+  },
+  {
+    icon: CalendarDays,
+    value: "15+",
+    label: "Years in software engineering",
+    detail: "From software development and testing to engineering leadership",
   },
   {
     icon: Rocket,

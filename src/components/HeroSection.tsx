@@ -36,8 +36,8 @@ export default function HeroSection() {
             </p>
 
             <p className="text-base text-hero-muted leading-relaxed max-w-xl mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.38s" }}>
-              At Aviv Group I lead two platform teams of about 10 engineers. We built an Internal Developer Platform and
-              cut deployment lead time and defects by about 30%. Before that, I worked at Bitrise, Delivery Hero and Zalando.
+              At Aviv Group I lead two platform teams of about 10 engineers. We build self-service tools, and our work
+              supports about 25 engineering teams. Before that, I worked at Bitrise, Delivery Hero and Zalando.
             </p>
 
             <p className="inline-flex items-center gap-3 mb-8 px-4 py-2.5 rounded-xl border border-green-500/30 bg-green-500/10 text-sm font-medium text-green-800 dark:text-green-400 opacity-0 animate-fade-up" style={{ animationDelay: "0.45s" }}>

@@ -24,12 +24,20 @@ export default function ContactSection() {
             Let's build something great together
           </h2>
           <p
-            className={`text-hero-muted leading-relaxed mb-10 ${
+            className={`text-hero-muted leading-relaxed mb-4 ${
               isVisible ? "animate-fade-up" : "opacity-0"
             }`}
             style={{ animationDelay: "0.2s" }}
           >
             I'm open to Engineering Manager and Head of Platform Engineering roles in Platform Engineering, Developer Experience, Quality Engineering, and SRE. Based in Berlin, open to remote — I usually reply within 24 hours.
+          </p>
+          <p
+            className={`text-hero-muted text-sm leading-relaxed mb-10 ${
+              isVisible ? "animate-fade-up" : "opacity-0"
+            }`}
+            style={{ animationDelay: "0.25s" }}
+          >
+            EU citizen, no work permit needed · English C1 · German B1 · Arabic native
           </p>
 
           <div
