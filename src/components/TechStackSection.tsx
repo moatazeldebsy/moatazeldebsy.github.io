@@ -1,4 +1,5 @@
 import awsLogo from "@/assets/aws-logo.svg";
+import mobilewrightLogo from "@/assets/mobilewright-logo.webp";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const categories = [
@@ -28,10 +29,10 @@ const categories = [
   {
     label: "Testing & Quality",
     tools: [
-      { name: "Cypress", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cypressio/cypressio-original.svg" },
       { name: "Playwright", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" },
       { name: "Selenium", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" },
       { name: "Appium", logo: "https://cdn.simpleicons.org/appium" },
+      { name: "Mobilewright", logo: mobilewrightLogo },
       { name: "Espresso", emoji: "☕" },
       { name: "XCUITest", emoji: "🍎" },
     ],
@@ -43,13 +44,11 @@ const categories = [
       { name: "Prometheus", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg" },
       { name: "Datadog", logo: "https://cdn.simpleicons.org/datadog" },
       { name: "PagerDuty", logo: "https://cdn.simpleicons.org/pagerduty" },
-      { name: "Opsgenie", logo: "https://cdn.simpleicons.org/opsgenie" },
     ],
   },
   {
     label: "Security & Policy",
     tools: [
-      { name: "Snyk", logo: "https://res.cloudinary.com/snyk/image/upload/v1537345891/press-kit/brand/avatar-transparent.png" },
       { name: "SonarCloud", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg" },
       { name: "Kyverno", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/kyverno/icon/color/kyverno-icon-color.svg" },
       { name: "OPA / Gatekeeper", emoji: "🛡️" },
