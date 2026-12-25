@@ -62,7 +62,7 @@ export default function CertificationsSection() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="certifications" className="py-24 md:py-32 section-padding bg-muted/30">
+    <section id="certifications" className="py-12 md:py-16 section-padding bg-background">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <p
           className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${
@@ -80,7 +80,7 @@ export default function CertificationsSection() {
           Certifications
         </h2>
         <p
-          className={`text-muted-foreground max-w-2xl mb-12 leading-relaxed ${
+          className={`text-muted-foreground max-w-2xl mb-8 leading-relaxed ${
             isVisible ? "animate-fade-up" : "opacity-0"
           }`}
           style={{ animationDelay: "0.15s" }}

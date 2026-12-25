@@ -88,7 +88,7 @@ const careerSteps = [
 /** The career in four steps. Draws once: left to right, or top to bottom on phones. */
 function CareerPath({ isVisible }: { isVisible: boolean }) {
   return (
-    <ol className="grid md:grid-cols-4 mb-16 md:mb-20">
+    <ol className="grid md:grid-cols-4 mb-10 md:mb-12">
       {careerSteps.map((step, i) => (
         <li key={step.year} className="relative pl-8 pb-6 last:pb-0 md:pl-0 md:pb-0 md:pt-8 md:pr-4">
           {i < careerSteps.length - 1 && (
@@ -284,9 +284,9 @@ export default function ExperienceSection() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (
-    <section id="experience" className="py-24 md:py-32 section-padding bg-section-alt">
+    <section id="experience" className="py-12 md:py-16 section-padding bg-section-alt">
       <div className="max-w-5xl mx-auto" ref={ref}>
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <p
             className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${
               isVisible ? "animate-fade-up" : "opacity-0"

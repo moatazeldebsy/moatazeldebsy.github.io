@@ -171,11 +171,11 @@ export default function TechStackSection() {
   const reveal = isVisible ? "animate-fade-up" : "opacity-0";
 
   return (
-    <section id="techstack" className="py-24 md:py-32 section-padding bg-secondary/30">
+    <section id="techstack" className="py-12 md:py-16 section-padding bg-background">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <p className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${reveal}`}>Tech Stack</p>
         <h2
-          className={`text-3xl md:text-4xl font-bold text-foreground mb-12 leading-tight ${reveal}`}
+          className={`text-3xl md:text-4xl font-bold text-foreground mb-8 leading-tight ${reveal}`}
           style={{ animationDelay: "0.1s" }}
         >
           What I use to get there

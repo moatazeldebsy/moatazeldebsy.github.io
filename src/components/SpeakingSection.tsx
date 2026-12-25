@@ -113,7 +113,7 @@ export default function SpeakingSection() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="speaking" className="py-24 md:py-32 section-padding bg-background">
+    <section id="speaking" className="py-12 md:py-16 section-padding bg-section-alt">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <p
           className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${
@@ -123,7 +123,7 @@ export default function SpeakingSection() {
           Thought Leadership
         </p>
         <h2
-          className={`text-3xl md:text-4xl font-bold text-foreground mb-16 leading-tight ${
+          className={`text-3xl md:text-4xl font-bold text-foreground mb-8 leading-tight ${
             isVisible ? "animate-fade-up" : "opacity-0"
           }`}
           style={{ animationDelay: "0.1s" }}
@@ -131,7 +131,7 @@ export default function SpeakingSection() {
           Speaking, writing & credentials
         </h2>
 
-        <div className="space-y-16">
+        <div className="space-y-12">
           {/* Talks */}
           <div
             className={`${isVisible ? "animate-fade-up" : "opacity-0"}`}

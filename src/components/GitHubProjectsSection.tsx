@@ -105,7 +105,7 @@ export default function GitHubProjectsSection() {
   }, [filters]);
 
   return (
-    <section id="projects" className="py-24 md:py-32 section-padding bg-background">
+    <section id="projects" className="py-12 md:py-16 section-padding bg-background">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <p
           className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${
@@ -134,7 +134,7 @@ export default function GitHubProjectsSection() {
 
         {/* Project in Progress */}
         <div
-          className={`mb-12 ${isVisible ? "animate-fade-up" : "opacity-0"}`}
+          className={`mb-8 ${isVisible ? "animate-fade-up" : "opacity-0"}`}
           style={{ animationDelay: "0.18s" }}
         >
           <div className="flex items-center gap-2 mb-4">

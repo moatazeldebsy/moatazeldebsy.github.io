@@ -148,3 +148,8 @@
     mask-composite: intersect;
   }
 }
+
+/* Links to a section stop below the fixed menu. */
+html {
+  scroll-padding-top: 2rem;
+}

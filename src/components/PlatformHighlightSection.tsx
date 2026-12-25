@@ -9,7 +9,7 @@ const highlights = [
 
 export default function PlatformHighlightSection() {
   return (
-    <section id="platform" className="py-16 md:py-24 px-4 sm:px-6 bg-section-alt">
+    <section id="platform" className="py-12 md:py-16 px-4 sm:px-6 bg-section-alt">
       <div className="max-w-5xl mx-auto">
         <div className="rounded-3xl border border-border bg-card p-8 md:p-12 relative overflow-hidden">
           <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
