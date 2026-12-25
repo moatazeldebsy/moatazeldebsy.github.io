@@ -582,7 +582,7 @@ const highlights = [
 
 const facts = [
   { value: "60", label: "templates to start from" },
-  { value: "~15 min", label: "to run it on your laptop" },
+  { value: "15–20 min", label: "to run it on your laptop" },
   { value: "3", label: "AWS availability zones" },
 ];
 
@@ -662,7 +662,7 @@ export default function PlatformOSS() {
           </span>
 
           <h1 className="text-3xl md:text-5xl font-bold text-foreground leading-tight mb-5">
-            An Internal Developer Platform template you can run in 15 minutes
+            An Internal Developer Platform template you can run in about 20 minutes
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
             I built it so teams can ship a new service in hours, not weeks. The developer portal, golden paths, quality
