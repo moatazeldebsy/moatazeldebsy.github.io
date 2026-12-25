@@ -142,6 +142,23 @@ for (const width of [375, 1280]) {
   });
 }
 
+for (const path of ["/100-days/day/42", "/100-days/qa/day/42"]) {
+  test(`${path} ends with a note about the author`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByText("Written by Moataz Eldebsy")).toHaveCount(1);
+  });
+}
+
+test("the platform page keeps its reference material one click away", async ({ page }) => {
+  await page.goto("/platform");
+  const versions = page.locator("details").filter({ hasText: "Tested versions" });
+  await expect(versions.locator(".font-mono").first()).toBeHidden();
+  await versions.locator("summary").click();
+  await expect(versions.locator(".font-mono").first()).toBeVisible();
+  await page.getByRole("button", { name: /^Show all \d+ capabilities/ }).click();
+  await expect(page.getByText("Compliance watcher").first()).toBeVisible();
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();

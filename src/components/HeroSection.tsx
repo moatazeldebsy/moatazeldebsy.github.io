@@ -5,7 +5,7 @@ import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center bg-hero text-hero-foreground overflow-hidden">
+    <section className="relative min-h-screen flex items-center bg-hero text-hero-foreground overflow-hidden section-padding">
       {/* Subtle grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.04]"
@@ -16,7 +16,7 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative max-w-6xl mx-auto section-padding pt-24 pb-24 xl:pt-6 xl:pb-0 w-full">
+      <div className="relative max-w-6xl mx-auto pt-24 pb-24 xl:pt-6 xl:pb-0 w-full">
         <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-16">
           {/* Text content */}
           <div className="flex-1">

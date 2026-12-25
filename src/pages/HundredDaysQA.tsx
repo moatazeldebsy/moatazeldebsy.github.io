@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, FlaskConical } from "lucide-react";
 import { Accordion } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
+import { TaughtBy } from "@/components/AuthorNote";
 import PhaseSection from "@/components/hundred-days/PhaseSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
@@ -35,6 +36,7 @@ export default function HundredDaysQA() {
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-accent">{QA_AVAILABLE_DAYS.length}</span> of 100 days published · 10 Phases · New lessons added regularly
           </p>
+          <TaughtBy />
         </div>
       </section>
 

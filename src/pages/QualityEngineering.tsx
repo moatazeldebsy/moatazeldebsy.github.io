@@ -103,6 +103,12 @@ const pillars = [
   },
 ];
 
+const proof = [
+  { title: "Author", text: "Mobile DevOps Playbook, published by Packt" },
+  { title: "Instructor", text: "4 courses on Test Automation University" },
+  { title: "Practitioner", text: "Quality engineering at Zalando, Delivery Hero and Aviv Group" },
+];
+
 const tools = [
   "Playwright",
   "Mobilewright",
@@ -183,13 +189,14 @@ export default function QualityEngineering() {
               <MessageSquare size={16} /> Talk to me
             </Link>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-            <span>10+ years in Quality Engineering</span>
-            <span className="hidden sm:inline">·</span>
-            <span>Author, Mobile DevOps Playbook</span>
-            <span className="hidden sm:inline">·</span>
-            <span>Quality at platform scale</span>
-          </div>
+          <dl className="grid sm:grid-cols-3 gap-6 pt-8 border-t border-border text-left sm:text-center">
+            {proof.map((item) => (
+              <div key={item.title}>
+                <dt className="text-sm font-semibold text-accent mb-1">{item.title}</dt>
+                <dd className="text-base text-foreground leading-snug">{item.text}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -343,7 +350,7 @@ export default function QualityEngineering() {
               Work with me
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Three ways to bring quality engineering into your team or product.
+              Start with the free 100-day path, or get in touch.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-4">

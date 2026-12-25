@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState, useCallback } from "react";
+import type { ReactNode } from "react";
 import {
   ArrowLeft,
   Star,
@@ -23,10 +24,10 @@ import {
   CheckCircle2,
   Loader2,
   Sparkles,
-  Terminal,
   Globe,
   KeyRound,
   Smartphone,
+  ChevronDown,
   X,
   Maximize2,
 } from "lucide-react";
@@ -570,7 +571,36 @@ function ArchitectureShowcase({ setLightboxSrc }: { setLightboxSrc: (src: string
   );
 }
 
+const highlights = [
+  { icon: Workflow, title: "60 templates", desc: "Create services, infrastructure, tests and mobile apps from the portal." },
+  { icon: GitBranch, title: "Golden paths", desc: "Every service starts with health checks, dashboards, pipelines and previews." },
+  { icon: ShieldCheck, title: "Quality gates", desc: "Bronze, Silver and Gold scorecards show how ready each service is." },
+  { icon: Activity, title: "Observability", desc: "Metrics, logs, traces and DORA metrics are there from the first deploy." },
+  { icon: Cloud, title: "Self-service infrastructure", desc: "Developers request databases, buckets and queues without a ticket." },
+  { icon: Bot, title: "AI agents with approval", desc: "Optional agents help with delivery. A person approves every change they make." },
+];
+
+const facts = [
+  { value: "60", label: "templates to start from" },
+  { value: "~15 min", label: "to run it on your laptop" },
+  { value: "3", label: "AWS availability zones" },
+];
+
+/** Reference material that opens on click. */
+function Fold({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-2xl border border-border bg-card">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold text-foreground hover:text-accent [&::-webkit-details-marker]:hidden">
+        {title}
+        <ChevronDown size={18} className="shrink-0 text-accent transition-transform group-open:rotate-180" aria-hidden="true" />
+      </summary>
+      <div className="px-5 pb-6">{children}</div>
+    </details>
+  );
+}
+
 export default function PlatformOSS() {
+  const [showAllCapabilities, setShowAllCapabilities] = useState(false);
   const [meta, setMeta] = useState<RepoMeta>({ license: null, language: null, lastCommit: null });
   const [lightboxSrc, setLightboxSrc] = useState<string | null>(null);
 
@@ -632,29 +662,22 @@ export default function PlatformOSS() {
           </span>
 
           <h1 className="text-3xl md:text-5xl font-bold text-foreground leading-tight mb-5">
-            A production-ready Internal Developer Platform template
+            An Internal Developer Platform template you can run in 15 minutes
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-            Backstage v1.56.2 developer portal, a golden-path Helm chart, 60 scaffold
-            templates (services, infrastructure, QA, mobile and AI/ML), an AI/ML platform
-            (KAgent + MLflow + 8 MCP servers) with an opt-in Agentic Development
-            Platform, human-in-the-loop agent approvals and Langfuse LLM
-            observability, an Engineering Intelligence dashboard (7-dimension health
-            scoring + 5-level maturity model), a Bronze / Silver / Gold shift-left
-            quality programme, full observability (Prometheus, Grafana, Loki, Tempo,
-            Datadog) with a DORA entity tab, and AWS EKS 1.35 via Terraform across
-            three availability zones — running locally on Kind in ~15 minutes.
+            I built it so teams can ship a new service in hours, not weeks. The developer portal, golden paths, quality
+            gates and observability already work together.
           </p>
 
 
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
-              href={REPO_URL}
+              href={`${DOCS_URL}demo/`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-accent text-accent-foreground font-medium hover:opacity-90 transition-opacity"
             >
-              <Star size={16} /> Star on GitHub
+              <Globe size={16} /> Try the live demo
             </a>
             <a
               href={REPO_URL}
@@ -664,25 +687,21 @@ export default function PlatformOSS() {
             >
               <Github size={16} /> View on GitHub
             </a>
-            <a
-              href={DOCS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent hover:text-accent transition-colors"
-            >
+            <a href={DOCS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2.5 font-medium text-accent hover:underline underline-offset-4">
               <BookOpen size={16} /> Read the docs
-            </a>
-            <a
-              href={`${DOCS_URL}demo/`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent hover:text-accent transition-colors"
-            >
-              <Globe size={16} /> Try the live demo
             </a>
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground border-t border-border pt-6">
+          <dl className="mt-12 grid grid-cols-3 gap-4 border-t border-border pt-8">
+            {facts.map((fact) => (
+              <div key={fact.label} className="flex flex-col-reverse justify-end">
+                <dt className="text-xs sm:text-sm text-muted-foreground">{fact.label}</dt>
+                <dd className="text-2xl md:text-4xl font-bold tracking-tight text-accent">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
             <span className="inline-flex items-center gap-2">
               <ShieldCheck size={14} className="text-accent" /> {meta.license ?? "Loading…"}
             </span>
@@ -734,16 +753,8 @@ export default function PlatformOSS() {
         </div>
       </section>
 
-      {/* Architecture Diagrams — Tabbed Showcase */}
-      <ArchitectureShowcase setLightboxSrc={setLightboxSrc} />
-
-      {/* Product screenshots */}
-      <ScreenshotGallery setLightboxSrc={setLightboxSrc} />
-
-
-
       {/* Problem */}
-      <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
+      <section className="py-16 md:py-20 px-4 sm:px-6">
         <div className="max-w-5xl mx-auto">
           <p className="text-sm font-medium tracking-widest uppercase text-accent mb-3">The Problem</p>
           <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10 max-w-2xl">
@@ -759,31 +770,6 @@ export default function PlatformOSS() {
                   </div>
                   <h3 className="text-base font-semibold text-foreground mb-2">{p.title}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{p.desc}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Capabilities */}
-      <section className="py-16 md:py-20 px-4 sm:px-6">
-        <div className="max-w-6xl mx-auto">
-          <p className="text-sm font-medium tracking-widest uppercase text-accent mb-3">What it gives you</p>
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">A complete platform, batteries included</h2>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {capabilities.map((c) => {
-              const Icon = c.icon;
-              return (
-                <div
-                  key={c.title}
-                  className="rounded-2xl border border-border bg-card p-6 hover:border-accent/40 hover:shadow-lg transition-all duration-300"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
-                    <Icon size={22} className="text-accent" />
-                  </div>
-                  <h3 className="text-base font-semibold text-foreground mb-2">{c.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
                 </div>
               );
             })}
@@ -813,6 +799,47 @@ export default function PlatformOSS() {
         </div>
       </section>
 
+      {/* Capabilities */}
+      <section className="py-16 md:py-20 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <p className="text-sm font-medium tracking-widest uppercase text-accent mb-3">What it gives you</p>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">What works from day one</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {(showAllCapabilities ? capabilities : highlights).map((c) => {
+              const Icon = c.icon;
+              return (
+                <div
+                  key={c.title}
+                  className="rounded-2xl border border-border bg-card p-6 hover:border-accent/40 hover:shadow-lg transition-all duration-300"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+                    <Icon size={22} className="text-accent" />
+                  </div>
+                  <h3 className="text-base font-semibold text-foreground mb-2">{c.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{c.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+          {!showAllCapabilities && (
+            <div className="text-center mt-8">
+              <button
+                onClick={() => setShowAllCapabilities(true)}
+                className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+              >
+                Show all {capabilities.length} capabilities in detail
+              </button>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Architecture Diagrams — Tabbed Showcase */}
+      <ArchitectureShowcase setLightboxSrc={setLightboxSrc} />
+
+      {/* Product screenshots */}
+      <ScreenshotGallery setLightboxSrc={setLightboxSrc} />
+
       {/* Quick Start */}
       <section className="py-16 md:py-20 px-4 sm:px-6">
         <div className="max-w-3xl mx-auto">
@@ -823,99 +850,33 @@ export default function PlatformOSS() {
           </p>
           <CodeBlock code={quickStart} language="bash" />
 
-          <h3 className="text-lg font-semibold text-foreground mt-10 mb-3 flex items-center gap-2">
-            <Sparkles size={18} className="text-accent" /> Optional — AI / ML stack + Agentic Platform (ADP)
-          </h3>
-          <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+          <div className="mt-8 space-y-3">
+            <Fold title="Add the AI and machine learning tools (optional)">
+<p className="text-sm text-muted-foreground mb-4 leading-relaxed">
             Adds KAgent, MLflow and the MCP servers on top of the local cluster, and optionally the
             Agentic Development Platform with its human-in-the-loop approval gate. Requires
             an Anthropic API key in <code className="px-1 py-0.5 rounded bg-secondary/60">local/.env</code>.
           </p>
 
           <CodeBlock code={aiBootstrap} language="bash" />
-
-          <h3 className="text-lg font-semibold text-foreground mt-10 mb-3 flex items-center gap-2">
-            <Cloud size={18} className="text-accent" /> Bootstrap on AWS (EKS)
-          </h3>
-          <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+            </Fold>
+            <Fold title="Deploy it to AWS">
+<p className="text-sm text-muted-foreground mb-4 leading-relaxed">
             Provisions VPC, EKS, ECR, IAM (OIDC + IRSA), RDS, S3 and Secrets Manager via Terraform,
             then deploys all platform components.
           </p>
           <CodeBlock code={awsBootstrap} language="bash" />
-
+            </Fold>
+          </div>
         </div>
       </section>
 
-      {/* Local services */}
+      {/* Technical reference */}
       <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
         <div className="max-w-5xl mx-auto">
-          <div className="flex items-start gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <Globe size={20} className="text-accent" />
-            </div>
-            <div>
-              <p className="text-sm font-medium tracking-widest uppercase text-accent mb-1">Local services</p>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground">Everything reachable on <code className="text-accent">*.idp.local</code></h2>
-              <p className="text-sm text-muted-foreground mt-2 max-w-2xl">
-                <code>/etc/hosts</code> entries are written automatically by <code>bootstrap-local.sh</code> (sudo on first run).
-              </p>
-            </div>
-          </div>
-          <div className="rounded-2xl border border-border bg-card overflow-hidden">
-            <div className="grid grid-cols-[1.2fr_1.5fr_1fr] text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-secondary/40 px-5 py-3">
-              <span>Service</span>
-              <span>URL</span>
-              <span className="flex items-center gap-1.5"><KeyRound size={12} /> Credentials</span>
-            </div>
-            {localServices.map((s, i) => (
-              <div
-                key={s.name}
-                className={`grid grid-cols-[1.2fr_1.5fr_1fr] items-center px-5 py-3 text-sm ${
-                  i !== localServices.length - 1 ? "border-b border-border" : ""
-                }`}
-              >
-                <span className="font-medium text-foreground">{s.name}</span>
-                <span className="text-muted-foreground font-mono text-xs truncate">{s.url}</span>
-                <span className="text-muted-foreground text-xs">{s.creds}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* idp CLI */}
-      <section className="py-16 md:py-20 px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto">
-          <div className="flex items-start gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <Terminal size={20} className="text-accent" />
-            </div>
-            <div>
-              <p className="text-sm font-medium tracking-widest uppercase text-accent mb-1">The <code>idp</code> CLI</p>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground">Day-2 golden path for scaffolding</h2>
-            </div>
-          </div>
-          <p className="text-muted-foreground mb-6 leading-relaxed">
-            Uses the Backstage Scaffolder API when reachable — full golden path with GitHub repo,
-            catalog registration, TechDocs and a GitOps PR. Falls back to local file generation with{" "}
-            <code className="px-1 py-0.5 rounded bg-secondary/60">--local</code>.
-          </p>
-          <CodeBlock code={idpCli} language="bash" />
-        </div>
-      </section>
-
-      {/* Architecture */}
-      <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
-        <div className="max-w-5xl mx-auto">
-          <div className="flex items-start gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
-              <Layers size={20} className="text-accent" />
-            </div>
-            <div>
-              <p className="text-sm font-medium tracking-widest uppercase text-accent mb-1">Architecture</p>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground">Reference tech stack</h2>
-            </div>
-          </div>
+          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8">Technical reference</h2>
+          <div className="space-y-3">
+            <Fold title="Tech stack">
           <div className="space-y-5">
             {techStack.map((cat) => (
               <div key={cat.category} className="rounded-2xl border border-border bg-card p-5 md:p-6">
@@ -936,10 +897,8 @@ export default function PlatformOSS() {
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl border border-border bg-card p-5 md:p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
-              Tested compatibility matrix
-            </p>
+            </Fold>
+            <Fold title="Tested versions">
             <div className="grid sm:grid-cols-2 gap-x-8 gap-y-2">
               {compatibility.map((c) => (
                 <div key={c.component} className="flex items-baseline justify-between gap-3 border-b border-border/60 py-1.5 last:border-b-0">
@@ -948,6 +907,39 @@ export default function PlatformOSS() {
                 </div>
               ))}
             </div>
+            </Fold>
+            <Fold title="The idp command line tool">
+          <p className="text-muted-foreground mb-6 leading-relaxed">
+            Uses the Backstage Scaffolder API when reachable — full golden path with GitHub repo,
+            catalog registration, TechDocs and a GitOps PR. Falls back to local file generation with{" "}
+            <code className="px-1 py-0.5 rounded bg-secondary/60">--local</code>.
+          </p>
+          <CodeBlock code={idpCli} language="bash" />
+            </Fold>
+            <Fold title="Local addresses and logins">
+              <p className="text-sm text-muted-foreground mb-4">
+                <code>bootstrap-local.sh</code> adds these addresses to <code>/etc/hosts</code> for you.
+              </p>
+          <div className="rounded-2xl border border-border bg-card overflow-hidden">
+            <div className="grid grid-cols-[1.2fr_1.5fr_1fr] text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-secondary/40 px-5 py-3">
+              <span>Service</span>
+              <span>URL</span>
+              <span className="flex items-center gap-1.5"><KeyRound size={12} /> Credentials</span>
+            </div>
+            {localServices.map((s, i) => (
+              <div
+                key={s.name}
+                className={`grid grid-cols-[1.2fr_1.5fr_1fr] items-center px-5 py-3 text-sm ${
+                  i !== localServices.length - 1 ? "border-b border-border" : ""
+                }`}
+              >
+                <span className="font-medium text-foreground">{s.name}</span>
+                <span className="text-muted-foreground font-mono text-xs truncate">{s.url}</span>
+                <span className="text-muted-foreground text-xs">{s.creds}</span>
+              </div>
+            ))}
+          </div>
+            </Fold>
           </div>
         </div>
       </section>
@@ -968,16 +960,7 @@ export default function PlatformOSS() {
               </p>
             </div>
           </div>
-          <div className="grid md:grid-cols-3 gap-5">
-            <div className="rounded-2xl border border-border bg-card p-6">
-              <div className="flex items-center gap-2 mb-4">
-                <CheckCircle2 size={18} className="text-accent" />
-                <h3 className="font-semibold text-foreground">Shipped</h3>
-              </div>
-              <ul className="space-y-2 text-sm text-muted-foreground">
-                {roadmap.shipped.map((i) => <li key={i}>• {i}</li>)}
-              </ul>
-            </div>
+          <div className="grid md:grid-cols-2 gap-5 mb-5">
             <div className="rounded-2xl border border-border bg-card p-6">
               <div className="flex items-center gap-2 mb-4">
                 <Loader2 size={18} className="text-accent" />
@@ -997,6 +980,11 @@ export default function PlatformOSS() {
               </ul>
             </div>
           </div>
+          <Fold title={`${roadmap.shipped.length} items already shipped`}>
+            <ul className="grid md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-muted-foreground">
+              {roadmap.shipped.map((item, i) => <li key={i}>• {item}</li>)}
+            </ul>
+          </Fold>
         </div>
       </section>
 

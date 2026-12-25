@@ -76,71 +76,73 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between section-padding py-4">
-        <Link
-          to="/"
-          aria-label="Moataz Eldebsy, homepage"
-          className={`mr-6 shrink-0 transition-colors ${
-            scrolled ? "text-foreground" : "text-hero-foreground"
-          }`}
-        >
-          <Monogram className="h-6 w-auto" />
-        </Link>
+      <div className="section-padding">
+        <div className="max-w-6xl mx-auto flex items-center justify-between py-4">
+          <Link
+            to="/"
+            aria-label="Moataz Eldebsy, homepage"
+            className={`mr-6 shrink-0 transition-colors ${
+              scrolled ? "text-foreground" : "text-hero-foreground"
+            }`}
+          >
+            <Monogram className="h-6 w-auto" />
+          </Link>
 
-        {/* Desktop */}
-        <div className="hidden xl:flex items-center gap-5">
-          {navItems.map((item) => {
-            const active = isActive(item);
-            return item.isRoute ? (
-              <Link
-                key={item.href}
-                to={item.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
-              >
-                <NavLabel item={item} active={active} />
-              </Link>
-            ) : isHome ? (
+          {/* Desktop */}
+          <div className="hidden xl:flex items-center gap-5">
+            {navItems.map((item) => {
+              const active = isActive(item);
+              return item.isRoute ? (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </Link>
+              ) : isHome ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  to={hashHref(item.href)}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </Link>
+              );
+            })}
+            {SHOW_CV_DOWNLOAD && (
               <a
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                href="/Moataz_Eldebsy_CV.pdf"
+                download="Moataz_Eldebsy_CV.pdf"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all"
               >
-                <NavLabel item={item} active={active} />
+                <Download size={14} />
+                CV
               </a>
-            ) : (
-              <Link
-                key={item.href}
-                to={hashHref(item.href)}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
-              >
-                <NavLabel item={item} active={active} />
-              </Link>
-            );
-          })}
-          {SHOW_CV_DOWNLOAD && (
-            <a
-              href="/Moataz_Eldebsy_CV.pdf"
-              download="Moataz_Eldebsy_CV.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all"
-            >
-              <Download size={14} />
-              CV
-            </a>
-          )}
+            )}
 
-          <ThemeToggle scrolled={scrolled} />
+            <ThemeToggle scrolled={scrolled} />
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className={`xl:hidden p-2 rounded-lg transition-colors ${
+              scrolled ? "text-foreground" : "text-hero-foreground"
+            }`}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={`xl:hidden p-2 rounded-lg transition-colors ${
-            scrolled ? "text-foreground" : "text-hero-foreground"
-          }`}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
       </div>
 
       {/* Mobile menu */}

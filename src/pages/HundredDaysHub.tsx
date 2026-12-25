@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Rocket, FlaskConical } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { TaughtBy } from "@/components/AuthorNote";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { AVAILABLE_DAYS } from "@/components/hundred-days/DayCard";
@@ -43,6 +44,7 @@ export default function HundredDaysHub() {
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             Two structured, hands-on tracks. Pick one and learn a little every day.
           </p>
+          <TaughtBy />
         </div>
       </section>
 
