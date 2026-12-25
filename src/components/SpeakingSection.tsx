@@ -62,7 +62,7 @@ const talks = [
   { title: "From Development to Production: Tips to Optimise Android App Deployments", venue: "Droidcon Italy", url: "https://www.youtube.com/watch?v=KUAwV0ewmGg" },
   { title: "Scale up your Android UI Tests", venue: "TestAutomationTalks", url: "https://www.youtube.com/watch?v=ukVDhVczCO0" },
   { title: "From Development to Production", venue: "Craft Conference", url: "https://www.youtube.com/watch?v=m7p28Hwi28g" },
-  { title: "A Nutshell Guide to React Native DevOps", venue: "GitNation", url: "https://gitnation.com/contents/a-nutshell-guide-to-react-native-devops" },
+  { title: "A Nutshell Guide to React Native DevOps", venue: "React Day Berlin", url: "https://gitnation.com/contents/a-nutshell-guide-to-react-native-devops" },
 ];
 
 const publications = [

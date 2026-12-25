@@ -11,7 +11,7 @@ const companies = [
   { name: "Zalando", logo: zalando, className: "h-5", showName: true },
 ];
 
-const conferences = ["WeAreDevelopers World Congress", "Droidcon Berlin, UK and Italy", "iOS Conf SG", "Craft Conference", "React Day Berlin", "GitNation", "Android Worldwide"];
+const conferences = ["WeAreDevelopers World Congress", "Droidcon Berlin, UK and Italy", "iOS Conf SG", "Craft Conference", "React Day Berlin", "Android Worldwide"];
 
 const label = "w-32 shrink-0 text-sm text-muted-foreground mb-2 md:mb-0";
 
