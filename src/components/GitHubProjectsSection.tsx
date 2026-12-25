@@ -51,16 +51,17 @@ export default function GitHubProjectsSection() {
   const [activeFilter, setActiveFilter] = useState<string>("all");
 
   useEffect(() => {
-    fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&type=owner&sort=pushed`
-    )
-      .then((res) => res.json())
-      .then((data: Repo[]) => {
-        if (Array.isArray(data)) {
-          // GitHub returns the most recently updated first; keep that order.
-          setRepos(data.filter((r) => !r.fork && !HIDDEN_REPOS.includes(r.name)));
-        }
-      })
+    const load = async (url: string) => {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`${url} answered ${res.status}`);
+      const data: Repo[] = await res.json();
+      // GitHub returns the most recently updated first; keep that order.
+      setRepos(data.filter((r) => !r.fork && !HIDDEN_REPOS.includes(r.name)));
+    };
+
+    load(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&type=owner&sort=pushed`)
+      // GitHub limits requests per visitor; use the copy saved at the last publish.
+      .catch(() => load("/repos.json"))
       .catch(console.error)
       .finally(() => setLoading(false));
   }, []);
@@ -287,7 +288,9 @@ export default function GitHubProjectsSection() {
         {/* Empty state */}
         {!loading && filteredRepos.length === 0 && (
           <div className="text-center py-12 text-muted-foreground text-sm">
-            No repositories found for this filter.
+            {repos.length === 0
+              ? "The projects can't be loaded right now. You can see them all on GitHub."
+              : "No repositories found for this filter."}
           </div>
         )}
 
