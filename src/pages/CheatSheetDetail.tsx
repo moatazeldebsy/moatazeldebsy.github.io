@@ -79,7 +79,7 @@ export default function CheatSheetDetail() {
       <section className="px-4 sm:px-6 pb-20">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-[220px_1fr] gap-10">
           <aside className="hidden lg:block">
-            <div className="sticky top-8">
+            <div className="sticky top-24">
               <p className="text-xs uppercase tracking-wider text-muted-foreground font-semibold mb-3">
                 On this page
               </p>
