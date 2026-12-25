@@ -24,9 +24,12 @@ export default function HeroSection() {
               Engineering Manager · Berlin, open to remote
             </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-1 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
               Moataz Eldebsy
             </h1>
+            <p className="text-sm text-hero-muted mb-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.25s" }}>
+              Also known as Moataz Nabil
+            </p>
 
             <p className="text-xl md:text-2xl font-medium leading-snug max-w-xl mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.3s" }}>
               I lead platform and quality engineering teams that help developers ship faster, with fewer defects.
