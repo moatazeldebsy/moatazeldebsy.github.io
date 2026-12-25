@@ -2,6 +2,9 @@ import awsLogo from "@/assets/aws-logo.svg";
 import mobilewrightLogo from "@/assets/mobilewright-logo.webp";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
+// Logos too dark to see on the dark theme; shown in white there.
+const DARK_LOGOS = ["Helm", "AWS", "GitHub Actions", "CircleCI", "Trivy", "GitHub Copilot", "Claude Code", "Confluence", "Kafka"];
+
 const categories = [
   {
     label: "Platform & Infrastructure",
@@ -168,7 +171,9 @@ export default function TechStackSection() {
                       <img
                         src={(tool as { logo: string }).logo}
                         alt={tool.name}
-                        className="w-6 h-6 object-contain dark:brightness-110"
+                        className={`w-6 h-6 object-contain ${
+                          DARK_LOGOS.includes(tool.name) ? "dark:brightness-0 dark:invert" : "dark:brightness-110"
+                        }`}
                         loading="lazy"
                       />
                     )}

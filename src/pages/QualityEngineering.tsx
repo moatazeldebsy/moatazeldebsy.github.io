@@ -55,7 +55,7 @@ const pillars = [
     icon: Wrench,
     title: "Frameworks & Tooling",
     bullets: [
-      "Playwright, Cypress, Selenium",
+      "Playwright, Mobilewright, Selenium",
       "RestAssured, Postman / Newman",
       "k6, JMeter for load",
       "Pact for contract testing",
@@ -105,7 +105,7 @@ const pillars = [
 
 const tools = [
   "Playwright",
-  "Cypress",
+  "Mobilewright",
   "Selenium",
   "Appium",
   "Espresso",
