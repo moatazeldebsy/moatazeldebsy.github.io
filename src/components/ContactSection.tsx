@@ -29,7 +29,7 @@ export default function ContactSection() {
             }`}
             style={{ animationDelay: "0.2s" }}
           >
-            I'm open to Engineering Manager and Head of Platform Engineering roles in Platform Engineering, Developer Experience, Quality Engineering, and SRE. Based in Berlin, open to remote — I usually reply within 24 hours.
+            I'm open to Engineering Manager, Head of Platform Engineering and Head of Quality Engineering roles in Platform Engineering, Developer Experience, Quality Engineering, and SRE. Based in Berlin, open to remote — I usually reply within 24 hours.
           </p>
           <p
             className={`text-hero-muted text-sm leading-relaxed mb-10 ${
