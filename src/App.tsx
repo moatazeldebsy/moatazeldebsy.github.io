@@ -1,10 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import IDP from "./pages/IDP.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import Navbar from "./components/Navbar";
+import PageTitle from "./components/PageTitle";
 import ScrollToTop from "./components/ScrollToTop";
 import { lazy, Suspense } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
@@ -54,15 +56,30 @@ const DayFallback = () => (
   </div>
 );
 
+/** The main menu for the learning pages, which don't include it themselves. */
+const LearningNavbar = () => {
+  const { pathname } = useLocation();
+  if (!/^\/(100-days|hub)(\/|$)/.test(pathname)) return null;
+  return (
+    <>
+      <Navbar />
+      <div className="h-[68px] bg-background" />
+    </>
+  );
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <ScrollToTop />
+        <PageTitle />
+        <LearningNavbar />
         <main>
           <Suspense fallback={<DayFallback />}>
+            {/* Inside Suspense, so links like /#projects scroll once the page is there. */}
+            <ScrollToTop />
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/100-days" element={<HundredDaysHub />} />

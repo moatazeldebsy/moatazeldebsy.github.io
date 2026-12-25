@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, CheckCircle } from "lucide-react";
 import { qaPhases, QA_AVAILABLE_DAYS } from "@/data/hundredDaysQaData";
@@ -9,10 +8,6 @@ export default function QaLessonPage({ day }: { day: number }) {
   const meta = phase.days.find((d) => d.day === day)!;
   const lesson = qaLessons[day];
   const hasNext = QA_AVAILABLE_DAYS.includes(day + 1);
-
-  useEffect(() => {
-    document.title = `Day ${day}: ${meta.title} | 100 Days of Quality Engineering`;
-  }, [day, meta.title]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
