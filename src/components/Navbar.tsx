@@ -14,18 +14,11 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-  { label: "About", href: "#about" },
-  { label: "Tech Stack", href: "#techstack" },
   { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Blog", href: "#blog" },
   { label: "Speaking", href: "#speaking" },
-  { label: "Books", href: "#books" },
-
+  { label: "Blog", href: "#blog" },
   { label: "100 Days", href: "/100-days", isRoute: true, icon: GraduationCap, badge: "New" },
-
   { label: "Platform", href: "/platform", isRoute: true },
-
   { label: "Quality", href: "/qa", isRoute: true },
 ];
 
@@ -89,7 +82,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden xl:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-6">
             {navItems.map((item) => {
               const active = isActive(item);
               return item.isRoute ? (
@@ -118,6 +111,14 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              to="/#contact"
+              className={`px-4 py-2 rounded-lg border border-accent/50 text-sm font-medium transition-colors hover:border-accent hover:text-accent ${
+                scrolled ? "text-foreground" : "text-hero-foreground"
+              }`}
+            >
+              Contact
+            </Link>
             {SHOW_CV_DOWNLOAD && (
               <a
                 href="/Moataz_Eldebsy_CV.pdf"
@@ -135,7 +136,7 @@ export default function Navbar() {
           {/* Mobile toggle */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className={`xl:hidden p-2 rounded-lg transition-colors ${
+            className={`lg:hidden p-2 rounded-lg transition-colors ${
               scrolled ? "text-foreground" : "text-hero-foreground"
             }`}
             aria-label="Toggle menu"
@@ -147,7 +148,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="xl:hidden bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="lg:hidden bg-background/95 backdrop-blur-md border-b border-border">
           <div className="flex flex-col gap-1 section-padding py-4">
             {navItems.map((item) => {
               const active = isActive(item);
@@ -182,6 +183,13 @@ export default function Navbar() {
                 </Link>
               );
             })}
+            <Link
+              to="/#contact"
+              onClick={() => setMenuOpen(false)}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground py-2 transition-colors"
+            >
+              Contact
+            </Link>
             {SHOW_CV_DOWNLOAD && (
               <a
                 href="/Moataz_Eldebsy_CV.pdf"

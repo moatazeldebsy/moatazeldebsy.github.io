@@ -28,7 +28,7 @@ export default function HeroSection() {
             </p>
 
             <h1 className="text-4xl lg:text-5xl xl:text-[3.25rem] font-bold leading-[1.1] mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-              Hi, I'm Moataz. I&nbsp;help developers ship faster, with fewer defects.
+              I&nbsp;help developers ship faster, with fewer defects.
             </h1>
 
             <p className="text-base md:text-lg text-hero-muted leading-relaxed max-w-xl mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.38s" }}>

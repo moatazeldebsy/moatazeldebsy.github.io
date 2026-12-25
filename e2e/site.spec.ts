@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const pages: [path: string, heading: string][] = [
-  ["/", "Moataz"],
+  ["/", "I help developers ship faster"],
   ["/platform", "Internal Developer Platform template"],
   ["/qa", "Quality engineered"],
   ["/hub", "Platform Engineering Hub"],
@@ -165,6 +165,13 @@ test("the tech stack shows the main tools first and the rest on request", async 
   await expect(stack.getByRole("listitem")).toHaveCount(17);
   await stack.getByRole("button", { name: /^Show all \d+ tools$/ }).click();
   await expect(stack.getByText("PostgreSQL")).toBeVisible();
+});
+
+test("Contact in the menu leads to the contact section from any page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/platform");
+  await page.getByRole("navigation").first().getByRole("link", { name: "Contact" }).click();
+  await expect(page.locator("#contact")).toBeInViewport();
 });
 
 test("a link to a section opens at that section", async ({ page }) => {
