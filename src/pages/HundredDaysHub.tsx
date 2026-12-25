@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Rocket, FlaskConical } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { AVAILABLE_DAYS } from "@/components/hundred-days/DayCard";
 import { QA_AVAILABLE_DAYS } from "@/data/hundredDaysQaData";
 
@@ -80,11 +81,13 @@ export default function HundredDaysHub() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
-        <div className="max-w-3xl mx-auto">
-          <NewsletterSignup isVisible={true} />
-        </div>
-      </section>
+      {SHOW_SUBSTACK_CTA && (
+        <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
+          <div className="max-w-3xl mx-auto">
+            <NewsletterSignup isVisible={true} />
+          </div>
+        </section>
+      )}
     </div>
   );
 }

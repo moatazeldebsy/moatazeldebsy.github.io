@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import PhaseSection from "@/components/hundred-days/PhaseSection";
 import CapabilityMap from "@/components/hundred-days/CapabilityMap";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { phases } from "@/data/hundredDaysData";
 import { AVAILABLE_DAYS } from "@/components/hundred-days/DayCard";
 
@@ -109,11 +110,13 @@ export default function HundredDays() {
       </section>
 
       {/* Newsletter */}
-      <section className="py-16 md:py-20 px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto">
-          <NewsletterSignup isVisible={true} />
-        </div>
-      </section>
+      {SHOW_SUBSTACK_CTA && (
+        <section className="py-16 md:py-20 px-4 sm:px-6">
+          <div className="max-w-3xl mx-auto">
+            <NewsletterSignup isVisible={true} />
+          </div>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="py-8 px-4 sm:px-6 border-t border-border">

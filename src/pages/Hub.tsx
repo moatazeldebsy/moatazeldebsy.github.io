@@ -6,6 +6,7 @@ import EventsTab from "@/components/hub/EventsTab";
 import ToolsTab from "@/components/hub/ToolsTab";
 import LearningTab from "@/components/hub/LearningTab";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function Hub() {
   return (
@@ -61,11 +62,13 @@ export default function Hub() {
         </div>
       </section>
 
-      <section className="py-16 px-4 sm:px-6 bg-section-alt">
-        <div className="max-w-3xl mx-auto">
-          <NewsletterSignup isVisible={true} />
-        </div>
-      </section>
+      {SHOW_SUBSTACK_CTA && (
+        <section className="py-16 px-4 sm:px-6 bg-section-alt">
+          <div className="max-w-3xl mx-auto">
+            <NewsletterSignup isVisible={true} />
+          </div>
+        </section>
+      )}
 
       <footer className="py-8 px-4 sm:px-6 border-t border-border">
         <div className="max-w-5xl mx-auto text-center">

@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { ExternalLink, ArrowRight, Filter, BookOpen } from "lucide-react";
 import NewsletterSignup from "./NewsletterSignup";
+import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 const TAG_MAP: Record<string, string> = {
   "Engineering Leadership": "Leadership",
@@ -419,7 +420,7 @@ export default function BlogSection() {
         </div>
 
         {/* Newsletter signup */}
-        <NewsletterSignup isVisible={isVisible} />
+        {SHOW_SUBSTACK_CTA && <NewsletterSignup isVisible={isVisible} />}
 
         {/* Platform links */}
         <div
