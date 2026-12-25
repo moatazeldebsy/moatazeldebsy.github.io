@@ -111,6 +111,21 @@ test("every talk shows after Show all, with a picture or its event name", async 
   await expect(cards.locator("img")).toHaveCount(13);
 });
 
+for (const width of [375, 1280]) {
+  test(`every job appears and opens on a ${width}px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "View experience" }).click();
+    await expect(page.locator("#experience h2")).toBeInViewport();
+    for (const company of ["Aviv Group", "Bitrise", "Delivery Hero SE", "Zalando SE", "Integrant, Cequens"]) {
+      const job = page.locator("#experience .group:visible").filter({ hasText: company }).first();
+      await job.scrollIntoViewIfNeeded();
+      await job.getByRole("button", { name: "Details" }).click();
+      await expect(job.getByRole("listitem").first()).toBeInViewport();
+    }
+  });
+}
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();

@@ -78,6 +78,39 @@ const experiences = [
   },
 ];
 
+const careerSteps = [
+  { year: "2006", label: "Development and testing" },
+  { year: "2016", label: "Test automation" },
+  { year: "2021", label: "Developer advocacy" },
+  { year: "2023", label: "Engineering leadership" },
+];
+
+/** The career in four steps. Draws once: left to right, or top to bottom on phones. */
+function CareerPath({ isVisible }: { isVisible: boolean }) {
+  return (
+    <ol className="grid md:grid-cols-4 mb-16 md:mb-20">
+      {careerSteps.map((step, i) => (
+        <li key={step.year} className="relative pl-8 pb-6 last:pb-0 md:pl-0 md:pb-0 md:pt-8 md:pr-4">
+          {i < careerSteps.length - 1 && (
+            <span
+              className={`absolute left-[6px] top-3 h-full w-0.5 origin-top md:left-0 md:top-[6px] md:h-0.5 md:w-full md:origin-left bg-accent/50 transition-transform duration-500 ease-linear ${
+                isVisible ? "" : "scale-y-0 md:scale-y-100 md:scale-x-0"
+              }`}
+              style={{ transitionDelay: `${0.3 + i * 0.5}s` }}
+              aria-hidden="true"
+            />
+          )}
+          <div className={isVisible ? "animate-fade-up opacity-0" : "opacity-0"} style={{ animationDelay: `${0.2 + i * 0.5}s` }}>
+            <span className="absolute -left-8 top-1.5 md:left-0 md:-top-8 h-3.5 w-3.5 rounded-full bg-accent" aria-hidden="true" />
+            <p className="text-lg font-bold text-foreground">{step.year}</p>
+            <p className="text-sm text-muted-foreground">{step.label}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 function TypeBadge({ type }: { type: string }) {
   const colors: Record<string, string> = {
     Leadership: "bg-accent/15 text-accent border-accent/30",
@@ -95,54 +128,65 @@ function TypeBadge({ type }: { type: string }) {
 function TimelineCard({
   exp,
   index,
-  isVisible,
+  isLast,
   isExpanded,
   onToggle,
 }: {
   exp: (typeof experiences)[0];
   index: number;
-  isVisible: boolean;
+  isLast: boolean;
   isExpanded: boolean;
   onToggle: () => void;
 }) {
   const isLeft = index % 2 === 0;
+  const { ref, isVisible } = useScrollReveal(0.3);
 
   return (
-    <div
-      className={`relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-0 md:gap-8 items-start ${
-        isVisible ? "animate-fade-up" : "opacity-0"
-      }`}
-      style={{ animationDelay: `${0.2 + index * 0.15}s` }}
-    >
-      {/* Left content or spacer */}
-      <div className="hidden md:block">
-        {isLeft ? (
-          <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} alignRight />
-        ) : (
-          <div />
-        )}
-      </div>
+    <div className="relative" ref={ref}>
+      {/* Line down to the next entry. Its length covers the space between entries. */}
+      {!isLast && (
+        <div
+          className={`absolute left-[6px] md:left-1/2 md:-translate-x-px top-2 -bottom-12 md:-bottom-16 w-px origin-top bg-accent/40 transition-transform duration-1000 delay-300 ${
+            isVisible ? "" : "scale-y-0"
+          }`}
+          aria-hidden="true"
+        />
+      )}
+      <div
+        className={`relative grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-0 md:gap-8 items-start ${
+          isVisible ? "animate-fade-up" : "opacity-0"
+        }`}
+      >
+        {/* Left content or spacer */}
+        <div className="hidden md:block">
+          {isLeft ? (
+            <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} alignRight />
+          ) : (
+            <div />
+          )}
+        </div>
 
-      {/* Center timeline node */}
-      <div className="hidden md:flex flex-col items-center relative z-10">
-        <div className="w-4 h-4 rounded-full bg-accent shadow-[0_0_12px_hsl(36_80%_52%/0.4)] ring-4 ring-background" />
-        <span className="mt-2 text-[11px] font-bold text-accent tracking-wide">{exp.year}</span>
-      </div>
+        {/* Center timeline node */}
+        <div className="hidden md:flex flex-col items-center relative z-10">
+          <div className="w-4 h-4 rounded-full bg-accent shadow-[0_0_12px_hsl(36_80%_52%/0.4)] ring-4 ring-background" />
+          <span className="mt-2 text-[11px] font-bold text-accent tracking-wide">{exp.year}</span>
+        </div>
 
-      {/* Right content or spacer */}
-      <div className={`hidden md:block ${isLeft ? "order-1" : ""}`}>
-        {isLeft ? (
-          <div />
-        ) : (
+        {/* Right content or spacer */}
+        <div className={`hidden md:block ${isLeft ? "order-1" : ""}`}>
+          {isLeft ? (
+            <div />
+          ) : (
+            <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} />
+          )}
+        </div>
+
+        {/* Mobile layout */}
+        <div className="md:hidden pl-8 relative">
+          {/* Mobile timeline node */}
+          <div className="absolute left-0 top-1 w-3.5 h-3.5 rounded-full bg-accent shadow-[0_0_10px_hsl(36_80%_52%/0.35)] ring-[3px] ring-background z-10" />
           <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} />
-        )}
-      </div>
-
-      {/* Mobile layout */}
-      <div className="md:hidden pl-8 relative">
-        {/* Mobile timeline node */}
-        <div className="absolute left-0 top-1 w-3.5 h-3.5 rounded-full bg-accent shadow-[0_0_10px_hsl(36_80%_52%/0.35)] ring-[3px] ring-background z-10" />
-        <CardContent exp={exp} isExpanded={isExpanded} onToggle={onToggle} />
+        </div>
       </div>
     </div>
   );
@@ -260,24 +304,19 @@ export default function ExperienceSection() {
           </h2>
         </div>
 
-        {/* Desktop vertical line */}
-        <div className="relative">
-          <div className="hidden md:block absolute left-1/2 -translate-x-px top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 via-border to-border" />
-          {/* Mobile vertical line */}
-          <div className="md:hidden absolute left-[6px] top-0 bottom-0 w-px bg-gradient-to-b from-accent/40 via-border to-border" />
+        <CareerPath isVisible={isVisible} />
 
-          <div className="space-y-10 md:space-y-14">
-            {experiences.map((exp, i) => (
-              <TimelineCard
-                key={i}
-                exp={exp}
-                index={i}
-                isVisible={isVisible}
-                isExpanded={expandedIndex === i}
-                onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
-              />
-            ))}
-          </div>
+        <div className="space-y-10 md:space-y-14">
+          {experiences.map((exp, i) => (
+            <TimelineCard
+              key={i}
+              exp={exp}
+              index={i}
+              isLast={i === experiences.length - 1}
+              isExpanded={expandedIndex === i}
+              onToggle={() => setExpandedIndex(expandedIndex === i ? null : i)}
+            />
+          ))}
         </div>
       </div>
     </section>
