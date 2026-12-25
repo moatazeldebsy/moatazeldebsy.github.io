@@ -102,6 +102,15 @@ test("the menu fits the screen and doesn't cover the top of the homepage", async
   }
 });
 
+test("every talk shows after Show all, with a picture or its event name", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#speaking li a:has(.aspect-video)");
+  await expect(cards).toHaveCount(6);
+  await page.getByRole("button", { name: "Show all 14 talks" }).click();
+  await expect(cards).toHaveCount(14);
+  await expect(cards.locator("img")).toHaveCount(13);
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();
