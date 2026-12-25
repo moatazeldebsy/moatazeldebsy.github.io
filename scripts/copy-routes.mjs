@@ -1,6 +1,6 @@
 // GitHub Pages has no SPA fallback, so give every known route its own HTML file.
 // Each file has its own title and sharing tags, and preloads the scripts of its page.
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "vite";
 
 const SITE = "https://moatazeldebsy.github.io";
@@ -59,7 +59,8 @@ function replaceOnce(html, pattern, value) {
   return html.replace(pattern, () => value);
 }
 
-function pageHtml({ title, description }, headTags) {
+function pageHtml({ title, description, image }, headTags) {
+  if (!existsSync(`dist${image}`)) throw new Error(`${image} does not exist`);
   let html = replaceOnce(template, /<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`);
   for (const [attr, name, value] of [
     ["name", "description", description],
@@ -67,6 +68,8 @@ function pageHtml({ title, description }, headTags) {
     ["name", "twitter:title", title],
     ["property", "og:description", description],
     ["name", "twitter:description", description],
+    ["property", "og:image", SITE + image],
+    ["name", "twitter:image", SITE + image],
   ]) {
     html = replaceOnce(html, new RegExp(`<meta ${attr}="${name}"[^>]*>`), `<meta ${attr}="${name}" content="${escape(value)}">`);
   }

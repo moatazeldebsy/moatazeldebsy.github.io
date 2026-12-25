@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { BookOpen, Mic, ExternalLink, Youtube, CalendarDays, MapPin, Play } from "lucide-react";
 import wadMasterclass from "@/assets/wad-masterclass.jpeg";
@@ -71,7 +72,44 @@ const publications = [
 ];
 
 
+const INITIAL_COUNT = 6;
+
+// Saved YouTube thumbnails, named after the video id.
+const thumbnails = import.meta.glob<string>("@/assets/talks/*.webp", { eager: true, import: "default" });
+const thumbnailOf = (url: string) => {
+  const id = new URL(url).searchParams.get("v");
+  return Object.entries(thumbnails).find(([path]) => path.endsWith(`/${id}.webp`))?.[1];
+};
+
+function TalkCard({ talk }: { talk: (typeof talks)[0] }) {
+  const thumbnail = thumbnailOf(talk.url);
+  return (
+    <a
+      href={talk.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card hover:border-accent/50 transition-colors"
+    >
+      <div className="relative aspect-video overflow-hidden bg-hero">
+        {thumbnail ? (
+          <img src={thumbnail} alt="" width={480} height={270} loading="lazy" className="h-full w-full object-cover" />
+        ) : (
+          <div className="flex h-full items-center justify-center bg-accent/10 text-lg font-bold text-accent">{talk.venue}</div>
+        )}
+        <span className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-lg">
+          <Play size={15} fill="currentColor" aria-hidden="true" />
+        </span>
+      </div>
+      <div className="p-4">
+        <p className="text-xs font-medium text-accent mb-1">{talk.venue}</p>
+        <p className="text-sm font-semibold leading-snug text-foreground group-hover:text-accent transition-colors">{talk.title}</p>
+      </div>
+    </a>
+  );
+}
+
 export default function SpeakingSection() {
+  const [showAll, setShowAll] = useState(false);
   const { ref, isVisible } = useScrollReveal();
 
   return (
@@ -93,7 +131,7 @@ export default function SpeakingSection() {
           Speaking, writing & credentials
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="space-y-16">
           {/* Talks */}
           <div
             className={`${isVisible ? "animate-fade-up" : "opacity-0"}`}
@@ -106,7 +144,7 @@ export default function SpeakingSection() {
               <h3 className="font-semibold text-foreground">Conference Talks</h3>
             </div>
             {featuredTalks.length > 0 && (
-              <div className="mb-5 space-y-2">
+              <div className="mb-6 grid md:grid-cols-2 gap-6 items-start">
                 {featuredTalks.map((talk, i) => (
                   <div
                     key={i}
@@ -154,11 +192,14 @@ export default function SpeakingSection() {
                       <p className="mt-2 text-xs font-medium text-foreground/90">{talk.speaker}</p>
                     )}
                     {talk.abstract && (
-                      <div className="mt-3 space-y-2 text-xs text-muted-foreground leading-relaxed">
-                        {talk.abstract.map((para, j) => (
-                          <p key={j}>{para}</p>
-                        ))}
-                      </div>
+                      <details className="mt-3 text-xs text-muted-foreground leading-relaxed">
+                        <summary className="cursor-pointer py-1 font-medium text-accent hover:underline">About this talk</summary>
+                        <div className="mt-2 space-y-2">
+                          {talk.abstract.map((para, j) => (
+                            <p key={j}>{para}</p>
+                          ))}
+                        </div>
+                      </details>
                     )}
                     {talk.videoUrl ? (
                       <a
@@ -186,43 +227,23 @@ export default function SpeakingSection() {
                 ))}
               </div>
             )}
-            <ul className="space-y-3 mb-4">
-              {talks.slice(0, 6).map((talk, i) => (
-                <li key={i}>
-                  <a
-                    href={talk.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block text-sm text-muted-foreground leading-relaxed pl-4 border-l-2 border-border hover:border-accent hover:text-foreground transition-colors"
-                  >
-                    {talk.title}
-                    <span className="text-xs text-accent ml-1">— {talk.venue}</span>
-                    <ExternalLink size={12} className="inline ml-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-accent" />
-                  </a>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              {(showAll ? talks : talks.slice(0, INITIAL_COUNT)).map((talk) => (
+                <li key={talk.url}>
+                  <TalkCard talk={talk} />
                 </li>
               ))}
             </ul>
-            <details className="group/details">
-              <summary className="text-xs font-medium text-accent cursor-pointer hover:underline mb-3 list-none flex items-center gap-1">
-                + {talks.length - 6} more talks
-              </summary>
-              <ul className="space-y-3 mb-4">
-                {talks.slice(6).map((talk, i) => (
-                  <li key={i}>
-                    <a
-                      href={talk.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group block text-sm text-muted-foreground leading-relaxed pl-4 border-l-2 border-border hover:border-accent hover:text-foreground transition-colors"
-                    >
-                      {talk.title}
-                      <span className="text-xs text-accent ml-1">— {talk.venue}</span>
-                      <ExternalLink size={12} className="inline ml-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-accent" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </details>
+            {!showAll && (
+              <div className="text-center mb-8">
+                <button
+                  onClick={() => setShowAll(true)}
+                  className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+                >
+                  Show all {talks.length} talks
+                </button>
+              </div>
+            )}
             <a
               href="https://www.youtube.com/playlist?list=PLTgnULQbEpQDsrNfLGfOTCJ--8ovbmata"
               target="_blank"
@@ -246,7 +267,7 @@ export default function SpeakingSection() {
               </div>
               <h3 className="font-semibold text-foreground">Publications</h3>
             </div>
-            <ul className="space-y-4">
+            <ul className="grid md:grid-cols-3 gap-6">
               {publications.map((pub, i) => (
                 <li key={i}>
                   <a

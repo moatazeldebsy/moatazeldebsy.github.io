@@ -67,6 +67,98 @@ test("projects still show when GitHub refuses requests", async ({ page }) => {
   await expect(page.locator("#projects").getByText("saved-repo")).toBeVisible();
 });
 
+test("each main page has its own sharing image", async ({ page, request }) => {
+  const images = new Set<string>();
+  const paths = ["/", "/platform", "/qa", "/hub", "/100-days", "/100-days/platform", "/100-days/qa"];
+  for (const path of paths) {
+    await page.goto(path);
+    const url = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const image = await request.get(new URL(url!).pathname);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    images.add(url!);
+  }
+  expect(images.size).toBe(paths.length);
+});
+
+test("with reduced motion everything is visible and nothing moves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("#contact")).toBeAttached();
+  for (const section of await page.locator("section").all()) {
+    // Tall sections show their parts one by one, so go to the top and then to the bottom.
+    await section.evaluate((element) => element.scrollIntoView({ block: "start" }));
+    await section.evaluate((element) => element.scrollIntoView({ block: "end" }));
+    await expect(section.locator(".opacity-0:not([class*='group-hover']):not([class*='animate-']):not(.max-h-0)")).toHaveCount(0);
+  }
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("opacity", "1");
+});
+
+test("the menu fits the screen and doesn't cover the top of the homepage", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator("nav button:visible").last()).toBeInViewport({ ratio: 1 });
+    const menu = await page.getByRole("navigation").first().boundingBox();
+    const text = await page.getByText("Engineering Manager · Berlin, open to remote").boundingBox();
+    expect(text!.y, `covered at ${width}px`).toBeGreaterThan(menu!.y + menu!.height);
+  }
+});
+
+test("each interview question shows its own answer", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#about button")).toHaveCount(4);
+  const answer = page.locator("#about [aria-live]");
+  const answers = new Set<string>();
+  for (const question of await page.locator("#about button").all()) {
+    await question.click();
+    await expect(question).toHaveAttribute("aria-pressed", "true");
+    answers.add(await answer.innerText());
+  }
+  expect(answers.size).toBe(4);
+});
+
+test("every talk shows after Show all, with a picture or its event name", async ({ page }) => {
+  await page.goto("/");
+  const cards = page.locator("#speaking li a:has(.aspect-video)");
+  await expect(cards).toHaveCount(6);
+  await page.getByRole("button", { name: "Show all 14 talks" }).click();
+  await expect(cards).toHaveCount(14);
+  await expect(cards.locator("img")).toHaveCount(13);
+});
+
+for (const width of [375, 1280]) {
+  test(`every job appears and opens on a ${width}px screen`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/");
+    await page.getByRole("link", { name: "View experience" }).click();
+    await expect(page.locator("#experience h2")).toBeInViewport();
+    for (const company of ["Aviv Group", "Bitrise", "Delivery Hero SE", "Zalando SE", "Integrant, Cequens"]) {
+      const job = page.locator("#experience .group:visible").filter({ hasText: company }).first();
+      await job.scrollIntoViewIfNeeded();
+      await job.getByRole("button", { name: "Details" }).click();
+      await expect(job.getByRole("listitem").first()).toBeInViewport();
+    }
+  });
+}
+
+for (const path of ["/100-days/day/42", "/100-days/qa/day/42"]) {
+  test(`${path} ends with a note about the author`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.getByText("Written by Moataz Eldebsy")).toHaveCount(1);
+  });
+}
+
+test("the platform page keeps its reference material one click away", async ({ page }) => {
+  await page.goto("/platform");
+  const versions = page.locator("details").filter({ hasText: "Tested versions" });
+  await expect(versions.locator(".font-mono").first()).toBeHidden();
+  await versions.locator("summary").click();
+  await expect(versions.locator(".font-mono").first()).toBeVisible();
+  await page.getByRole("button", { name: /^Show all \d+ capabilities/ }).click();
+  await expect(page.getByText("Compliance watcher").first()).toBeVisible();
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();

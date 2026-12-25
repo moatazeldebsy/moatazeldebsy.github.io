@@ -78,6 +78,7 @@ export const screenshotGroups: Group[] = [
 
 export default function ScreenshotGallery({ setLightboxSrc }: { setLightboxSrc: (src: string) => void }) {
   const [activeGroup, setActiveGroup] = useState<string>(screenshotGroups[0].id);
+  const [showAll, setShowAll] = useState(false);
   const group = screenshotGroups.find((g) => g.id === activeGroup) ?? screenshotGroups[0];
 
   return (
@@ -96,7 +97,10 @@ export default function ScreenshotGallery({ setLightboxSrc }: { setLightboxSrc: 
             {screenshotGroups.map((g) => (
               <button
                 key={g.id}
-                onClick={() => setActiveGroup(g.id)}
+                onClick={() => {
+                  setActiveGroup(g.id);
+                  setShowAll(false);
+                }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors ${
                   activeGroup === g.id
                     ? "border-accent bg-accent/10 text-accent"
@@ -110,7 +114,7 @@ export default function ScreenshotGallery({ setLightboxSrc }: { setLightboxSrc: 
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {group.shots.map((s) => {
+          {(showAll ? group.shots : group.shots.slice(0, 6)).map((s) => {
             const src = `${RAW}/${s.file}.jpg`;
             return (
               <button
@@ -137,6 +141,16 @@ export default function ScreenshotGallery({ setLightboxSrc }: { setLightboxSrc: 
             );
           })}
         </div>
+        {!showAll && group.shots.length > 6 && (
+          <div className="text-center mt-8">
+            <button
+              onClick={() => setShowAll(true)}
+              className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+            >
+              Show all {group.shots.length} screenshots
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

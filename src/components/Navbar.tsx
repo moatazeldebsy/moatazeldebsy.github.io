@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Download, GraduationCap, type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import Monogram from "@/components/Monogram";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SHOW_CV_DOWNLOAD } from "@/lib/featureFlags";
 
@@ -36,7 +37,7 @@ function NavLabel({ item, active }: { item: NavItem; active?: boolean }) {
       {Icon && <Icon size={14} className={active ? "text-accent" : "text-accent/80"} aria-hidden="true" />}
       {item.label}
       {item.badge && (
-        <span className="animate-badge-glow rounded-full bg-accent px-1.5 py-[3px] text-[9px] font-bold uppercase leading-none tracking-wider text-accent-foreground">
+        <span className="rounded-full bg-accent px-1.5 py-[3px] text-[9px] font-bold uppercase leading-none tracking-wider text-accent-foreground">
           {item.badge}
         </span>
       )}
@@ -75,75 +76,78 @@ export default function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto flex items-center justify-between section-padding py-4">
-        <Link
-          to="/"
-          className={`mr-6 text-lg font-semibold tracking-tight transition-colors ${
-            scrolled ? "text-foreground" : "text-hero-foreground"
-          }`}
-        >
-          ME
-        </Link>
+      <div className="section-padding">
+        <div className="max-w-6xl mx-auto flex items-center justify-between py-4">
+          <Link
+            to="/"
+            aria-label="Moataz Eldebsy, homepage"
+            className={`mr-6 shrink-0 transition-colors ${
+              scrolled ? "text-foreground" : "text-hero-foreground"
+            }`}
+          >
+            <Monogram className="h-6 w-auto" />
+          </Link>
 
-        {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-5">
-          {navItems.map((item) => {
-            const active = isActive(item);
-            return item.isRoute ? (
-              <Link
-                key={item.href}
-                to={item.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
-              >
-                <NavLabel item={item} active={active} />
-              </Link>
-            ) : isHome ? (
+          {/* Desktop */}
+          <div className="hidden xl:flex items-center gap-5">
+            {navItems.map((item) => {
+              const active = isActive(item);
+              return item.isRoute ? (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </Link>
+              ) : isHome ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </a>
+              ) : (
+                <Link
+                  key={item.href}
+                  to={hashHref(item.href)}
+                  className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                >
+                  <NavLabel item={item} active={active} />
+                </Link>
+              );
+            })}
+            {SHOW_CV_DOWNLOAD && (
               <a
-                key={item.href}
-                href={item.href}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
+                href="/Moataz_Eldebsy_CV.pdf"
+                download="Moataz_Eldebsy_CV.pdf"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all"
               >
-                <NavLabel item={item} active={active} />
+                <Download size={14} />
+                CV
               </a>
-            ) : (
-              <Link
-                key={item.href}
-                to={hashHref(item.href)}
-                className={`text-sm font-medium transition-colors hover:text-accent ${linkColor(active)}`}
-              >
-                <NavLabel item={item} active={active} />
-              </Link>
-            );
-          })}
-          {SHOW_CV_DOWNLOAD && (
-            <a
-              href="/Moataz_Eldebsy_CV.pdf"
-              download="Moataz_Eldebsy_CV.pdf"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all"
-            >
-              <Download size={14} />
-              CV
-            </a>
-          )}
+            )}
 
-          <ThemeToggle scrolled={scrolled} />
+            <ThemeToggle scrolled={scrolled} />
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className={`xl:hidden p-2 rounded-lg transition-colors ${
+              scrolled ? "text-foreground" : "text-hero-foreground"
+            }`}
+            aria-label="Toggle menu"
+          >
+            {menuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
-
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className={`lg:hidden p-2 rounded-lg transition-colors ${
-            scrolled ? "text-foreground" : "text-hero-foreground"
-          }`}
-          aria-label="Toggle menu"
-        >
-          {menuOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
       </div>
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="xl:hidden bg-background/95 backdrop-blur-md border-b border-border">
           <div className="flex flex-col gap-1 section-padding py-4">
             {navItems.map((item) => {
               const active = isActive(item);

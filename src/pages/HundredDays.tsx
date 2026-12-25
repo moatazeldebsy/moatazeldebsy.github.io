@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Rocket, Users } from "lucide-react";
 import { Accordion } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
+import { TaughtBy } from "@/components/AuthorNote";
 import PhaseSection from "@/components/hundred-days/PhaseSection";
 import CapabilityMap from "@/components/hundred-days/CapabilityMap";
 import NewsletterSignup from "@/components/NewsletterSignup";
@@ -44,6 +45,7 @@ export default function HundredDays() {
           <p className="text-sm text-muted-foreground">
             <span className="font-semibold text-accent">{AVAILABLE_DAYS.length}</span> of 100 days published · 10 Phases · Everything you need to build world-class developer platforms
           </p>
+          <TaughtBy />
         </div>
       </section>
 

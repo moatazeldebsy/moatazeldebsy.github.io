@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import IDP from "./pages/IDP.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import AuthorNote from "./components/AuthorNote";
 import Navbar from "./components/Navbar";
 import PageTitle from "./components/PageTitle";
 import ScrollToTop from "./components/ScrollToTop";
@@ -68,6 +69,11 @@ const LearningNavbar = () => {
   );
 };
 
+const LessonAuthor = () => {
+  const { pathname } = useLocation();
+  return /^\/100-days\/(qa\/)?day\//.test(pathname) ? <AuthorNote /> : null;
+};
+
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
@@ -111,6 +117,7 @@ const App = () => (
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
+            <LessonAuthor />
           </Suspense>
         </main>
       </BrowserRouter>
