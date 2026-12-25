@@ -1,5 +1,5 @@
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-import { BookOpen, Mic, ExternalLink, Youtube, CalendarDays, MapPin, Sparkles, Play } from "lucide-react";
+import { BookOpen, Mic, ExternalLink, Youtube, CalendarDays, MapPin, Play } from "lucide-react";
 import wadMasterclass from "@/assets/wad-masterclass.jpeg";
 type FeaturedTalk = {
   title: string;
@@ -12,7 +12,7 @@ type FeaturedTalk = {
   videoUrl?: string;
 };
 
-const upcomingTalks: FeaturedTalk[] = [
+const featuredTalks: FeaturedTalk[] = [
   {
     title: "Contract Testing with MCP: Building Self-Describing, Self-Testing APIs",
     venue: "WeAreDevelopers World Congress",
@@ -105,9 +105,9 @@ export default function SpeakingSection() {
               </div>
               <h3 className="font-semibold text-foreground">Conference Talks</h3>
             </div>
-            {upcomingTalks.length > 0 && (
+            {featuredTalks.length > 0 && (
               <div className="mb-5 space-y-2">
-                {upcomingTalks.map((talk, i) => (
+                {featuredTalks.map((talk, i) => (
                   <div
                     key={i}
                     className="group p-4 rounded-xl bg-accent/5 border border-accent/20 hover:border-accent/50 hover:bg-accent/10 transition-colors"
@@ -123,8 +123,8 @@ export default function SpeakingSection() {
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent/15 border border-accent/30 text-[10px] font-semibold tracking-widest uppercase text-accent">
-                          <Sparkles size={11} />
-                          Upcoming
+                          <Mic size={11} />
+                          {talk.date} talk
                         </span>
                       )}
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-[10px] font-semibold tracking-wide uppercase text-accent">

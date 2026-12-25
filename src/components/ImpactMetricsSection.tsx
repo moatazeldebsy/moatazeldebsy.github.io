@@ -22,7 +22,7 @@ const metrics = [
   },
   {
     icon: Rocket,
-    value: "60+",
+    value: "60",
     label: "Platform templates shipped",
     detail: "In an open-source Internal Developer Platform used as a reference",
   },
