@@ -39,7 +39,7 @@ const orchestratorTools = [
 const resources = [
   { label: "Score Specification", url: "https://score.dev" },
   { label: "Humanitec Resource Graphs", url: "https://developer.humanitec.com" },
-  { label: "Crossplane Compositions", url: "https://docs.crossplane.io/latest/concepts/" },
+  { label: "Crossplane Compositions", url: "https://docs.crossplane.io/latest/composition/compositions/" },
 ];
 
 export default function Day24() {

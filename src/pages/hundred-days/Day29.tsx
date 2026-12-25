@@ -27,7 +27,7 @@ const backwardCompatibilityTips = [
 const resources = [
   { label: "Google API Design Guide", url: "https://cloud.google.com/apis/design" },
   { label: "Kubernetes CRD Best Practices", url: "https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/" },
-  { label: "Crossplane Composite Resources", url: "https://docs.crossplane.io/latest/concepts/" },
+  { label: "Crossplane Composite Resources", url: "https://docs.crossplane.io/latest/composition/composite-resources/" },
 ];
 
 export default function Day29() {

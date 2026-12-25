@@ -34,7 +34,7 @@ const resources = [
   { label: "Cognitive Load Theory in Software Development (Team Topologies)", url: "https://teamtopologies.com/key-concepts" },
   { label: "The SPACE of Developer Productivity", url: "https://queue.acm.org/detail.cfm?id=3454124" },
   { label: "How to Create a Developer Friction Log", url: "https://developerrelations.com/developer-experience/an-introduction-to-friction-logging" },
-  { label: "Reducing Cognitive Load (Martin Fowler)", url: "https://martinfowler.com/bliki/CognitiveLoad.html" },
+  { label: "Team Topologies: Key Concepts", url: "https://teamtopologies.com/key-concepts" },
 ];
 
 export default function Day7() {

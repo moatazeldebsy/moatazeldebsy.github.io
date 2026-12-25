@@ -49,7 +49,7 @@ const tools = [
 const resources = [
   { label: "Google SRE Book (Free Online)", url: "https://sre.google/sre-book/table-of-contents/" },
   { label: "The DevOps Handbook", url: "https://itrevolution.com/product/the-devops-handbook-second-edition/" },
-  { label: "Platform Engineering vs DevOps (Humanitec)", url: "https://humanitec.com/blog/platform-engineering-vs-devops" },
+  { label: "What Is Platform Engineering?", url: "https://platformengineering.org/blog/what-is-platform-engineering" },
   { label: "CNCF Platforms White Paper", url: "https://tag-app-delivery.cncf.io/whitepapers/platforms/" },
 ];
 

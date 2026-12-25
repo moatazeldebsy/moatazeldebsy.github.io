@@ -179,6 +179,36 @@ test("a link to a section opens at that section", async ({ page }) => {
   await expect(page.locator("#experience")).toBeInViewport();
 });
 
+test("a menu link works again after scrolling away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const contact = page.getByRole("navigation").first().getByRole("link", { name: "Contact" });
+  await contact.click();
+  await expect(page.locator("#contact h2")).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await contact.click();
+  await expect(page.locator("#contact h2")).toBeInViewport();
+});
+
+test("a section link from another page stays on target while projects load", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route("https://api.github.com/**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.fulfill({
+      json: Array.from({ length: 12 }, (_, id) => ({
+        id, name: `repo-${id}`, html_url: "https://github.com", description: "Sample", language: "Go",
+        stargazers_count: 1, forks_count: 1, topics: ["go"], fork: false, archived: false, pushed_at: "2026-01-01T00:00:00Z",
+      })),
+    });
+  });
+  await page.goto("/platform");
+  await page.getByRole("navigation").first().getByRole("link", { name: "Speaking" }).click();
+  await expect(page.locator("#projects h3").nth(5)).toBeAttached();
+  await expect
+    .poll(() => page.locator("#speaking").evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBe(32);
+});
+
 test("an unknown address shows the not-found page", async ({ page }) => {
   await page.goto("/no-such-page");
   await expect(page.getByText("Page not found")).toBeVisible();

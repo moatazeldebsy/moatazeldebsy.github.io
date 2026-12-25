@@ -43,7 +43,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Appium Documentation", url: "https://appium.io/" },
-      { label: "Appium Introduction", url: "http://appium.io/docs/en/about-appium/intro/" }
+      { label: "Appium Introduction", url: "https://appium.io/docs/en/latest/intro/" }
     ],
     action: "Install Appium Inspector and use it to inspect the element tree of any app installed on your phone or emulator."
   },
@@ -160,7 +160,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Android Profiler Guide", url: "https://developer.android.com/studio/profile" },
-      { label: "Xcode Instruments Guide", url: "https://developer.apple.com/documentation/xcode/measuring-your-app-s-performance" }
+      { label: "Improving Your App's Performance (Apple)", url: "https://developer.apple.com/documentation/xcode/improving-your-app-s-performance" }
     ],
     action: "Use a performance profiler to measure your app's startup time. Can you identify one thing that is slowing it down?"
   },
@@ -228,7 +228,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Fastlane Examples", url: "https://docs.fastlane.tools/examples/" },
+      { label: "Fastlane Examples", url: "https://github.com/fastlane/examples" },
       { label: "Microsoft App Center Documentation", url: "https://learn.microsoft.com/en-us/appcenter/" }
     ],
     action: "Draw an ideal mobile CI/CD pipeline for your app, from 'git push' to 'App Store Release'."

@@ -111,7 +111,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP Top 10 for LLMs", url: "https://llmtop10.org" },
+      { label: "OWASP Top 10 for LLMs", url: "https://genai.owasp.org/llm-top-10/" },
       { label: "NVIDIA NeMo Guardrails", url: "https://github.com/NVIDIA/NeMo-Guardrails" }
     ],
     action: "Try to 'trick' a simple chatbot to ignore its rules using a basic prompt injection technique."
@@ -226,7 +226,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Test Automation University: AI in Testing", url: "https://testautomationuniversity.applitools.com" },
+      { label: "Test Automation University: AI in Testing", url: "https://testautomationu.applitools.com/" },
       { label: "Modern Testing: The Future of AI", url: "https://www.moderntesting.org" }
     ],
     action: "Document the results of an AI experiment you've conducted during this phase and present it to a peer."
