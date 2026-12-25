@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, FlaskConical } from "lucide-react";
 import { Accordion } from "@/components/ui/accordion";
@@ -9,14 +8,6 @@ import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { qaPhases, QA_AVAILABLE_DAYS } from "@/data/hundredDaysQaData";
 
 export default function HundredDaysQA() {
-  useEffect(() => {
-    document.title = "100 Days of Quality Engineering & Test Automation | Moataz Eldebsy";
-    document.querySelector('meta[name="description"]')?.setAttribute(
-      "content",
-      "A free 100-day curriculum for Quality Engineering: test strategy, automation, API & contract testing, mobile, performance, security, AI in testing and quality leadership."
-    );
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="bg-card border-b border-border">

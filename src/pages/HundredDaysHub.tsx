@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Rocket, FlaskConical } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
@@ -25,14 +24,6 @@ const tracks = [
 ];
 
 export default function HundredDaysHub() {
-  useEffect(() => {
-    document.title = "100 Days Learning Journeys | Moataz Eldebsy";
-    document.querySelector('meta[name="description"]')?.setAttribute(
-      "content",
-      "Free 100-day curricula: Platform Engineering & DevEx, and Quality Engineering & Test Automation."
-    );
-  }, []);
-
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="bg-card border-b border-border">
