@@ -1,3 +1,4 @@
+import awsLogo from "@/assets/aws-logo.svg";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 const categories = [
@@ -10,7 +11,7 @@ const categories = [
       
       { name: "Helm", logo: "https://cdn.simpleicons.org/helm" },
       { name: "Backstage", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/backstage/icon/color/backstage-icon-color.svg" },
-      { name: "AWS", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" },
+      { name: "AWS", logo: awsLogo },
       { name: "Crossplane", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/crossplane/icon/color/crossplane-icon-color.svg" },
       { name: "Istio", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/istio/icon/color/istio-icon-color.svg" },
       { name: "Cilium", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/cilium/icon/color/cilium_icon-color.svg" },
