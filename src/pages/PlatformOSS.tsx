@@ -65,24 +65,24 @@ const problems = [
 ];
 
 const capabilities = [
-  { icon: Package, title: "Developer portal", desc: "Backstage v1.55.3 with software catalog, TechDocs, Tech Radar (92 entries), an Engineering Intelligence dashboard and custom scaffolder actions." },
+  { icon: Package, title: "Developer portal", desc: "Backstage v1.56.2 with software catalog, TechDocs, Tech Radar (92 entries), an Engineering Intelligence dashboard and custom scaffolder actions." },
   { icon: Activity, title: "Engineering Intelligence", desc: "A new /engineering-intelligence page and /api/engineering-intelligence/* API that scores 7 dimensions (Platform, Developer Experience, Quality, Reliability, AI Engineering, Security, FinOps) with evidence and source timestamps, maps them onto a 5-level maturity model (Ad Hoc → Standardised → Platform Enabled → AI Enabled → Autonomous), and feeds an AI Advisor with recommendations. Ships with scripts/verify-engineering-intelligence.sh (ADR-0006)." },
-  { icon: Workflow, title: "59 scaffold templates", desc: "12 blessed golden-path templates plus 47 advanced ones covering services, infrastructure, QA, mobile, AI/ML and observability — including the LangGraph agent template (plan → select_tools → act → reflect → respond) that consumes the platform's 8 MCP servers via langchain-mcp-adapters instead of re-implementing tools. Adding one is a single line in backstage/catalog/all-templates.yaml." },
+  { icon: Workflow, title: "61 scaffold templates", desc: "12 blessed golden-path templates plus 49 more covering services, infrastructure, QA, mobile, AI/ML and observability — including the LangGraph agent template (plan → select_tools → act → reflect → respond) that consumes the platform's 8 MCP servers via langchain-mcp-adapters instead of re-implementing tools. Adding one is a single line in backstage/catalog/all-templates.yaml." },
   { icon: Sparkles, title: "Agentic Development Platform (ADP)", desc: "Opt-in agent layer on top of the AI/ML stack — dev-workflow agents (scaffold, code, test, review) and ops agents (cost, incidents, security), all gated by a human-in-the-loop approval layer with its own /approvals UI before any mutating action. Enable with ./scripts/bootstrap-ai.sh --adp." },
   { icon: Cloud, title: "Single-region, multi-AZ AWS", desc: "A deliberately simpler production topology on EKS 1.35 across three availability zones, with the control plane set to upgrade at end of standard support instead of sliding into billed extended support. The golden-path chart spreads replicas across zones by default, while medium and large profiles add highly available Backstage, ArgoCD with Redis Sentinel, and Grafana backed by Multi-AZ Postgres (ADR-0009)." },
   { icon: ShieldCheck, title: "AWS architecture re-review", desc: "Five hardening passes closed the gaps a re-review found: Crossplane now explicitly denies the platform's own S3 / RDS / DynamoDB / SQS names so a free-form claim can't adopt the Backstage database, catalog identity comes only from the GitHub org, unauthenticated UIs (KAgent UI, MLflow, Langfuse, Argo Workflows) moved to an internal ALB, platform pods moved off spot onto an on-demand NodePool, KAgent runs on RDS, Velero covers every namespace with backup-failure alerts, and EKS audit logs, VPC flow logs and cost alerts that actually reach Slack close the loop. Recovery is a documented Regional Rebuild runbook: rebuild from IaC in another region." },
   { icon: DollarSign, title: "Cost-aware AWS profiles", desc: "Bootstrap with --profile small, medium or large. Non-production environments use diversified spot capacity, platform UIs share one ALB instead of creating one per service, and optional VPC endpoints, database capacity and high-availability controls scale with the selected profile." },
   { icon: Smartphone, title: "Mobile platform", desc: "7 mobile golden-path templates (Android, iOS, Flutter, SDK, Code Signing, App Store Deploy, Device Farm), a rendered mobile scorecard (5 checks / 9 facts), plus provider-agnostic device farms and cloud browser grids — Local Emulator, BrowserStack, Sauce Labs or LambdaTest, each with its own credential keys." },
-  { icon: Bug, title: "18 QA testing templates", desc: "Playwright E2E, k6 Performance, Pact Contract, Newman API, ZAP DAST, Datadog Synthetic, Visual Regression, Accessibility (axe), BDD Cucumber, Appium Mobile, Chaos Mesh, Stryker Mutation, Testcontainers Integration, DeepEval LLM Eval, Unit, Component, IaC and Flutter Integration — plus an enable-contract-testing template for MCP-driven contract gates." },
+  { icon: Bug, title: "19 QA testing templates", desc: "Playwright E2E, k6 Performance, Pact Contract, Newman API, ZAP DAST, Datadog Synthetic, Visual Regression, Accessibility (axe), BDD Cucumber, Appium and Mobilewright Mobile, Chaos Mesh, Stryker Mutation, Testcontainers Integration, DeepEval LLM Eval, Unit, Component, IaC and Flutter Integration — plus an enable-contract-testing template for MCP-driven contract gates." },
   { icon: Bot, title: "Agentic E2E test runner", desc: "A Claude QA agent drives the real Backstage portal — it signs in, opens the catalog and verifies outcomes instead of asserting on selectors. Configured at the repo root with e2e + @e2e-dev/web, it starts portal-local Backstage through Docker Compose, reuses an instance that is already up and keeps its artifacts under .e2e/. Ships with a smoke test and a catalog-discovery test; run it with npm run test:e2e." },
   { icon: Layers, title: "Team isolation", desc: "Per-team namespace with quota, LimitRange, NetworkPolicy and an ArgoCD AppProject, plus a per-team SecretStore, Grafana folder and Kyverno-injected idp:team cost tags." },
   { icon: Cloud, title: "Crossplane self-serve infrastructure", desc: "Developers request per-service S3 buckets, RDS databases, DynamoDB tables, MSK topics and SQS queues through five scaffolder templates. Claims live in Git, register their Resource entity in the catalog, and are reconciled by ArgoCD through least-privilege IRSA providers." },
   { icon: Sparkles, title: "AI/ML platform", desc: "KAgent agents on Claude + OpenAI GPT-4o (incl. a contract-assistant agent enabled by default), MLflow tracking with an in-portal MLflow page in Backstage, Model Serving API (Ollama / vLLM), Prompt Lifecycle Management, Argo Workflows for ML pipelines, an AI scorecard and cost attribution. AI/ML surfaces hide themselves in Backstage when the AI stack isn't installed." },
-  { icon: Layers, title: "Eight MCP servers", desc: "IDP, QA, Contract, GitHub, Cost, ArgoCD, Incident and Security MCP servers expose platform actions to agents and IDE assistants — all wired into Backstage, with seven role-based Claude platform skills shipped in the repo." },
+  { icon: Layers, title: "Eight MCP servers", desc: "IDP, QA, Contract, GitHub, Cost, ArgoCD, Incident and Security MCP servers expose platform actions to agents and IDE assistants — all wired into Backstage, and listed in the catalog next to the KAgent agents that use them, with eight role-based Claude platform skills shipped in the repo." },
   { icon: Network, title: "AI Gateway — one door for tools and models", desc: "All MCP tool traffic and model calls route through a single AI Gateway (agentgateway v1.5.0, ~9 MiB). One ai-gateway toolserver replaces eight per-server registrations, with shared telemetry (mcp_tool_calls_total with outcome labels), a Prometheus ServiceMonitor, failOpen so an absent ADP-only target never kills a session, and no internet-facing ALBs on the MCP servers. Admin console at ai-gateway.idp.local; --skip-gateway falls back to direct MCP connections (ADR-0007)." },
-  { icon: KeyRound, title: "LiteLLM — multi-provider model backend", desc: "Anthropic and Amazon Bedrock behind one endpoint, with virtual keys and per-team spend tracking surfaced as a LiteLLM Spend page in Backstage and a dashboard at litellm.idp.local. Now installed by default locally as well as on AWS, because every AI Gateway model entry resolves through it — opt out with --skip-litellm (ADR-0008)." },
+  { icon: KeyRound, title: "LiteLLM — multi-provider model backend", desc: "Anthropic and Amazon Bedrock behind one endpoint, with virtual keys and monthly budgets. Every agent and scaffolded LLM app calls models with its own key (ADR-0010), and spend per service shows up in Grafana, on the entity page and on the LiteLLM Spend page in Backstage. Installed by default locally as well as on AWS, because every AI Gateway model entry resolves through it — opt out with --skip-litellm (ADR-0008)." },
   { icon: Activity, title: "LLM observability (Langfuse)", desc: "An AI Observability page in Backstage backed by Langfuse — prompt/completion, token counts, cost and latency for every KAgent run and every tool call across all 8 MCP servers, plus versioned agent prompts with a CI drift gate. Installed by default in local bootstrap (prints the admin login when done) and on AWS (RDS + S3, IRSA-scoped) — opt out with --skip-langfuse." },
-  { icon: CheckCircle2, title: "Agent approvals, consent and verified identity", desc: "Every mutating agent action stops at an approval gate — an approval-service plus an agent_approvals Postgres table back a /approvals queue in Backstage. Phase 4b adds a consent/delegation gate: the user an agent acts for is verified server-side through Backstage's identity route instead of being trusted from a browser header, and mutating MCP tools check that the user actually consented to that agent acting for them." },
+  { icon: CheckCircle2, title: "Agent approvals, consent and verified identity", desc: "Every mutating agent action stops at an approval gate — an approval-service plus an agent_approvals Postgres table back a /approvals queue in Backstage. Approvals are risk-tiered and single-use: a provisioning agent can turn a plain request into the right Crossplane template with its cost, then wait for a teammate to approve before it opens the PR. A consent/delegation gate goes further: the user an agent acts for is verified server-side through Backstage's identity route instead of being trusted from a browser header, and mutating MCP tools check that the user actually consented to that agent acting for them." },
   { icon: ShieldCheck, title: "Compliance watcher", desc: "Catalog-state-driven watcher that notices when a scorecard check flips from passing to failing and tells the owning team — a Slack message plus a Jira ticket, on a configurable refresh interval, so quality regressions surface without anyone opening a dashboard." },
 
 
@@ -91,11 +91,14 @@ const capabilities = [
   { icon: ShieldCheck, title: "Shift-left quality programme", desc: "Bronze / Silver / Gold scorecard with 19 checks in Backstage Tech Insights + Grafana, now driven by one shared @internal/scorecard-core predicate package so the entity tab and the Tech Insights retriever can no longer drift. Plus a separate mobile scorecard (5 checks / 9 facts), PR gates for coverage ≥ 70%, vuln scan and static analysis, and an AI Scorecard for AI-Native services." },
   { icon: GitBranch, title: "Golden paths, previews and GitOps", desc: "One reusable Helm chart gives every service health checks, metrics, RBAC, a PodDisruptionBudget and default zone spreading, with optional Argo Rollouts. Label-driven pull requests can create preview environments, while ArgoCD owns service and team-namespace delivery." },
   { icon: Activity, title: "Observability, DORA + Datadog", desc: "Prometheus + Grafana locally, CloudWatch + Grafana on AWS, Loki + Tempo, PagerDuty and Sloth SLOs — including tool-call availability objectives for all 8 MCP servers. Backstage exposes Prometheus metrics on :9464, while per-team Slack routing, DORA, OpenCost and Datadog make ownership and impact visible." },
-  { icon: KeyRound, title: "Hardened security posture", desc: "The Dependabot backlog is closed across the whole repo — Backstage bumped to 1.55.3, plus patched overrides for the alerts with no upstream fix (fflate, browserslist, @graphql-tools/utils under mockttp). Security Hub aggregator + GuardDuty + CloudTrail org trail + WAF + Shield Advanced, real identity on AWS (guest auth removed, ADR-0004; catalog users and groups can no longer self-declare, RAG search requires auth), and coverage, vuln scan and static analysis gates on every PR." },
+  { icon: KeyRound, title: "Hardened security posture", desc: "Dependabot alerts are patched as they land — Backstage is on 1.56.2, with patched overrides for the alerts with no upstream fix (fflate, browserslist, @graphql-tools/utils under mockttp). Security Hub aggregator + GuardDuty + CloudTrail org trail + WAF + Shield Advanced, real identity on AWS (guest auth removed, ADR-0004; catalog users and groups can no longer self-declare, RAG search requires auth), and coverage, vuln scan and static analysis gates on every PR." },
   { icon: AlertTriangle, title: "Incident management", desc: "Durable incident state backed by GitHub issues as the source of truth (survives router restarts, no duplicate issues), one unified severity vocabulary, an Incidents page plus a per-entity Incidents tab in Backstage, and automatic postmortem drafting — an incident:needs-postmortem label triggers a workflow that opens a deterministic draft PR, with a 48h SLA nudge. Local Kind clusters no longer file incidents or postmortem PRs: the unscrapeable control-plane targets behind that noise are disabled locally." },
   { icon: Rocket, title: "Configurable progressive delivery", desc: "The golden-path Helm chart now ships both canary and blue-green rollout strategies with per-service analysis thresholds, validated by values.schema.json — pick your delivery model per service instead of inheriting one." },
   { icon: Sparkles, title: "Self-hosted model serving", desc: "A real Ollama deployment (no more mislabelled mock) plus a documented vLLM path and a mock backend for CI — three interchangeable serving modes for agents and the AI Assistant, recorded in ADR-0005." },
-  { icon: Workflow, title: "Argo Workflows ML & eval pipelines", desc: "Argo Workflows finally drives the ML training and LLM-eval pipelines it was installed for, with an automatic Kubernetes Job fallback when the CRD isn't present (ADR-0001)." },
+  { icon: Workflow, title: "Argo Workflows ML & eval pipelines", desc: "Argo Workflows drives the ML training and LLM-eval pipelines, including a weekly in-cluster eval run with an 80% pass gate, with an automatic Kubernetes Job fallback when the CRD isn't present (ADR-0001)." },
+  { icon: Activity, title: "Claude Metrics", desc: "Claude Code adoption, sessions, lines of code, cost and tool acceptance on a /claude-metrics page in Backstage, visible to engineering managers and platform admins. Locally it reads Claude Code's own OpenTelemetry metrics, so it needs no admin API key." },
+  { icon: ShieldCheck, title: "Signed quality evidence", desc: "CI signs every platform and service image with Cosign and attests whether tests and the coverage gate passed and how many critical vulnerabilities remain. On AWS, a Kyverno policy checks that evidence on admission, currently in audit mode." },
+  { icon: Wrench, title: "Guided installer", desc: "scripts/prereqs.sh checks your machine or AWS account, installs what is missing, and recommends a sizing profile with an estimated monthly AWS cost before anything is created." },
   { icon: Layers, title: "Type-aware entity tabs", desc: "Backstage entity tabs are filtered by annotation, so mobile SDKs, Terraform modules and test suites no longer show empty Kubernetes, DORA, on-call or SLO panels — 11 custom tabs, each shown only where it applies." },
   { icon: DollarSign, title: "AI/ML opt-in on AWS", desc: "--with-ai / --adp now gate the AWS infrastructure itself (RDS instance + two S3 buckets), not just the workloads — matching local behaviour and cutting the baseline AWS bill when you don't need the agent stack. MCP, agent-event-router and approval-service releases are all owned by ArgoCD via GitOps." },
 ];
@@ -108,14 +111,14 @@ const goldenPath = [
 ];
 
 const techStack: { category: string; tools: string[] }[] = [
-  { category: "Developer portal", tools: ["Backstage v1.55.3", "TechDocs", "Tech Radar (92 entries)", "Engineering Intelligence dashboard", "Custom scaffolder actions"] },
+  { category: "Developer portal", tools: ["Backstage v1.56.2", "TechDocs", "Tech Radar (92 entries)", "Engineering Intelligence dashboard", "Claude Metrics", "Custom scaffolder actions"] },
   { category: "Kubernetes", tools: ["Kind 1.33.1", "EKS 1.35", "EKS upgrade policy: STANDARD", "nginx ingress", "AWS Load Balancer Controller", "Karpenter 1.14.1 (v1 API)", "On-demand platform NodePool", "Spot for services", "Zone topology spreading", "HPA + PDB"] },
   { category: "GitOps & CI/CD", tools: ["GitHub Actions", "ArgoCD v3.4", "Argo Rollouts (canary + blue-green)", "PR preview environments", "ArgoCD-owned team namespaces", "Helm 3/4", "values.schema.json validation", "ECR"] },
   { category: "Infrastructure as Code", tools: ["Terraform ≥ 1.5 (CI 1.10.5)", "Crossplane", "VPC across 3 AZs", "EKS", "IAM (OIDC + IRSA)", "RDS Multi-AZ", "S3", "MSK", "DynamoDB", "SQS", "Secrets Manager", "Shared ALB", "Spot nodes", "CloudFront + WAF + Shield"] },
   { category: "Observability", tools: ["Prometheus (24h local retention)", "Grafana on Postgres", "Loki", "Tempo", "Langfuse (LLM traces)", "Sloth SLOs", "MCP tool-call SLOs", "PagerDuty", "Per-team Slack routing", "Incident store (GitHub issues)", "CloudWatch", "Datadog Agent + dd-trace APM", "DORA + DevEx exporter", "OpenCost"] },
-  { category: "Security & compliance", tools: ["Security Hub aggregator", "GuardDuty", "CloudTrail org trail", "WAF + Shield Advanced", "EKS audit + VPC flow logs", "Kyverno", "Gatekeeper cost tags", "IRSA", "Crossplane explicit Deny on platform names", "Internal ALB for unauthenticated UIs", "Velero (every namespace) + backup alerts", "GitHub Org Teams identity", "Compliance watcher (Slack + Jira)", "Consent & delegation gate"] },
+  { category: "Security & compliance", tools: ["Security Hub aggregator", "GuardDuty", "CloudTrail org trail", "WAF + Shield Advanced", "EKS audit + VPC flow logs", "Kyverno", "Cosign signatures + quality evidence", "Gatekeeper cost tags", "IRSA", "Crossplane explicit Deny on platform names", "Internal ALB for unauthenticated UIs", "Velero (every namespace) + backup alerts", "GitHub Org Teams identity", "Compliance watcher (Slack + Jira)", "Consent & delegation gate"] },
   { category: "AI / ML & agents", tools: ["AI Gateway (agentgateway v1.5.0)", "LiteLLM (multi-provider + virtual keys)", "KAgent", "LangGraph", "langchain-mcp-adapters", "Anthropic Claude", "Amazon Bedrock", "OpenAI GPT-4o", "Ollama / vLLM self-hosted", "MLflow", "Argo Workflows (ML + LLM eval)", "Agentic Development Platform (ADP)", "Approval service (HiTL)", "agent-event-router", "IDP MCP", "QA MCP", "Contract MCP", "GitHub MCP", "Cost MCP", "ArgoCD MCP", "Incident MCP", "Security MCP", "Langfuse", "Voyage AI Search", "RAG over TechDocs"] },
-  { category: "QA tooling", tools: ["Playwright", "k6", "Pact", "Newman", "ZAP", "Datadog Synthetic", "Visual Regression", "Accessibility (axe)", "Cucumber", "Appium", "Chaos Mesh", "Stryker", "Testcontainers", "DeepEval", "Unit", "Component", "IaC", "Flutter Integration", "Agentic E2E runner (e2e + Claude)", "Flaky-test exporter", "Bronze / Silver / Gold scorecard"] },
+  { category: "QA tooling", tools: ["Playwright", "k6", "Pact", "Newman", "ZAP", "Datadog Synthetic", "Visual Regression", "Accessibility (axe)", "Cucumber", "Appium", "Mobilewright", "Chaos Mesh", "Stryker", "Testcontainers", "DeepEval", "Unit", "Component", "IaC", "Flutter Integration", "Agentic E2E runner (e2e + Claude)", "Flaky-test exporter", "Bronze / Silver / Gold scorecard"] },
   { category: "Mobile", tools: ["Android", "iOS", "Flutter", "Mobile SDK", "Code Signing", "App Store Deploy", "Device Farm (provider-agnostic)", "Appium", "Local Emulator", "BrowserStack", "Sauce Labs", "LambdaTest"] },
 ];
 
@@ -275,6 +278,10 @@ function parseChangelog(md: string): Roadmap | null {
 const quickStart = `# 1. Click "Use this template" on GitHub, then clone your new repo
 git clone https://github.com/YOUR_ORG/YOUR_REPO.git && cd YOUR_REPO
 
+# Optional: check your machine and get a sizing recommendation
+./scripts/prereqs.sh --check
+./scripts/prereqs.sh --recommend
+
 # 2. Run the one script you need — it does everything else for you
 ./scripts/setup.sh
 # personalises placeholders, then asks "local or AWS" and runs the installer:
@@ -306,6 +313,7 @@ const aiBootstrap = `# Optional — AI/ML stack (run after the core setup)
 const awsBootstrap = `# Bootstrap on AWS (EKS) — one region across three AZs
 cp terraform/terraform.tfvars.example terraform/terraform.tfvars
 # Edit terraform.tfvars — set github_org, aws_region, cluster_name
+./scripts/prereqs.sh --recommend --target aws   # sizing profile + estimated monthly cost
 ./scripts/verify-secrets.sh   # confirm credentials/secrets are in place
 ./scripts/bootstrap.sh --profile small   # lean development environment
 ./scripts/bootstrap.sh --profile medium  # Multi-AZ data + HA platform services
@@ -323,11 +331,11 @@ idp scaffold service --name payments-api --type nodejs
 idp scaffold service --name payments-api --type python --local \\
   --owner payments-team --cost-center CC-1234   # labels the pipeline's Gatekeeper policy requires
 
-# Scaffold a QA test suite — 18 types available
+# Scaffold a QA test suite — 20+ types available
 idp scaffold test-suite --name payments-e2e   --type playwright    --service payments-api
 idp scaffold test-suite --name payments-load  --type k6            --service payments-api --vus 50 --duration 5m
 idp scaffold test-suite --name payments-a11y  --type accessibility --service payments-api --wcag wcag21aa
-idp scaffold test-suite --help   # list all 18 types
+idp scaffold test-suite --help   # list all types
 
 # Day-2: check the agent plane and ask it questions
 idp mcp status   # probes the AI Gateway, LiteLLM and all MCP + ADP servers
@@ -335,7 +343,7 @@ idp ai "which services are missing SLOs?"   # attributed when IDP_BACKSTAGE_USER
 
 
 const compatibility: { component: string; version: string }[] = [
-  { component: "Backstage", version: "v1.55.3" },
+  { component: "Backstage", version: "v1.56.2" },
   { component: "Kubernetes", version: "1.35 (EKS) · 1.33.1 (Kind)" },
   { component: "Helm", version: "3.x / 4.x" },
   { component: "Kind", version: "≥ 0.27" },
@@ -364,6 +372,7 @@ const localServices: { name: string; url: string; creds: string }[] = [
   { name: "MLflow page (portal)", url: "http://backstage.idp.local/mlflow", creds: "—" },
   { name: "AI Observability (Langfuse)", url: "http://backstage.idp.local/langfuse · http://langfuse.idp.local", creds: "installed by default; admin login printed at end of bootstrap" },
   { name: "Engineering Intelligence", url: "http://backstage.idp.local/engineering-intelligence", creds: "—" },
+  { name: "Claude Metrics", url: "http://backstage.idp.local/claude-metrics", creds: "engineering managers, platform admins" },
   { name: "Agent approvals (HiTL)", url: "http://backstage.idp.local/approvals", creds: "bootstrap-ai.sh --adp" },
   { name: "Argo Rollouts", url: "http://argo-rollouts.idp.local", creds: "—" },
   { name: "Tempo (traces)", url: "http://tempo.idp.local", creds: "—" },
@@ -404,7 +413,7 @@ const diagrams: Diagram[] = [
     caption: "Portal, golden path, GitOps, AI/ML + agents, quality, observability and infrastructure layers",
     description: "High-level view of the 8-layer platform: developers interact through Backstage, the golden-path Helm chart and GitOps pipeline provision services, while AI/ML agents, QA gates, observability and security run underneath.",
     bullets: [
-      "Backstage v1.55.3 portal with catalog, TechDocs and scaffolder",
+      "Backstage v1.56.2 portal with catalog, TechDocs and scaffolder",
       "Golden-path Helm chart + ArgoCD GitOps",
       "AI/ML stack, QA gates and observability built in",
     ],
@@ -626,7 +635,7 @@ export default function PlatformOSS() {
             A production-ready Internal Developer Platform template
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-8">
-            Backstage v1.55.3 developer portal, a golden-path Helm chart, 59 scaffold
+            Backstage v1.56.2 developer portal, a golden-path Helm chart, 61 scaffold
             templates (services, infrastructure, QA, mobile and AI/ML), an AI/ML platform
             (KAgent + MLflow + 8 MCP servers) with an opt-in Agentic Development
             Platform, human-in-the-loop agent approvals and Langfuse LLM
@@ -662,6 +671,14 @@ export default function PlatformOSS() {
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent hover:text-accent transition-colors"
             >
               <BookOpen size={16} /> Read the docs
+            </a>
+            <a
+              href={`${DOCS_URL}demo/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card text-foreground font-medium hover:border-accent hover:text-accent transition-colors"
+            >
+              <Globe size={16} /> Try the live demo
             </a>
           </div>
 

@@ -152,9 +152,9 @@ export default function GitHubProjectsSection() {
             </div>
             <h4 className="text-lg font-bold text-foreground mb-2">backstage-platform-template — Internal Developer Platform</h4>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-              A production-ready, open-source IDP template. Backstage v1.49.1 portal, a golden-path Helm chart,
-              <strong className="text-foreground"> 7 software templates + 13 QA testing scaffolds</strong>,
-              an AI/ML stack (KAgent + MLflow + MCP Server), Prometheus + Grafana observability,
+              A production-ready, open-source IDP template. Backstage portal, a golden-path Helm chart,
+              <strong className="text-foreground"> 60+ software templates</strong> (services, QA suites, mobile, AI/ML and infrastructure),
+              an AI/ML stack (KAgent, MLflow, Langfuse and 8 MCP servers), Prometheus + Grafana observability,
               and AWS EKS via Terraform — running locally on Kind in minutes. MIT-licensed and template-ready.
             </p>
             <div className="flex flex-wrap gap-2 mb-4">
