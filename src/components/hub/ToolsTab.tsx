@@ -4,6 +4,9 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { tools, toolCategories } from "@/data/hub/tools";
 
+// Logos too dark to see on the dark theme; shown in white there.
+const DARK_LOGOS = ["GitHub Actions", "CircleCI", "Helm", "Trivy", "GitHub Copilot"];
+
 export default function ToolsTab() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("All");
@@ -62,7 +65,12 @@ export default function ToolsTab() {
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 rounded-lg bg-muted/40 flex items-center justify-center shrink-0">
                 {tool.logo ? (
-                  <img src={tool.logo} alt="" className="w-6 h-6 object-contain" loading="lazy" />
+                  <img
+                    src={tool.logo}
+                    alt=""
+                    className={`w-6 h-6 object-contain ${DARK_LOGOS.includes(tool.name) ? "dark:brightness-0 dark:invert" : ""}`}
+                    loading="lazy"
+                  />
                 ) : (
                   <span className="text-xl">{tool.emoji ?? "🧩"}</span>
                 )}
