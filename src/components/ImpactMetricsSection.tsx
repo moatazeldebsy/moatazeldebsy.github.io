@@ -16,7 +16,7 @@ const metrics = [
   },
   {
     icon: Users,
-    value: "10+",
+    value: "~10",
     label: "Engineers led",
     detail: "Across two platform teams focused on DevEx and productivity",
   },
