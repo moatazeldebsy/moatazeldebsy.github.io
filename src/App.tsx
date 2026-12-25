@@ -3,15 +3,7 @@ import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import HundredDays from "./pages/HundredDays.tsx";
-import HundredDaysQA from "./pages/HundredDaysQA.tsx";
-import HundredDaysHub from "./pages/HundredDaysHub.tsx";
-import Hub from "./pages/Hub.tsx";
-import CheatSheetDetail from "./pages/CheatSheetDetail.tsx";
 import IDP from "./pages/IDP.tsx";
-import PlatformOSS from "./pages/PlatformOSS.tsx";
-import QualityEngineering from "./pages/QualityEngineering.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/ScrollToTop";
 import { lazy, Suspense } from "react";
@@ -33,6 +25,14 @@ const dayPages = Object.fromEntries(
     .filter((entry): entry is [number, LazyExoticComponent<ComponentType>] => entry !== null)
 );
 
+const Index = lazy(() => import("./pages/Index.tsx"));
+const HundredDays = lazy(() => import("./pages/HundredDays.tsx"));
+const HundredDaysQA = lazy(() => import("./pages/HundredDaysQA.tsx"));
+const HundredDaysHub = lazy(() => import("./pages/HundredDaysHub.tsx"));
+const Hub = lazy(() => import("./pages/Hub.tsx"));
+const CheatSheetDetail = lazy(() => import("./pages/CheatSheetDetail.tsx"));
+const PlatformOSS = lazy(() => import("./pages/PlatformOSS.tsx"));
+const QualityEngineering = lazy(() => import("./pages/QualityEngineering.tsx"));
 const QaLessonPage = lazy(() => import("./components/hundred-days/QaLessonPage"));
 
 const QaDayRoute = () => {
@@ -61,37 +61,41 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/100-days" element={<HundredDaysHub />} />
-          <Route path="/100-days/platform" element={<HundredDays />} />
-          <Route path="/hub" element={<Hub />} />
-          <Route path="/hub/cheatsheets/:slug" element={<CheatSheetDetail />} />
-          <Route path="/platform" element={<PlatformOSS />} />
-          <Route path="/qa" element={<QualityEngineering />} />
-          {/* <Route path="/idp" element={<IDP />} /> Temporarily hidden */}
-          {Array.from({ length: 100 }, (_, i) => {
-            const day = i + 1;
-            const DayComponent = dayPages[day];
-            return (
-              <Route
-                key={day}
-                path={`/100-days/day/${day}`}
-                element={
-                  <Suspense fallback={<DayFallback />}>
-                    <DayComponent />
-                  </Suspense>
-                }
-              />
-            );
-          })}
-          <Route path="/100-days/qa" element={<HundredDaysQA />} />
-          <Route path="/100-days-qa" element={<Navigate to="/100-days/qa" replace />} />
-          <Route path="/100-days-qa/day/:n" element={<Navigate to="/100-days/qa" replace />} />
-          <Route path="/100-days/qa/day/:day" element={<QaDayRoute />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <main>
+          <Suspense fallback={<DayFallback />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/100-days" element={<HundredDaysHub />} />
+              <Route path="/100-days/platform" element={<HundredDays />} />
+              <Route path="/hub" element={<Hub />} />
+              <Route path="/hub/cheatsheets/:slug" element={<CheatSheetDetail />} />
+              <Route path="/platform" element={<PlatformOSS />} />
+              <Route path="/qa" element={<QualityEngineering />} />
+              {/* <Route path="/idp" element={<IDP />} /> Temporarily hidden */}
+              {Array.from({ length: 100 }, (_, i) => {
+                const day = i + 1;
+                const DayComponent = dayPages[day];
+                return (
+                  <Route
+                    key={day}
+                    path={`/100-days/day/${day}`}
+                    element={
+                      <Suspense fallback={<DayFallback />}>
+                        <DayComponent />
+                      </Suspense>
+                    }
+                  />
+                );
+              })}
+              <Route path="/100-days/qa" element={<HundredDaysQA />} />
+              <Route path="/100-days-qa" element={<Navigate to="/100-days/qa" replace />} />
+              <Route path="/100-days-qa/day/:n" element={<Navigate to="/100-days/qa" replace />} />
+              <Route path="/100-days/qa/day/:day" element={<QaDayRoute />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
+        </main>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
