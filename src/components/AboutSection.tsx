@@ -4,9 +4,9 @@ import { Layers, Gauge, ShieldCheck, Cpu, Heart, Rocket, Lightbulb, Users } from
 const domains = [
   {
     icon: Layers,
-    title: "Platform Engineering & IDP",
+    title: "Platform Engineering & Self-Service",
     description:
-      "Built an Internal Developer Platform (IDP) with self-service infrastructure, reducing deployment lead time by ~30%. Terraform, Kubernetes, and golden paths at scale.",
+      "Building self-service tools and golden paths that make delivery more consistent, with Terraform and Kubernetes.",
   },
   {
     icon: Gauge,
@@ -18,7 +18,7 @@ const domains = [
     icon: ShieldCheck,
     title: "CI/CD & Quality Engineering",
     description:
-      "Reduced production defects by ~30% through automated CI/CD pipelines, shift-left testing strategies, and scalable automation frameworks (Espresso, XCUITest, Appium).",
+      "Improved release reliability through automated CI/CD pipelines, shift-left testing strategies, and scalable automation frameworks (Espresso, XCUITest, Appium).",
   },
   {
     icon: Cpu,
