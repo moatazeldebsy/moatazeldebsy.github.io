@@ -16,8 +16,8 @@ const contentSecurityPolicy = (): Plugin => ({
       const policy = [
         "default-src 'self'",
         `script-src 'self' ${hashes.join(" ")}`,
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com",
+        "style-src 'self' 'unsafe-inline'",
+        "font-src 'self'",
         "img-src 'self' data: https:",
         "connect-src 'self' https://api.github.com",
         "object-src 'none'",
@@ -41,6 +41,7 @@ export default defineConfig({
     },
   },
   plugins: [react(), contentSecurityPolicy()],
+  build: { manifest: true }, // read by scripts/copy-routes.mjs
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

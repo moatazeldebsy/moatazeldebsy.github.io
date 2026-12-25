@@ -34,9 +34,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CodeBlock from "@/components/hub/CodeBlock";
 import ScreenshotGallery from "@/components/platform/ScreenshotGallery";
-import platformArchitecture from "@/assets/platform-architecture.jpg";
-import awsArchitecture from "@/assets/aws-architecture.jpg";
-import interactionFlows from "@/assets/interaction-flows.jpg";
+import platformArchitecture from "@/assets/platform-architecture.webp";
+import awsArchitecture from "@/assets/aws-architecture.webp";
+import interactionFlows from "@/assets/interaction-flows.webp";
 import idpTeaser from "@/assets/idp-platform-teaser-16x9.mp4";
 import teaserPoster from "@/assets/idp-teaser-poster.jpg";
 
@@ -547,7 +547,7 @@ function ArchitectureShowcase({ setLightboxSrc }: { setLightboxSrc: (src: string
                   ? "border-accent bg-accent/5"
                   : "border-transparent hover:border-border"
               }`}
-              aria-label={`Show ${d.title} diagram`}
+              aria-label={`${activeId === d.id ? "Active View" : d.shortTitle}: show ${d.title} diagram`}
             >
               <div className="aspect-video bg-card rounded-md overflow-hidden border border-border">
                 <img
@@ -622,7 +622,7 @@ export default function PlatformOSS() {
         <div className="max-w-3xl mx-auto text-center">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors mb-8"
+            className="flex w-fit mx-auto items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors mb-8"
           >
             <ArrowLeft size={16} /> Back to Home
           </Link>
@@ -961,7 +961,7 @@ export default function PlatformOSS() {
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">Where it's heading</h2>
               <p className="text-xs text-muted-foreground mt-2">
                 Snapshot of{" "}
-                <a href="https://github.com/users/moatazeldebsy/projects/5" target="_blank" rel="noopener noreferrer" className="text-accent hover:underline">
+                <a href="https://github.com/users/moatazeldebsy/projects/5" target="_blank" rel="noopener noreferrer" className="text-accent underline">
                   GitHub Project
                 </a>{" "}
                 · Dec 25, 2026

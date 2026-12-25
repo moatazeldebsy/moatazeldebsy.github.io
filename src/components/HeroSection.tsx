@@ -1,5 +1,5 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
-import headshot from "@/assets/moataz-avatar.jpg";
+import headshot from "@/assets/moataz-avatar.webp";
 import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function HeroSection() {
@@ -140,6 +140,9 @@ export default function HeroSection() {
               <img
                 src={headshot}
                 alt="Moataz Eldebsy"
+                width={512}
+                height={512}
+                fetchPriority="high"
                 className="w-full h-full object-cover"
               />
             </div>

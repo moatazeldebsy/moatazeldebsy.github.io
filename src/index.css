@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -20,7 +28,7 @@
     --secondary-foreground: 220 20% 14%;
 
     --muted: 220 10% 94%;
-    --muted-foreground: 220 10% 46%;
+    --muted-foreground: 220 10% 44%;
 
     --accent: 36 80% 52%;
     --accent-foreground: 220 20% 14%;
@@ -38,7 +46,7 @@
     --surface-warm: 35 30% 97%;
     --hero-bg: 220 15% 96%;
     --hero-fg: 220 20% 14%;
-    --hero-muted: 220 10% 46%;
+    --hero-muted: 220 10% 44%;
     --section-alt: 35 20% 96%;
   }
 

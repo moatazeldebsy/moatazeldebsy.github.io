@@ -174,7 +174,7 @@ function CardContent({
 
       {/* Expand toggle */}
       <button
-        className={`flex items-center gap-1 text-xs font-medium text-accent transition-all ${
+        className={`flex items-center gap-1 py-1.5 -my-1.5 text-xs font-medium text-accent transition-all ${
           alignRight ? "ml-auto" : ""
         }`}
       >
