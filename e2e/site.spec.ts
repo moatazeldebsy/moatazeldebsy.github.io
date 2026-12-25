@@ -67,6 +67,19 @@ test("projects still show when GitHub refuses requests", async ({ page }) => {
   await expect(page.locator("#projects").getByText("saved-repo")).toBeVisible();
 });
 
+test("each main page has its own sharing image", async ({ page, request }) => {
+  const images = new Set<string>();
+  const paths = ["/", "/platform", "/qa", "/hub", "/100-days", "/100-days/platform", "/100-days/qa"];
+  for (const path of paths) {
+    await page.goto(path);
+    const url = await page.locator('meta[property="og:image"]').getAttribute("content");
+    const image = await request.get(new URL(url!).pathname);
+    expect(image.headers()["content-type"]).toBe("image/png");
+    images.add(url!);
+  }
+  expect(images.size).toBe(paths.length);
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();

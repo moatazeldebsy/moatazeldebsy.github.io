@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Menu, X, Download, GraduationCap, type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import Monogram from "@/components/Monogram";
 import ThemeToggle from "@/components/ThemeToggle";
 import { SHOW_CV_DOWNLOAD } from "@/lib/featureFlags";
 
@@ -78,11 +79,12 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto flex items-center justify-between section-padding py-4">
         <Link
           to="/"
-          className={`mr-6 text-lg font-semibold tracking-tight transition-colors ${
+          aria-label="Moataz Eldebsy, homepage"
+          className={`mr-6 shrink-0 transition-colors ${
             scrolled ? "text-foreground" : "text-hero-foreground"
           }`}
         >
-          ME
+          <Monogram className="h-6 w-auto" />
         </Link>
 
         {/* Desktop */}
