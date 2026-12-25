@@ -1,6 +1,5 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
 import { Link } from "react-router-dom";
-import PlatformGraphic from "@/components/PlatformGraphic";
 import headshot from "@/assets/moataz-avatar.webp";
 import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
@@ -113,18 +112,16 @@ export default function HeroSection() {
 
           {/* Headshot */}
           <div className="shrink-0 opacity-0 animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <PlatformGraphic>
-              <div className="relative mx-auto w-28 h-28 md:w-64 md:h-64 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-black/30">
-                <img
-                  src={headshot}
-                  alt="Moataz Eldebsy"
-                  width={512}
-                  height={512}
-                  fetchPriority="high"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            </PlatformGraphic>
+            <div className="w-28 h-28 md:w-64 md:h-64 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-black/30">
+              <img
+                src={headshot}
+                alt="Moataz Eldebsy"
+                width={512}
+                height={512}
+                fetchPriority="high"
+                className="w-full h-full object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
