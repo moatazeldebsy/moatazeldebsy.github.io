@@ -2,7 +2,7 @@ const rows = [
   { label: "Worked at", names: ["Aviv Group", "Bitrise", "Delivery Hero", "Zalando"], className: "text-lg font-semibold" },
   {
     label: "Spoken at",
-    names: ["WeAreDevelopers World Congress", "Droidcon Italy", "iOS Conf SG", "Craft Conference", "GitNation", "Android Worldwide"],
+    names: ["WeAreDevelopers World Congress", "Droidcon Berlin, UK and Italy", "iOS Conf SG", "Craft Conference", "GitNation", "Android Worldwide"],
     className: "text-sm md:text-base font-medium",
   },
 ];
