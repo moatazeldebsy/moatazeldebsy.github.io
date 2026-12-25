@@ -95,9 +95,14 @@ export default {
           "0%": { opacity: "0", transform: "translateX(20px)", filter: "blur(4px)" },
           "100%": { opacity: "1", transform: "translateX(0)", filter: "blur(0px)" },
         },
-        "badge-glow": {
-          "0%, 100%": { boxShadow: "0 0 0 0 hsl(var(--accent) / 0.45)", transform: "scale(1)" },
-          "50%": { boxShadow: "0 0 0 5px hsl(var(--accent) / 0)", transform: "scale(1.08)" },
+        // 8 seconds from commit to the teams, then a pause.
+        "pipeline-pulse": {
+          "0%": { strokeDashoffset: "5" },
+          "65%, 100%": { strokeDashoffset: "-101" },
+        },
+        "team-light": {
+          "0%, 62%, 100%": { opacity: "0.4" },
+          "68%, 78%": { opacity: "1" },
         },
       },
       animation: {
@@ -107,7 +112,8 @@ export default {
         "fade-in": "fade-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "slide-left": "slide-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards",
         "slide-right": "slide-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards",
-        "badge-glow": "badge-glow 2.2s ease-in-out infinite",
+        "pipeline-pulse": "pipeline-pulse 12s linear infinite",
+        "team-light": "team-light 12s ease-in-out infinite",
       },
     },
   },

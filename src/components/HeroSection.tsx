@@ -1,5 +1,6 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
 import { Link } from "react-router-dom";
+import PlatformGraphic from "@/components/PlatformGraphic";
 import headshot from "@/assets/moataz-avatar.webp";
 import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
@@ -16,7 +17,7 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative max-w-6xl mx-auto section-padding pt-24 pb-24 md:pt-6 md:pb-0 w-full">
+      <div className="relative max-w-6xl mx-auto section-padding pt-24 pb-24 xl:pt-6 xl:pb-0 w-full">
         <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-16">
           {/* Text content */}
           <div className="flex-1">
@@ -112,21 +113,23 @@ export default function HeroSection() {
 
           {/* Headshot */}
           <div className="shrink-0 opacity-0 animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <div className="w-28 h-28 md:w-64 md:h-64 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-black/30">
-              <img
-                src={headshot}
-                alt="Moataz Eldebsy"
-                width={512}
-                height={512}
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <PlatformGraphic>
+              <div className="relative mx-auto w-28 h-28 md:w-64 md:h-64 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-black/30">
+                <img
+                  src={headshot}
+                  alt="Moataz Eldebsy"
+                  width={512}
+                  height={512}
+                  fetchPriority="high"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </PlatformGraphic>
           </div>
         </div>
       </div>
 
-      <a href="#about" aria-label="Scroll to About section" className="absolute bottom-8 left-1/2 -translate-x-1/2 text-hero-muted hover:text-hero-foreground transition-colors animate-bounce">
+      <a href="#about" aria-label="Scroll to About section" className="absolute bottom-8 left-1/2 -translate-x-1/2 text-hero-muted hover:text-hero-foreground transition-colors">
         <ArrowDown size={20} />
       </a>
     </section>

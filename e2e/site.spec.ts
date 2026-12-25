@@ -80,6 +80,28 @@ test("each main page has its own sharing image", async ({ page, request }) => {
   expect(images.size).toBe(paths.length);
 });
 
+test("with reduced motion everything is visible and nothing moves", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const section of await page.locator("section").all()) {
+    await section.scrollIntoViewIfNeeded();
+    await expect(section.locator(".opacity-0:not([class*='group-hover']):not([class*='animate-']):not(.max-h-0)")).toHaveCount(0);
+  }
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveCSS("opacity", "1");
+});
+
+test("the menu fits the screen and doesn't cover the top of the homepage", async ({ page }) => {
+  await page.goto("/");
+  for (const width of [320, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator("nav button:visible").last()).toBeInViewport({ ratio: 1 });
+    const menu = await page.getByRole("navigation").first().boundingBox();
+    const text = await page.getByText("Engineering Manager · Berlin, open to remote").boundingBox();
+    expect(text!.y, `covered at ${width}px`).toBeGreaterThan(menu!.y + menu!.height);
+  }
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();

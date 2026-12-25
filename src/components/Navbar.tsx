@@ -37,7 +37,7 @@ function NavLabel({ item, active }: { item: NavItem; active?: boolean }) {
       {Icon && <Icon size={14} className={active ? "text-accent" : "text-accent/80"} aria-hidden="true" />}
       {item.label}
       {item.badge && (
-        <span className="animate-badge-glow rounded-full bg-accent px-1.5 py-[3px] text-[9px] font-bold uppercase leading-none tracking-wider text-accent-foreground">
+        <span className="rounded-full bg-accent px-1.5 py-[3px] text-[9px] font-bold uppercase leading-none tracking-wider text-accent-foreground">
           {item.badge}
         </span>
       )}
@@ -88,7 +88,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden xl:flex items-center gap-5">
           {navItems.map((item) => {
             const active = isActive(item);
             return item.isRoute ? (
@@ -134,7 +134,7 @@ export default function Navbar() {
         {/* Mobile toggle */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className={`lg:hidden p-2 rounded-lg transition-colors ${
+          className={`xl:hidden p-2 rounded-lg transition-colors ${
             scrolled ? "text-foreground" : "text-hero-foreground"
           }`}
           aria-label="Toggle menu"
@@ -145,7 +145,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {menuOpen && (
-        <div className="lg:hidden bg-background/95 backdrop-blur-md border-b border-border">
+        <div className="xl:hidden bg-background/95 backdrop-blur-md border-b border-border">
           <div className="flex flex-col gap-1 section-padding py-4">
             {navItems.map((item) => {
               const active = isActive(item);
