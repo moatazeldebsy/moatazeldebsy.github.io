@@ -36,7 +36,7 @@ const featuredTalks: FeaturedTalk[] = [
     venue: "WeAreDevelopers World Congress",
     location: "Berlin, Germany",
     date: "2026",
-    url: "https://www.wearedevelopers.com/world-congress",
+    url: "https://github.com/moatazeldebsy/copilot-testing-workshop",
     speaker: "Moataz Nabil · Software Engineering Manager, AVIV Group",
     abstract: [
       "Generative AI is rapidly changing how developers write code—but its impact on testing and quality engineering is often misunderstood. While tools like GitHub Copilot can dramatically speed up test creation, they can also introduce flaky tests, false confidence, and security risks if used without clear guardrails.",
@@ -178,7 +178,7 @@ export default function SpeakingSection() {
                         rel="noopener noreferrer"
                         className="mt-4 inline-flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-accent transition-colors"
                       >
-                        Event details
+                        Workshop materials
                         <ExternalLink size={11} className="text-accent" />
                       </a>
                     )}
