@@ -10,7 +10,6 @@ import PlatformHighlightSection from "@/components/PlatformHighlightSection";
 import BlogSection from "@/components/BlogSection";
 import SpeakingSection from "@/components/SpeakingSection";
 import CertificationsSection from "@/components/CertificationsSection";
-import BookRecommendationsSection from "@/components/BookRecommendationsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -29,7 +28,6 @@ export default function Index() {
       <BlogSection />
       <SpeakingSection />
       <CertificationsSection />
-      <BookRecommendationsSection />
       
       <ContactSection />
       <Footer />
