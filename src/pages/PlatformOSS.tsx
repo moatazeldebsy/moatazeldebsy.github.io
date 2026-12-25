@@ -132,7 +132,7 @@ type Roadmap = {
   planned: string[];
 };
 
-// Snapshot of https://github.com/users/moatazeldebsy/projects/5 taken 2026-12-25.
+// Based on https://github.com/users/moatazeldebsy/projects/5 as of 2026-12-25, with some items reworded.
 const roadmap: Roadmap = {
   shipped: [
     "DORA metrics Backstage homepage widget",
@@ -172,8 +172,7 @@ const roadmap: Roadmap = {
     "Network policies cluster-wide (default-deny)",
     "Enable HPA by default in service-template Helm chart",
     "ArgoCD AppProject per team",
-    "TLS on all ingresses",
-    "Backstage guest auth still enabled despite auth.environment: production",
+    "Real sign-in on AWS instead of guest access",
     "PostgreSQL SSL strict mode",
     "K8s API TLS verification",
     "Pin Backstage image tag off :latest",
@@ -231,9 +230,9 @@ const roadmap: Roadmap = {
     "Chaos engineering integration (Chaos Mesh)",
     "ArgoCD RBAC per team",
     "Disaster recovery runbook",
-    "No TLS on Backstage or ArgoCD — all ingresses serve plain HTTP",
-    "CSP connect-src allows any origin; upgrade-insecure-requests is off",
-    "Upgrade node-forge once a fix for GHSA-86w9-cpqp-85rv is released",
+    "HTTPS by default for every platform address",
+    "Stricter Content Security Policy for the portal",
+    "Ongoing dependency security updates",
   ],
 };
 
@@ -952,7 +951,7 @@ export default function PlatformOSS() {
             <div>
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">Where it's heading</h2>
               <p className="text-xs text-muted-foreground mt-2">
-                Snapshot of{" "}
+                Based on the{" "}
                 <a href="https://github.com/users/moatazeldebsy/projects/5" target="_blank" rel="noopener noreferrer" className="text-accent underline">
                   GitHub Project
                 </a>{" "}
