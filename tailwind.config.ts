@@ -17,6 +17,12 @@ export default {
         sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
       },
+      textColor: {
+        accent: {
+          DEFAULT: "hsl(var(--accent-text))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",

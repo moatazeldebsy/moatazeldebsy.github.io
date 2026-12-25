@@ -154,14 +154,19 @@ const statusConfig = {
   "To Read": { icon: Bookmark, color: "text-muted-foreground", bg: "bg-muted" },
 };
 
+const INITIAL_COUNT = 6;
+
 export default function BookRecommendationsSection() {
   const { ref, isVisible } = useScrollReveal();
   const [activeFilter, setActiveFilter] = useState<string>("All");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredBooks =
     activeFilter === "All"
       ? books
       : books.filter((b) => b.status === activeFilter);
+
+  const visibleBooks = showAll ? filteredBooks : filteredBooks.slice(0, INITIAL_COUNT);
 
   const counts = {
     All: books.length,
@@ -207,7 +212,10 @@ export default function BookRecommendationsSection() {
           {STATUS_FILTERS.map((filter) => (
             <button
               key={filter}
-              onClick={() => setActiveFilter(filter)}
+              onClick={() => {
+                setActiveFilter(filter);
+                setShowAll(false);
+              }}
               className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                 activeFilter === filter
                   ? "bg-accent text-accent-foreground shadow-md"
@@ -221,8 +229,8 @@ export default function BookRecommendationsSection() {
         </div>
 
         {/* Book Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-          {filteredBooks.map((book, i) => {
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5">
+          {visibleBooks.map((book, i) => {
             const config = statusConfig[book.status];
             const StatusIcon = config.icon;
             return (
@@ -254,7 +262,7 @@ export default function BookRecommendationsSection() {
                   <p className="text-xs text-muted-foreground mb-2 line-clamp-1">
                     {book.author}
                   </p>
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                     <span
                       className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full ${config.bg} ${config.color}`}
                     >
@@ -271,6 +279,16 @@ export default function BookRecommendationsSection() {
           })}
         </div>
 
+        {!showAll && filteredBooks.length > INITIAL_COUNT && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+            >
+              Show all {filteredBooks.length} books
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

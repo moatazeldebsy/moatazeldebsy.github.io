@@ -317,7 +317,7 @@ function ArticleRow({ article, isVisible, delay }: { article: Article; isVisible
           {article.description}
         </p>
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-xs font-medium text-accent/80 uppercase tracking-wide">{article.category}</span>
+          <span className="text-xs font-medium text-accent uppercase tracking-wide">{article.category}</span>
           <span className="text-muted-foreground/30">·</span>
           <span className="text-xs text-muted-foreground">{article.platform}</span>
         </div>
@@ -332,9 +332,12 @@ function ArticleRow({ article, isVisible, delay }: { article: Article; isVisible
   );
 }
 
+const INITIAL_COUNT = 6;
+
 export default function BlogSection() {
   const { ref, isVisible } = useScrollReveal();
   const [activeTag, setActiveTag] = useState<string>("All");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredArticles = useMemo(() => {
     if (activeTag === "All") return articles;
@@ -345,6 +348,9 @@ export default function BlogSection() {
   const rest = filteredArticles.filter((a) => !a.featured);
   const topFeatured = featured[0];
   const otherArticles = [...featured.slice(1), ...rest];
+  const visibleArticles = showAll
+    ? otherArticles
+    : otherArticles.slice(0, topFeatured ? INITIAL_COUNT - 1 : INITIAL_COUNT);
 
   return (
     <section id="blog" className="py-24 md:py-32 section-padding bg-section-alt">
@@ -390,7 +396,10 @@ export default function BlogSection() {
           {ALL_TAGS.map((tag) => (
             <button
               key={tag}
-              onClick={() => setActiveTag(tag)}
+              onClick={() => {
+                setActiveTag(tag);
+                setShowAll(false);
+              }}
               className={`text-xs font-medium px-4 py-1.5 rounded-full transition-all duration-200 ${
                 activeTag === tag
                   ? "bg-foreground text-background shadow-sm"
@@ -409,7 +418,7 @@ export default function BlogSection() {
 
         {/* Article list */}
         <div>
-          {otherArticles.map((article, i) => (
+          {visibleArticles.map((article, i) => (
             <ArticleRow
               key={i}
               article={article}
@@ -418,6 +427,17 @@ export default function BlogSection() {
             />
           ))}
         </div>
+
+        {!showAll && filteredArticles.length > INITIAL_COUNT && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => setShowAll(true)}
+              className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+            >
+              Show all {filteredArticles.length} articles
+            </button>
+          </div>
+        )}
 
         {/* Newsletter signup */}
         {SHOW_SUBSTACK_CTA && <NewsletterSignup isVisible={isVisible} />}

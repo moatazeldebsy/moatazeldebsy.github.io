@@ -52,7 +52,7 @@ export default function LeadershipPhilosophySection() {
                 <Compass size={20} className="text-accent" />
               </div>
               <div className="flex-1">
-                <div className="text-xs font-semibold tracking-widest text-accent/80 mb-1">
+                <div className="text-xs font-semibold tracking-widest text-accent mb-1">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <p className="text-base md:text-lg text-foreground leading-relaxed">{p}</p>
