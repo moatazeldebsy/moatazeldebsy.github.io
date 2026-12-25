@@ -6,7 +6,7 @@ const experiences = [
   {
     period: "Sep 2023 – Present",
     year: "2023",
-    title: "Engineering Manager, Platform Engineering & DevEx",
+    title: "Engineering Leader, QA and Platform",
     company: "Aviv Group",
     location: "Berlin",
     type: "Leadership",
@@ -18,7 +18,7 @@ const experiences = [
       "Led adoption of GitHub Copilot and Claude Code, with a focus on safe usage and governance",
       "Led incident management and cross-team response, with follow-up on root causes",
     ],
-    skills: ["Kubernetes", "Terraform", "Backstage", "GitHub Actions", "AI Tools"],
+    skills: ["Kubernetes", "Terraform", "GitHub Actions", "AI Tools"],
   },
   {
     period: "Apr 2021 – May 2023",

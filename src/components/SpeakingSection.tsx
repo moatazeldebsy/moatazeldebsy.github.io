@@ -21,7 +21,7 @@ const featuredTalks: FeaturedTalk[] = [
     url: "https://www.wearedevelopers.com/world-congress",
     videoUrl:
       "https://www.wearedevelopers.com/videos/100040-contract-testing-with-mcp-building-self-describing-self-testing-apis",
-    speaker: "Moataz Nabil · Software Engineering Manager, AVIV Group",
+    speaker: "Moataz Nabil · Engineering Leader, AVIV Group",
     abstract: [
       "Contract testing hasn't evolved—but our systems have.",
       "Today's APIs run in dynamic environments shaped by user context, feature flags, and increasingly, AI-driven behaviour. Yet most teams still rely on static OpenAPI specs, brittle consumer-driven contracts, and manually maintained test suites that quickly drift from reality.",
@@ -37,7 +37,7 @@ const featuredTalks: FeaturedTalk[] = [
     location: "Berlin, Germany",
     date: "2026",
     url: "https://github.com/moatazeldebsy/copilot-testing-workshop",
-    speaker: "Moataz Nabil · Software Engineering Manager, AVIV Group",
+    speaker: "Moataz Nabil · Engineering Leader, AVIV Group",
     abstract: [
       "Generative AI is rapidly changing how developers write code—but its impact on testing and quality engineering is often misunderstood. While tools like GitHub Copilot can dramatically speed up test creation, they can also introduce flaky tests, false confidence, and security risks if used without clear guardrails.",
       "In this hands-on workshop, we'll explore how to use GitHub Copilot effectively and responsibly for testing. Drawing from real-world experience rolling out AI-assisted developer tooling in platform and CI/CD environments, this session focuses on accelerating quality without sacrificing trust.",
