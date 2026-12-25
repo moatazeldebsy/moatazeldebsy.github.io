@@ -21,7 +21,7 @@ export default function Hub() {
             Back to Home
           </Link>
           <a
-            href="mailto:hello@moataz.dev?subject=Platform%20Engineering%20Hub%20%E2%80%94%20suggestion"
+            href="mailto:moatazeldebsy@gmail.com?subject=Platform%20Engineering%20Hub%20%E2%80%94%20suggestion"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-accent transition-colors"
           >
             <Mail size={14} />
@@ -73,7 +73,7 @@ export default function Hub() {
       <footer className="py-8 px-4 sm:px-6 border-t border-border">
         <div className="max-w-5xl mx-auto text-center">
           <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            ← Back to moataz.dev
+            ← Back to homepage
           </Link>
         </div>
       </footer>

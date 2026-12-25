@@ -222,7 +222,7 @@ export default function Day32() {
       <footer className="py-8 px-4 sm:px-6 border-t border-border">
         <div className="max-w-3xl mx-auto text-center">
           <Link to="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-            ← Back to moataz.dev
+            ← Back to homepage
           </Link>
         </div>
       </footer>
