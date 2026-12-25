@@ -1,6 +1,6 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
 import headshot from "@/assets/moataz-avatar.jpg";
-import { SHOW_CV_DOWNLOAD } from "@/lib/featureFlags";
+import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function HeroSection() {
   return (
@@ -76,16 +76,18 @@ export default function HeroSection() {
               <span className="text-accent font-medium">Quality Engineering</span>.
             </p>
 
-            <div className="max-w-md mb-8 opacity-0 animate-fade-up" style={{ animationDelay: "0.52s" }}>
-              <a
-                href="https://moataznabil.substack.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center h-10 px-5 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all shadow-lg shadow-accent/20"
-              >
-                Subscribe on Substack
-              </a>
-            </div>
+            {SHOW_SUBSTACK_CTA && (
+              <div className="max-w-md mb-8 opacity-0 animate-fade-up" style={{ animationDelay: "0.52s" }}>
+                <a
+                  href="https://moataznabil.substack.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center h-10 px-5 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-all shadow-lg shadow-accent/20"
+                >
+                  Subscribe on Substack
+                </a>
+              </div>
+            )}
 
             <div className="flex flex-wrap gap-4 mb-12 opacity-0 animate-fade-up" style={{ animationDelay: "0.6s" }}>
               <a

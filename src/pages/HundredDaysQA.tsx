@@ -5,6 +5,7 @@ import { Accordion } from "@/components/ui/accordion";
 import { Progress } from "@/components/ui/progress";
 import PhaseSection from "@/components/hundred-days/PhaseSection";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { qaPhases, QA_AVAILABLE_DAYS } from "@/data/hundredDaysQaData";
 
 export default function HundredDaysQA() {
@@ -57,11 +58,13 @@ export default function HundredDaysQA() {
         </div>
       </section>
 
-      <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
-        <div className="max-w-3xl mx-auto">
-          <NewsletterSignup isVisible={true} />
-        </div>
-      </section>
+      {SHOW_SUBSTACK_CTA && (
+        <section className="py-16 md:py-20 px-4 sm:px-6 bg-section-alt">
+          <div className="max-w-3xl mx-auto">
+            <NewsletterSignup isVisible={true} />
+          </div>
+        </section>
+      )}
 
       <footer className="py-8 px-4 sm:px-6 border-t border-border">
         <div className="max-w-5xl mx-auto text-center">
