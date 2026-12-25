@@ -159,6 +159,14 @@ test("the platform page keeps its reference material one click away", async ({ p
   await expect(page.getByText("Compliance watcher").first()).toBeVisible();
 });
 
+test("the tech stack shows the main tools first and the rest on request", async ({ page }) => {
+  await page.goto("/");
+  const stack = page.locator("#techstack");
+  await expect(stack.getByRole("listitem")).toHaveCount(17);
+  await stack.getByRole("button", { name: /^Show all \d+ tools$/ }).click();
+  await expect(stack.getByText("PostgreSQL")).toBeVisible();
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();
