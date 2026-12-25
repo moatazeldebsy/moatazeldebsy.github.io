@@ -12,12 +12,13 @@ type Repo = {
   forks_count: number;
   language: string | null;
   topics: string[];
+  fork: boolean;
 };
 
 const GITHUB_USERNAME = "moatazeldebsy";
 
 const PINNED_REPOS = [
-  "backstage-platform-starter",
+  "backstage-platform-template",
   "test-shop",
   "test-automation-practices",
   "Appium-Server-GitHub-Action",
@@ -25,6 +26,9 @@ const PINNED_REPOS = [
   "Espresso-TAU",
   "Appium-TAU",
 ];
+
+// Not projects: the GitHub profile README and this website.
+const HIDDEN_REPOS = ["moatazeldebsy", "moatazeldebsy.github.io"];
 
 const languageColors: Record<string, string> = {
   JavaScript: "bg-yellow-400",
@@ -48,22 +52,13 @@ export default function GitHubProjectsSection() {
 
   useEffect(() => {
     fetch(
-      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&type=owner`
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&type=owner&sort=pushed`
     )
       .then((res) => res.json())
       .then((data: Repo[]) => {
         if (Array.isArray(data)) {
-          // Sort: pinned first (in PINNED_REPOS order), then by stars
-          const sorted = data.sort((a, b) => {
-            const aIdx = PINNED_REPOS.indexOf(a.name);
-            const bIdx = PINNED_REPOS.indexOf(b.name);
-            const aPinned = aIdx !== -1;
-            const bPinned = bIdx !== -1;
-            if (aPinned && bPinned) return aIdx - bIdx;
-            if (aPinned !== bPinned) return aPinned ? -1 : 1;
-            return b.stargazers_count - a.stargazers_count;
-          });
-          setRepos(sorted);
+          // GitHub returns the most recently updated first; keep that order.
+          setRepos(data.filter((r) => !r.fork && !HIDDEN_REPOS.includes(r.name)));
         }
       })
       .catch(console.error)
@@ -155,7 +150,7 @@ export default function GitHubProjectsSection() {
                 In Progress
               </span>
             </div>
-            <h4 className="text-lg font-bold text-foreground mb-2">backstage-platform-starter — Internal Developer Platform</h4>
+            <h4 className="text-lg font-bold text-foreground mb-2">backstage-platform-template — Internal Developer Platform</h4>
             <p className="text-sm text-muted-foreground leading-relaxed mb-4">
               A production-ready, open-source IDP template. Backstage v1.49.1 portal, a golden-path Helm chart,
               <strong className="text-foreground"> 7 software templates + 13 QA testing scaffolds</strong>,
@@ -177,7 +172,7 @@ export default function GitHubProjectsSection() {
                 Explore the platform <ArrowRight size={12} />
               </Link>
               <a
-                href="https://github.com/moatazeldebsy/backstage-platform-starter"
+                href="https://github.com/moatazeldebsy/backstage-platform-template"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border border-border text-foreground hover:border-accent hover:text-accent transition-colors"
