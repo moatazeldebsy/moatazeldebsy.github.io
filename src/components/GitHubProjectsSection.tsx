@@ -19,12 +19,12 @@ const GITHUB_USERNAME = "moatazeldebsy";
 
 const PINNED_REPOS = [
   "backstage-platform-template",
+  "claude-metrics-viewer",
+  "mobilewright-action",
+  "qa-engineering-deep-dive",
   "test-shop",
   "test-automation-practices",
   "Appium-Server-GitHub-Action",
-  "TestCafe-TAU",
-  "Espresso-TAU",
-  "Appium-TAU",
 ];
 
 // Not projects: the GitHub profile README and this website.

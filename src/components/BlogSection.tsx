@@ -15,6 +15,7 @@ const TAG_MAP: Record<string, string> = {
   "Mobile DevOps": "DevOps",
   "Mobile CI/CD": "DevOps",
   "Platform Engineering": "Platform",
+  "Incident Management": "DevOps",
   "Cloud Computing": "Cloud",
   "AWS": "Cloud",
 };
@@ -33,23 +34,43 @@ type Article = {
 
 const articles: Article[] = [
   {
+    title: "When Systems Break: It's Not Just an Incident, It's a Business Impact",
+    description:
+      "A payment outage goes unnoticed for about five hours. What it teaches about the incident lifecycle, prevention, and metrics such as MTTD, MTTA and MTTR.",
+    url: "https://www.linkedin.com/pulse/when-systems-break-its-just-incident-business-impact-moataz-eldebsy-clrvf",
+    platform: "LinkedIn",
+    category: "Incident Management",
+    date: "Nov 2026",
+    featured: true,
+  },
+  {
     title: "Platform Engineering: The Hidden Trap",
     description:
       "Platform engineering promises to make everyone's life easier. It often does the opposite — exploring the hidden challenges and traps of building internal platforms.",
     url: "https://www.linkedin.com/pulse/platform-engineering-hidden-trap-moataz-eldebsy-d4b1f",
     platform: "LinkedIn",
     category: "Platform Engineering",
-    date: "2025",
+    date: "Mar 2026",
     featured: true,
   },
   {
-    title: "The Engineering Management Iceberg: A Personal Insight",
+    title: "Engineering Management is an Iceberg: A Personal Insight",
     description:
       "What lies beneath the surface of engineering management — the hidden challenges, trade-offs, and personal growth that define the role beyond what's visible.",
     url: "https://www.linkedin.com/pulse/engineering-management-iceberg-personal-insight-moataz-nabil-rkedf/",
     platform: "LinkedIn",
     category: "Engineering Leadership",
-    date: "2024",
+    date: "Feb 2026",
+    featured: true,
+  },
+  {
+    title: "Platform Engineering with AWS: What You Need to Know",
+    description:
+      "A deep dive into how AWS services support platform engineering practices, from infrastructure automation to developer self-service.",
+    url: "https://dev.to/aws-builders/platform-engineering-with-aws-what-you-need-to-know-23b8",
+    platform: "Dev.to",
+    category: "Platform Engineering",
+    date: "Mar 2025",
     featured: true,
   },
   {
@@ -107,16 +128,6 @@ const articles: Article[] = [
     platform: "Medium",
     category: "Mobile DevOps",
     date: "Apr 2023",
-  },
-  {
-    title: "Platform Engineering with AWS: What You Need to Know",
-    description:
-      "A deep dive into how AWS services support platform engineering practices, from infrastructure automation to developer self-service.",
-    url: "https://dev.to/aws-builders/platform-engineering-with-aws-what-you-need-to-know-23b8",
-    platform: "Dev.to",
-    category: "Platform Engineering",
-    date: "Mar 2025",
-    featured: true,
   },
   {
     title: "The Key Responsibilities of a Software Quality Manager",
@@ -381,8 +392,8 @@ export default function BlogSection() {
             }`}
             style={{ animationDelay: "0.15s" }}
           >
-            Sharing experiences and learnings from my journey in quality engineering,
-            mobile DevOps, and test automation.
+            Sharing experiences and learnings from my journey in platform engineering,
+            engineering leadership, and quality engineering.
           </p>
         </div>
 
