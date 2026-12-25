@@ -1,4 +1,4 @@
-# moataznabil.blog
+# moatazeldebsy.github.io
 
 Personal website of Moataz Eldebsy. React, Vite and Tailwind, hosted on GitHub Pages.
 
