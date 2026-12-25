@@ -1,4 +1,4 @@
-/** "ME" logo. The orange line and dot are the same as in the sharing images (scripts/make-share-images.mjs). */
+/** "ME" logo. Also drawn in the sharing images: scripts/make-share-images.mjs. */
 export default function Monogram({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 62 32" fill="none" strokeWidth="5" className={className} role="img" aria-label="ME">

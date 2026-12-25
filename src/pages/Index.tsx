@@ -1,8 +1,8 @@
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import ImpactMetricsSection from "@/components/ImpactMetricsSection";
-import AboutSection from "@/components/AboutSection";
-import LeadershipPhilosophySection from "@/components/LeadershipPhilosophySection";
+import ProofStrip from "@/components/ProofStrip";
+import InterviewSection from "@/components/InterviewSection";
+import StrengthsSection from "@/components/StrengthsSection";
 import TechStackSection from "@/components/TechStackSection";
 import ExperienceSection from "@/components/ExperienceSection";
 import GitHubProjectsSection from "@/components/GitHubProjectsSection";
@@ -19,9 +19,9 @@ export default function Index() {
     <div className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <ImpactMetricsSection />
-      <AboutSection />
-      <LeadershipPhilosophySection />
+      <ProofStrip />
+      <InterviewSection />
+      <StrengthsSection />
       <TechStackSection />
       <ExperienceSection />
       <GitHubProjectsSection />

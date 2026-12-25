@@ -63,13 +63,12 @@ const html = ({ eyebrow, title, text, note }) => `<!doctype html><style>
     linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 64px 64px; }
   body::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 64px 64px; }
   .logo { position: absolute; left: 72px; top: 60px; height: 40px; }
-  main { position: absolute; left: 72px; top: 136px; width: 700px; height: 340px; display: flex; flex-direction: column; justify-content: center; }
+  main { position: absolute; left: 72px; top: 120px; width: 700px; height: 450px; display: flex; flex-direction: column; justify-content: center; }
   .eyebrow { font-size: 20px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #e79723; margin-bottom: 18px; }
   h1 { font-size: ${title.length > 36 ? 52 : 62}px; line-height: 1.1; letter-spacing: -.025em; text-wrap: balance; margin-bottom: 22px; }
   .text { font-size: 28px; line-height: 1.4; color: #b4b9c4; text-wrap: pretty; }
   .note { margin-top: 24px; font-size: 21px; line-height: 1.4; font-weight: 500; color: #4ade80; }
-  img { position: absolute; right: 72px; top: 126px; width: 300px; height: 300px; border-radius: 50%; border: 5px solid #e79723; }
-  .line { position: absolute; left: 0; bottom: 0; }
+  img { position: absolute; right: 72px; top: 185px; width: 320px; height: 320px; border-radius: 50%; border: 5px solid #e79723; }
   .name { position: absolute; right: 72px; top: 60px; font-size: 22px; line-height: 40px; color: #b4b9c4; }
 </style>
 <svg class="logo" viewBox="0 0 62 32" fill="none" stroke="#f5f3ef" stroke-width="5">
@@ -78,11 +77,7 @@ const html = ({ eyebrow, title, text, note }) => `<!doctype html><style>
 </svg>
 <div class="name">moatazeldebsy.github.io</div>
 <main><p class="eyebrow">${escape(eyebrow)}</p><h1>${escape(title)}</h1><p class="text">${escape(text)}</p>${note ? `<p class="note">${escape(note)}</p>` : ""}</main>
-<img src="data:image/webp;base64,${portrait}">
-<svg class="line" width="1200" height="130" font-family="Inter" font-size="20" font-weight="500" fill="#b4b9c4">
-  <path d="M0 42H1200" stroke="#e79723" stroke-width="3"/>
-  ${["commit", "test", "deploy"].map((step, i) => `<circle cx="${80 + i * 260}" cy="42" r="8" fill="#e79723"/><text x="72" dx="${i * 260}" y="82">${step}</text>`).join("")}
-</svg>`;
+<img src="data:image/webp;base64,${portrait}">`;
 
 mkdirSync("public/og", { recursive: true });
 const browser = await chromium.launch();

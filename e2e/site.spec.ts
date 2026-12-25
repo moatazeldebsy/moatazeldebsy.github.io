@@ -83,8 +83,11 @@ test("each main page has its own sharing image", async ({ page, request }) => {
 test("with reduced motion everything is visible and nothing moves", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(page.locator("#contact")).toBeAttached();
   for (const section of await page.locator("section").all()) {
-    await section.scrollIntoViewIfNeeded();
+    // Tall sections show their parts one by one, so go to the top and then to the bottom.
+    await section.evaluate((element) => element.scrollIntoView({ block: "start" }));
+    await section.evaluate((element) => element.scrollIntoView({ block: "end" }));
     await expect(section.locator(".opacity-0:not([class*='group-hover']):not([class*='animate-']):not(.max-h-0)")).toHaveCount(0);
   }
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
@@ -100,6 +103,19 @@ test("the menu fits the screen and doesn't cover the top of the homepage", async
     const text = await page.getByText("Engineering Manager · Berlin, open to remote").boundingBox();
     expect(text!.y, `covered at ${width}px`).toBeGreaterThan(menu!.y + menu!.height);
   }
+});
+
+test("each interview question shows its own answer", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#about button")).toHaveCount(4);
+  const answer = page.locator("#about [aria-live]");
+  const answers = new Set<string>();
+  for (const question of await page.locator("#about button").all()) {
+    await question.click();
+    await expect(question).toHaveAttribute("aria-pressed", "true");
+    answers.add(await answer.innerText());
+  }
+  expect(answers.size).toBe(4);
 });
 
 test("every talk shows after Show all, with a picture or its event name", async ({ page }) => {

@@ -20,24 +20,20 @@ export default function HeroSection() {
         <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-16">
           {/* Text content */}
           <div className="flex-1">
-            <p className="text-hero-muted text-xs md:text-sm font-medium tracking-wide md:tracking-widest uppercase mb-3 md:mb-6 opacity-0 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+            <p className="text-sm md:text-base font-semibold mb-1 opacity-0 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+              Moataz Eldebsy <span className="font-normal text-hero-muted">(also known as Moataz Nabil)</span>
+            </p>
+            <p className="text-accent text-xs md:text-sm font-semibold tracking-wide md:tracking-wider uppercase mb-5 opacity-0 animate-fade-in" style={{ animationDelay: "0.15s" }}>
               Engineering Manager · Berlin, open to remote
             </p>
 
-            <h1 className="text-4xl md:text-5xl font-bold leading-tight mb-1 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
-              Moataz Eldebsy
+            <h1 className="text-4xl lg:text-5xl xl:text-[3.25rem] font-bold leading-[1.1] mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+              Hi, I'm Moataz. I&nbsp;help developers ship faster, with fewer defects.
             </h1>
-            <p className="text-sm text-hero-muted mb-4 opacity-0 animate-fade-up" style={{ animationDelay: "0.25s" }}>
-              Also known as Moataz Nabil
-            </p>
 
-            <p className="text-xl md:text-2xl font-medium leading-snug max-w-xl mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.3s" }}>
-              I lead platform and quality engineering teams that help developers ship faster, with fewer defects.
-            </p>
-
-            <p className="text-base text-hero-muted leading-relaxed max-w-xl mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.38s" }}>
-              At Aviv Group I lead two platform teams of about 10 engineers. We build self-service tools, and our work
-              supports about 25 engineering teams. Before that, I worked at Bitrise, Delivery Hero and Zalando.
+            <p className="text-base md:text-lg text-hero-muted leading-relaxed max-w-xl mb-6 opacity-0 animate-fade-up" style={{ animationDelay: "0.38s" }}>
+              With 15+ years in software, I now lead two platform teams at Aviv Group. Our work supports about 25
+              engineering teams.
             </p>
 
             <p className="inline-flex items-center gap-3 mb-8 px-4 py-2.5 rounded-xl border border-green-500/30 bg-green-500/10 text-sm font-medium text-green-800 dark:text-green-400 opacity-0 animate-fade-up" style={{ animationDelay: "0.45s" }}>
