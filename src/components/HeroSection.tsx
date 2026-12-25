@@ -42,7 +42,7 @@ export default function HeroSection() {
 
             <p className="inline-flex items-center gap-3 mb-8 px-4 py-2.5 rounded-xl border border-green-500/30 bg-green-500/10 text-sm font-medium text-green-800 dark:text-green-400 opacity-0 animate-fade-up" style={{ animationDelay: "0.45s" }}>
               <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-green-500" aria-hidden="true" />
-              Open to Engineering Manager and Head of Platform Engineering roles
+              Open to Engineering Manager, Head of Platform and Head of Quality Engineering roles
             </p>
 
             {SHOW_SUBSTACK_CTA && (
