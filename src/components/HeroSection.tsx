@@ -1,11 +1,11 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
 import { Link } from "react-router-dom";
-import headshot from "@/assets/moataz-avatar.webp";
+import stagePhoto from "@/assets/stage.webp";
 import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center bg-hero text-hero-foreground overflow-hidden section-padding">
+    <section className="relative min-h-screen flex flex-col md:flex-row md:items-center bg-hero text-hero-foreground overflow-hidden section-padding">
       {/* Subtle grid pattern */}
       <div
         className="absolute inset-0 opacity-[0.04]"
@@ -16,10 +16,22 @@ export default function HeroSection() {
         }}
       />
 
-      <div className="relative max-w-6xl mx-auto pt-24 pb-24 xl:pt-6 xl:pb-0 w-full">
-        <div className="flex flex-col-reverse md:flex-row items-center gap-6 md:gap-16">
+      {/* Stage photo: above the text on phones, the right side of the screen otherwise */}
+      <div className="hero-photo relative -mx-6 h-80 shrink-0 overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mx-0 md:h-auto md:w-1/2 opacity-0 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+        <img
+          src={stagePhoto}
+          alt="Moataz Eldebsy giving a talk on stage"
+          width={800}
+          height={1040}
+          fetchPriority="high"
+          className="h-full w-[114%] max-w-none -ml-[14%] md:w-full md:ml-0 object-cover object-[50%_12%] md:object-[45%_12%] dark:brightness-[0.82]"
+        />
+      </div>
+
+      <div className="relative max-w-6xl mx-auto pt-2 pb-24 md:pt-24 xl:pt-6 xl:pb-0 w-full">
+        <div>
           {/* Text content */}
-          <div className="flex-1">
+          <div className="md:w-[54%] xl:w-[59%]">
             <p className="text-sm md:text-base font-semibold mb-1 opacity-0 animate-fade-in" style={{ animationDelay: "0.1s" }}>
               Moataz Eldebsy <span className="font-normal text-hero-muted">(also known as Moataz Nabil)</span>
             </p>
@@ -27,7 +39,7 @@ export default function HeroSection() {
               Engineering Manager · Berlin, open to remote
             </p>
 
-            <h1 className="text-4xl lg:text-5xl xl:text-[3.25rem] font-bold leading-[1.1] mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
+            <h1 className="text-4xl lg:text-[2.75rem] xl:text-5xl font-bold leading-[1.1] mb-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.2s" }}>
               I&nbsp;help developers ship faster, with fewer defects.
             </h1>
 
@@ -103,20 +115,6 @@ export default function HeroSection() {
               <a href="https://dev.to/moataznabil" target="_blank" rel="noopener noreferrer" className="text-hero-muted hover:text-hero-foreground transition-colors" aria-label="Dev.to">
                 <BookOpen size={20} />
               </a>
-            </div>
-          </div>
-
-          {/* Headshot */}
-          <div className="shrink-0 opacity-0 animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <div className="w-28 h-28 md:w-64 md:h-64 rounded-full overflow-hidden ring-4 ring-accent/20 shadow-2xl shadow-black/30">
-              <img
-                src={headshot}
-                alt="Moataz Eldebsy"
-                width={512}
-                height={512}
-                fetchPriority="high"
-                className="w-full h-full object-cover"
-              />
             </div>
           </div>
         </div>

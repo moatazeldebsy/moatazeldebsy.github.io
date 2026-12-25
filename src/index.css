@@ -136,3 +136,15 @@
     background: hsl(var(--accent));
   }
 }
+
+/* The hero photo fades into the page: top and bottom on phones, top and left otherwise. */
+.hero-photo {
+  mask-image: linear-gradient(to bottom, transparent, #000 30%, #000 75%, transparent);
+}
+
+@media (min-width: 768px) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, transparent 12%, #000 34%), linear-gradient(to bottom, transparent 3.5rem, #000 9rem);
+    mask-composite: intersect;
+  }
+}
