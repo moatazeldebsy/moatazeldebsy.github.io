@@ -14,7 +14,7 @@ export const learning: LearningResource[] = [
   { title: "DevEx Digest", type: "Newsletter", description: "Curated DevEx research and case studies.", url: "https://getdx.com/blog" },
 
   // Podcasts
-  { title: "Platform Engineering Podcast", type: "Podcast", description: "Conversations with platform leaders.", url: "https://platformengineeringpod.com" },
+  { title: "Platform Engineering Podcast", type: "Podcast", description: "Conversations with platform leaders.", url: "https://www.massdriver.cloud/podcast" },
   { title: "Software Engineering Daily", type: "Podcast", description: "Deep technical interviews on infra and platforms.", url: "https://softwareengineeringdaily.com" },
   { title: "The Engineering Room", type: "Podcast", description: "Dave Farley on continuous delivery and platforms.", url: "https://www.youtube.com/c/ContinuousDelivery" },
   { title: "Kubernetes Podcast", type: "Podcast", description: "Weekly Kubernetes and CNCF news.", url: "https://kubernetespodcast.com" },
