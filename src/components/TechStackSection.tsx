@@ -12,32 +12,32 @@ const categories: { label: string; tools: Tool[] }[] = [
   {
     label: "Platform & Infrastructure",
     tools: [
-      { name: "Kubernetes", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg" },
-      { name: "Docker", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-      { name: "Terraform", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
+      { name: "Kubernetes", logo: "/logos/kubernetes.svg" },
+      { name: "Docker", logo: "/logos/docker.svg" },
+      { name: "Terraform", logo: "/logos/terraform.svg" },
       
-      { name: "Helm", logo: "https://cdn.simpleicons.org/helm" },
-      { name: "Backstage", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/backstage/icon/color/backstage-icon-color.svg" },
+      { name: "Helm", logo: "/logos/helm.svg" },
+      { name: "Backstage", logo: "/logos/backstage.svg" },
       { name: "AWS", logo: awsLogo },
-      { name: "Crossplane", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/crossplane/icon/color/crossplane-icon-color.svg" },
-      { name: "Istio", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/istio/icon/color/istio-icon-color.svg" },
-      { name: "Cilium", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/cilium/icon/color/cilium_icon-color.svg" },
+      { name: "Crossplane", logo: "/logos/crossplane.svg" },
+      { name: "Istio", logo: "/logos/istio.svg" },
+      { name: "Cilium", logo: "/logos/cilium.svg" },
     ],
   },
   {
     label: "CI/CD & GitOps",
     tools: [
-      { name: "GitHub Actions", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
-      { name: "CircleCI", logo: "https://cdn.simpleicons.org/circleci" },
-      { name: "ArgoCD", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/argo/icon/color/argo-icon-color.svg" },
+      { name: "GitHub Actions", logo: "/logos/github.svg" },
+      { name: "CircleCI", logo: "/logos/circleci.svg" },
+      { name: "ArgoCD", logo: "/logos/argocd.svg" },
     ],
   },
   {
     label: "Testing & Quality",
     tools: [
-      { name: "Playwright", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/playwright/playwright-original.svg" },
-      { name: "Selenium", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" },
-      { name: "Appium", logo: "https://cdn.simpleicons.org/appium" },
+      { name: "Playwright", logo: "/logos/playwright.svg" },
+      { name: "Selenium", logo: "/logos/selenium.svg" },
+      { name: "Appium", logo: "/logos/appium.svg" },
       { name: "Mobilewright", logo: mobilewrightLogo },
       { name: "Espresso", emoji: "☕" },
       { name: "XCUITest", emoji: "🍎" },
@@ -46,28 +46,28 @@ const categories: { label: string; tools: Tool[] }[] = [
   {
     label: "Observability & SRE",
     tools: [
-      { name: "Grafana", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg" },
-      { name: "Prometheus", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg" },
-      { name: "Datadog", logo: "https://cdn.simpleicons.org/datadog" },
-      { name: "PagerDuty", logo: "https://cdn.simpleicons.org/pagerduty" },
+      { name: "Grafana", logo: "/logos/grafana.svg" },
+      { name: "Prometheus", logo: "/logos/prometheus.svg" },
+      { name: "Datadog", logo: "/logos/datadog.svg" },
+      { name: "PagerDuty", logo: "/logos/pagerduty.svg" },
     ],
   },
   {
     label: "Security & Policy",
     tools: [
-      { name: "SonarCloud", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg" },
-      { name: "Kyverno", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/kyverno/icon/color/kyverno-icon-color.svg" },
+      { name: "SonarCloud", logo: "/logos/sonarcloud.svg" },
+      { name: "Kyverno", logo: "/logos/kyverno.svg" },
       { name: "OPA / Gatekeeper", emoji: "🛡️" },
-      { name: "Trivy", logo: "https://cdn.simpleicons.org/trivy" },
+      { name: "Trivy", logo: "/logos/trivy.svg" },
       { name: "Checkov", emoji: "✅" },
-      { name: "Vault", logo: "https://cdn.simpleicons.org/vault" },
+      { name: "Vault", logo: "/logos/vault.svg" },
     ],
   },
   {
     label: "AI-Assisted Development",
     tools: [
-      { name: "GitHub Copilot", logo: "https://cdn.simpleicons.org/githubcopilot" },
-      { name: "Claude Code", logo: "https://cdn.simpleicons.org/anthropic" },
+      { name: "GitHub Copilot", logo: "/logos/github-copilot.svg" },
+      { name: "Claude Code", logo: "/logos/claude-code.svg" },
     ],
   },
   {
@@ -83,37 +83,37 @@ const categories: { label: string; tools: Tool[] }[] = [
     label: "FinOps",
     tools: [
       { name: "Kubecost", emoji: "💰" },
-      { name: "OpenCost", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/opencost/icon/color/Opencost_Icon_Color.svg" },
+      { name: "OpenCost", logo: "/logos/opencost.svg" },
     ],
   },
   {
     label: "Languages",
     tools: [
-      { name: "TypeScript", logo: "https://cdn.simpleicons.org/typescript" },
-      { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-      { name: "Go", logo: "https://cdn.simpleicons.org/go" },
+      { name: "TypeScript", logo: "/logos/typescript.svg" },
+      { name: "Java", logo: "/logos/java.svg" },
+      { name: "Go", logo: "/logos/go.svg" },
     ],
   },
   {
     label: "Databases & Messaging",
     tools: [
-      { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-      { name: "Redis", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg" },
-      { name: "Kafka", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg" },
+      { name: "PostgreSQL", logo: "/logos/postgresql.svg" },
+      { name: "Redis", logo: "/logos/redis.svg" },
+      { name: "Kafka", logo: "/logos/kafka.svg" },
     ],
   },
   {
     label: "DevEx & Developer Productivity",
     tools: [
       { name: "DX", emoji: "📊" },
-      { name: "Gitpod", logo: "https://cdn.simpleicons.org/gitpod" },
+      { name: "Gitpod", logo: "/logos/gitpod.svg" },
       { name: "DevPod", emoji: "📦" },
     ],
   },
   {
     label: "Documentation",
     tools: [
-      { name: "TechDocs", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/backstage/icon/color/backstage-icon-color.svg" },
+      { name: "TechDocs", logo: "/logos/backstage.svg" },
       { name: "MkDocs", emoji: "📚" },
     ],
   },

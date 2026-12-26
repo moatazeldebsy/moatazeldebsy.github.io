@@ -18,7 +18,7 @@ const contentSecurityPolicy = (): Plugin => ({
         `script-src 'self' ${hashes.join(" ")}`,
         "style-src 'self' 'unsafe-inline'",
         "font-src 'self'",
-        "img-src 'self' data: https:",
+        "img-src 'self' data: https://raw.githubusercontent.com",
         "connect-src 'self' https://api.github.com",
         "object-src 'none'",
         "base-uri 'self'",

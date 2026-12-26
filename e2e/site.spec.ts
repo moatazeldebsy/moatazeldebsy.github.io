@@ -68,6 +68,20 @@ for (const [path, heading] of pages) {
   });
 }
 
+// Visitors' data should only go to GitHub. If this fails, store the file on this site.
+test("nothing is loaded from other providers than GitHub", async ({ page }) => {
+  const hosts = new Set<string>();
+  page.on("request", (request) => hosts.add(new URL(request.url()).hostname));
+  for (const path of ["/", "/hub", "/platform", "/qa", "/speaking", "/work-with-me", "/100-days"]) {
+    await page.goto(path);
+    if (path === "/hub") await page.getByRole("tab", { name: "Tools" }).click();
+    for (const image of await page.locator("img:visible").all()) await image.scrollIntoViewIfNeeded();
+    await page.waitForLoadState("networkidle");
+  }
+  const allowed = ["localhost", "api.github.com", "raw.githubusercontent.com", ""];
+  expect([...hosts].filter((host) => !allowed.includes(host))).toEqual([]);
+});
+
 test("projects still show when GitHub refuses requests", async ({ page }) => {
   await page.route("https://api.github.com/**", (route) => route.fulfill({ status: 403, json: { message: "rate limit" } }));
   await page.route("**/repos.json", (route) => route.fulfill({ json: [{ ...repo, name: "saved-repo" }] }));
