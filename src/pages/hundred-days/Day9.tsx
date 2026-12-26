@@ -42,7 +42,7 @@ const resources = [
   { label: "CNCF Platform Engineering Maturity Model", url: "https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/" },
   { label: "Team Topologies (Book)", url: "https://teamtopologies.com" },
   { label: "The Staff Engineer's Path (Book)", url: "https://www.oreilly.com/library/view/the-staff-engineers/9781098118723/" },
-  { label: "How to Build a Platform Team (Humanitec)", url: "https://humanitec.com/blog/how-to-build-a-platform-team" },
+  { label: "Mind the Platform Execution Gap (martinfowler.com)", url: "https://martinfowler.com/articles/platform-prerequisites.html" },
 ];
 
 export default function Day9() {

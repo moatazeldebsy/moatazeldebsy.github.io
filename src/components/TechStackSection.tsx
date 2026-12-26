@@ -1,11 +1,14 @@
+import { useState } from "react";
 import awsLogo from "@/assets/aws-logo.svg";
 import mobilewrightLogo from "@/assets/mobilewright-logo.webp";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
 // Logos too dark to see on the dark theme; shown in white there.
-const DARK_LOGOS = ["Helm", "AWS", "GitHub Actions", "CircleCI", "Trivy", "GitHub Copilot", "Claude Code", "Confluence", "Kafka"];
+const DARK_LOGOS = ["Helm", "AWS", "GitHub Actions", "CircleCI", "Trivy", "GitHub Copilot", "Claude Code", "Kafka"];
 
-const categories = [
+type Tool = { name: string; logo?: string; emoji?: string };
+
+const categories: { label: string; tools: Tool[] }[] = [
   {
     label: "Platform & Infrastructure",
     tools: [
@@ -65,7 +68,6 @@ const categories = [
     tools: [
       { name: "GitHub Copilot", logo: "https://cdn.simpleicons.org/githubcopilot" },
       { name: "Claude Code", logo: "https://cdn.simpleicons.org/anthropic" },
-      { name: "Agentic AI", emoji: "🤖" },
     ],
   },
   {
@@ -85,13 +87,11 @@ const categories = [
     ],
   },
   {
-    label: "Languages & Collaboration",
+    label: "Languages",
     tools: [
       { name: "TypeScript", logo: "https://cdn.simpleicons.org/typescript" },
       { name: "Java", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
       { name: "Go", logo: "https://cdn.simpleicons.org/go" },
-      { name: "Jira", logo: "https://cdn.simpleicons.org/jira" },
-      { name: "Confluence", logo: "https://cdn.simpleicons.org/confluence" },
     ],
   },
   {
@@ -119,73 +119,109 @@ const categories = [
   },
 ];
 
+const allTools = categories.flatMap((category) => category.tools);
+
+// The main tools for each problem. Names must match the full list above.
+const goals = [
+  {
+    title: "Give teams a paved road",
+    desc: "Developers create and run services without waiting for another team.",
+    tools: ["Backstage", "Kubernetes", "Terraform", "Crossplane", "Helm"],
+  },
+  {
+    title: "Release safely",
+    desc: "Every change is built, scanned and rolled out the same way.",
+    tools: ["GitHub Actions", "ArgoCD", "Trivy", "Kyverno"],
+  },
+  {
+    title: "Catch defects early",
+    desc: "Web and mobile tests run on each change, before customers see it.",
+    tools: ["Playwright", "Appium", "Selenium", "Mobilewright"],
+  },
+  {
+    title: "See problems first",
+    desc: "Teams know how their service is doing and who needs to act.",
+    tools: ["Grafana", "Prometheus", "Datadog", "PagerDuty"],
+  },
+];
+
+function ToolChip({ tool }: { tool: Tool }) {
+  return (
+    <li className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl border border-border bg-background">
+      {tool.logo ? (
+        <img
+          src={tool.logo}
+          alt=""
+          className={`w-5 h-5 object-contain ${
+            DARK_LOGOS.includes(tool.name) ? "dark:brightness-0 dark:invert" : "dark:brightness-110"
+          }`}
+          loading="lazy"
+        />
+      ) : (
+        <span aria-hidden="true">{tool.emoji}</span>
+      )}
+      <span className="text-sm font-medium text-foreground whitespace-nowrap">{tool.name}</span>
+    </li>
+  );
+}
+
 export default function TechStackSection() {
   const { ref, isVisible } = useScrollReveal();
+  const [showAll, setShowAll] = useState(false);
+  const reveal = isVisible ? "animate-fade-up" : "opacity-0";
 
   return (
-    <section id="techstack" className="py-24 md:py-32 section-padding bg-secondary/30">
+    <section id="techstack" className="py-12 md:py-16 section-padding bg-background">
       <div className="max-w-6xl mx-auto" ref={ref}>
-        <p
-          className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${
-            isVisible ? "animate-fade-up" : "opacity-0"
-          }`}
-        >
-          Tech Stack
-        </p>
+        <p className={`text-sm font-medium tracking-widest uppercase text-accent mb-3 ${reveal}`}>Tech Stack</p>
         <h2
-          className={`text-3xl md:text-4xl font-bold text-foreground mb-4 leading-tight ${
-            isVisible ? "animate-fade-up" : "opacity-0"
-          }`}
+          className={`text-3xl md:text-4xl font-bold text-foreground mb-8 leading-tight ${reveal}`}
           style={{ animationDelay: "0.1s" }}
         >
-          Tools & technologies I work with
+          What I use to get there
         </h2>
-        <p
-          className={`text-muted-foreground max-w-2xl mb-14 leading-relaxed ${
-            isVisible ? "animate-fade-up" : "opacity-0"
-          }`}
-          style={{ animationDelay: "0.15s" }}
-        >
-          A curated selection of the platforms, frameworks, and tools I use to build reliable, scalable, and developer-friendly systems.
-        </p>
 
-        <div className="space-y-10">
-          {categories.map((cat, ci) => (
+        <div className="grid md:grid-cols-2 gap-5">
+          {goals.map((goal, i) => (
             <div
-              key={cat.label}
-              className={`${isVisible ? "animate-fade-up" : "opacity-0"}`}
-              style={{ animationDelay: `${0.2 + ci * 0.08}s` }}
+              key={goal.title}
+              className={`rounded-2xl border border-border bg-card p-6 md:p-7 ${reveal}`}
+              style={{ animationDelay: `${0.2 + i * 0.08}s` }}
             >
-              <h3 className="text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-4">
-                {cat.label}
-              </h3>
-              <div className="flex flex-wrap gap-3">
-                {cat.tools.map((tool) => (
-                  <div
-                    key={tool.name}
-                    className="group flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-border bg-card hover:border-accent/40 hover:shadow-md hover:shadow-accent/5 transition-all duration-300"
-                  >
-                    {"emoji" in tool && tool.emoji ? (
-                      <span className="text-xl">{tool.emoji}</span>
-                    ) : (
-                      <img
-                        src={(tool as { logo: string }).logo}
-                        alt={tool.name}
-                        className={`w-6 h-6 object-contain ${
-                          DARK_LOGOS.includes(tool.name) ? "dark:brightness-0 dark:invert" : "dark:brightness-110"
-                        }`}
-                        loading="lazy"
-                      />
-                    )}
-                    <span className="text-sm font-medium text-foreground whitespace-nowrap">
-                      {tool.name}
-                    </span>
-                  </div>
+              <h3 className="text-xl font-semibold text-foreground mb-2">{goal.title}</h3>
+              <p className="text-muted-foreground leading-relaxed mb-5">{goal.desc}</p>
+              <ul className="flex flex-wrap gap-2.5">
+                {goal.tools.map((name) => (
+                  <ToolChip key={name} tool={allTools.find((tool) => tool.name === name)!} />
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
+
+        {showAll ? (
+          <div className="mt-12 grid md:grid-cols-2 gap-x-10 gap-y-8">
+            {categories.map((category) => (
+              <div key={category.label}>
+                <h3 className="text-sm font-semibold text-muted-foreground mb-3">{category.label}</h3>
+                <ul className="flex flex-wrap gap-2.5">
+                  {category.tools.map((tool) => (
+                    <ToolChip key={tool.name} tool={tool} />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center mt-8">
+            <button
+              onClick={() => setShowAll(true)}
+              className="px-5 py-2.5 rounded-lg border border-border bg-card text-sm font-medium text-foreground hover:border-accent hover:text-accent transition-colors"
+            >
+              Show all {allTools.length} tools
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

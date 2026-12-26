@@ -29,7 +29,7 @@ export default function InterviewSection() {
   const [selected, setSelected] = useState(0);
 
   return (
-    <section id="about" className="py-20 md:py-28 section-padding bg-background">
+    <section id="about" className="py-12 md:py-16 section-padding bg-background">
       <div
         ref={ref}
         className={`max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center ${isVisible ? "animate-fade-up" : "opacity-0"}`}

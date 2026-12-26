@@ -20,7 +20,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "OWASP Threat Dragon", url: "https://owasp.org/www-project-threat-dragon/" },
-      { label: "Snyk: What is DevSecOps?", url: "https://snyk.io/learn/what-is-devsecops/" }
+      { label: "Snyk: What is DevSecOps?", url: "https://snyk.io/articles/devsecops/" }
     ],
     action: "Conduct a 30-minute threat modelling session for a new or existing feature in your application."
   },

@@ -38,7 +38,7 @@ const resources = [
   { label: "ThoughtWorks Tech Radar", url: "https://www.thoughtworks.com/radar" },
   { label: "Build Your Own Radar", url: "https://www.thoughtworks.com/radar/byor" },
   { label: "ADR GitHub Org", url: "https://adr.github.io" },
-  { label: "Backstage Tech Radar Plugin", url: "https://backstage.io/docs/features/techradar/" },
+  { label: "Backstage Tech Radar Plugin", url: "https://github.com/backstage/community-plugins/tree/main/workspaces/tech-radar" },
 ];
 
 export default function Day84() {

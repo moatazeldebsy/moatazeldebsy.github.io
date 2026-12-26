@@ -33,7 +33,7 @@ export default function StrengthsSection() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="strengths" className="py-20 md:py-28 section-padding bg-section-alt">
+    <section id="strengths" className="py-12 md:py-16 section-padding bg-section-alt">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <h2 className={`text-3xl md:text-4xl font-bold text-foreground mb-10 leading-tight ${isVisible ? "animate-fade-up" : "opacity-0"}`}>
           What I bring to a team

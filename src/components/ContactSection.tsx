@@ -5,7 +5,7 @@ export default function ContactSection() {
   const { ref, isVisible } = useScrollReveal();
 
   return (
-    <section id="contact" className="py-24 md:py-32 section-padding bg-hero text-hero-foreground">
+    <section id="contact" className="py-12 md:py-16 section-padding bg-hero text-hero-foreground">
       <div className="max-w-6xl mx-auto" ref={ref}>
         <div className="max-w-2xl">
           <p
@@ -41,7 +41,7 @@ export default function ContactSection() {
           </p>
 
           <div
-            className={`flex flex-col sm:flex-row gap-4 mb-12 ${
+            className={`flex flex-col sm:flex-row gap-4 mb-8 ${
               isVisible ? "animate-fade-up" : "opacity-0"
             }`}
             style={{ animationDelay: "0.3s" }}

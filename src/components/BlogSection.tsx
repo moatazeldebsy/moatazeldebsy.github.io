@@ -364,10 +364,10 @@ export default function BlogSection() {
     : otherArticles.slice(0, topFeatured ? INITIAL_COUNT - 1 : INITIAL_COUNT);
 
   return (
-    <section id="blog" className="py-24 md:py-32 section-padding bg-section-alt">
+    <section id="blog" className="py-12 md:py-16 section-padding bg-background">
       <div className="max-w-2xl mx-auto" ref={ref}>
         {/* Header */}
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <div
             className={`inline-flex items-center gap-2 mb-4 ${
               isVisible ? "animate-fade-up" : "opacity-0"
@@ -399,7 +399,7 @@ export default function BlogSection() {
 
         {/* Tag filters */}
         <div
-          className={`flex flex-wrap items-center justify-center gap-2 mb-12 ${
+          className={`flex flex-wrap items-center justify-center gap-2 mb-8 ${
             isVisible ? "animate-fade-up" : "opacity-0"
           }`}
           style={{ animationDelay: "0.18s" }}
@@ -455,7 +455,7 @@ export default function BlogSection() {
 
         {/* Platform links */}
         <div
-          className={`flex flex-wrap items-center justify-center gap-4 mt-14 pt-10 border-t border-border ${
+          className={`flex flex-wrap items-center justify-center gap-4 mt-10 pt-8 border-t border-border ${
             isVisible ? "animate-fade-up" : "opacity-0"
           }`}
           style={{ animationDelay: "0.6s" }}

@@ -26,7 +26,7 @@ const implementationSteps = [
 
 const resources = [
   { label: "Backstage Software Templates", url: "https://backstage.io/docs/features/software-templates/" },
-  { label: "Port Self-Service Actions", url: "https://docs.getport.io/actions-and-automations/" },
+  { label: "Port Self-Service Actions", url: "https://docs.port.io/workflows/actions-and-automations/create-self-service-experiences/" },
   { label: "Terraform Cloud No-Code Provisioning", url: "https://developer.hashicorp.com/terraform/cloud-docs" },
 ];
 

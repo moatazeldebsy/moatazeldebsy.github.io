@@ -108,7 +108,7 @@ export default function Day74() {
                   <p className="text-xs text-muted-foreground">Kubernetes-native policy management.</p>
                 </a>
                 <a
-                  href="https://www.datree.io"
+                  href="https://github.com/datreeio/datree"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

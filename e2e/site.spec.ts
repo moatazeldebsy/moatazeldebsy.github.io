@@ -23,7 +23,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 const pages: [path: string, heading: string][] = [
-  ["/", "Moataz"],
+  ["/", "I help developers ship faster"],
   ["/platform", "Internal Developer Platform template"],
   ["/qa", "Quality engineered"],
   ["/hub", "Platform Engineering Hub"],
@@ -86,8 +86,12 @@ test("with reduced motion everything is visible and nothing moves", async ({ pag
   await expect(page.locator("#contact")).toBeAttached();
   for (const section of await page.locator("section").all()) {
     // Tall sections show their parts one by one, so go to the top and then to the bottom.
-    await section.evaluate((element) => element.scrollIntoView({ block: "start" }));
-    await section.evaluate((element) => element.scrollIntoView({ block: "end" }));
+    // Wait for the browser to draw in between, or it never sees the top part.
+    await section.evaluate(async (element) => {
+      element.scrollIntoView({ block: "start" });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      element.scrollIntoView({ block: "end" });
+    });
     await expect(section.locator(".opacity-0:not([class*='group-hover']):not([class*='animate-']):not(.max-h-0)")).toHaveCount(0);
   }
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);
@@ -159,9 +163,54 @@ test("the platform page keeps its reference material one click away", async ({ p
   await expect(page.getByText("Compliance watcher").first()).toBeVisible();
 });
 
+test("the tech stack shows the main tools first and the rest on request", async ({ page }) => {
+  await page.goto("/");
+  const stack = page.locator("#techstack");
+  await expect(stack.getByRole("listitem")).toHaveCount(17);
+  await stack.getByRole("button", { name: /^Show all \d+ tools$/ }).click();
+  await expect(stack.getByText("PostgreSQL")).toBeVisible();
+});
+
+test("Contact in the menu leads to the contact section from any page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/platform");
+  await page.getByRole("navigation").first().getByRole("link", { name: "Contact" }).click();
+  await expect(page.locator("#contact")).toBeInViewport();
+});
+
 test("a link to a section opens at that section", async ({ page }) => {
   await page.goto("/#experience");
   await expect(page.locator("#experience")).toBeInViewport();
+});
+
+test("a menu link works again after scrolling away", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const contact = page.getByRole("navigation").first().getByRole("link", { name: "Contact" });
+  await contact.click();
+  await expect(page.locator("#contact h2")).toBeInViewport();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await contact.click();
+  await expect(page.locator("#contact h2")).toBeInViewport();
+});
+
+test("a section link from another page stays on target while projects load", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.route("https://api.github.com/**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.fulfill({
+      json: Array.from({ length: 12 }, (_, id) => ({
+        id, name: `repo-${id}`, html_url: "https://github.com", description: "Sample", language: "Go",
+        stargazers_count: 1, forks_count: 1, topics: ["go"], fork: false, archived: false, pushed_at: "2026-01-01T00:00:00Z",
+      })),
+    });
+  });
+  await page.goto("/platform");
+  await page.getByRole("navigation").first().getByRole("link", { name: "Speaking" }).click();
+  await expect(page.locator("#projects h3").nth(5)).toBeAttached();
+  await expect
+    .poll(() => page.locator("#speaking").evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .toBe(32);
 });
 
 test("an unknown address shows the not-found page", async ({ page }) => {

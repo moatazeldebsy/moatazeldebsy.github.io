@@ -112,7 +112,6 @@ export const phase10Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Testing Manifesto", url: "https://www.testingmanifesto.org" },
       { label: "Ministry of Testing: Community", url: "https://www.ministryoftesting.com" }
     ],
     action: "Propose a 'Quality Guild' or a weekly 'Bug Bash' to your engineering leadership."
@@ -158,8 +157,7 @@ export const phase10Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Product School: Roadmaps", url: "https://productschool.com" },
-      { label: "Workfront: Strategic Planning", url: "https://www.workfront.com" }
+      { label: "Product School: Roadmaps", url: "https://productschool.com" }
     ],
     action: "Draft one high-level 'Quality Objective' and three 'Key Results' for your team for the next three months."
   },

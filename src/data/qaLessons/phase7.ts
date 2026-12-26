@@ -135,7 +135,7 @@ export const phase7Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "k6 CI/CD Integration", url: "https://k6.io/docs/testing-guides/ci-cd/" },
+      { label: "k6 CI/CD Integration", url: "https://grafana.com/docs/k6/latest/testing-guides/automated-performance-testing/" },
       { label: "Lighthouse CI Documentation", url: "https://github.com/GoogleChrome/lighthouse-ci" }
     ],
     action: "Set a 'performance budget' for your main JS bundle (e.g., 200kb) and check if you are currently meeting it."

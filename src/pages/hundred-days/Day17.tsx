@@ -20,7 +20,6 @@ const otherPortals = [
   { name: "Cortex", desc: "Service catalog with strong scorecards and operational maturity tracking.", url: "https://cortex.io" },
   { name: "OpsLevel", desc: "Service ownership and maturity platform with catalog and self-service.", url: "https://opslevel.com" },
   { name: "Compass (Atlassian)", desc: "Developer experience platform integrated with Jira, Bitbucket, and the Atlassian ecosystem.", url: "https://www.atlassian.com/software/compass" },
-  { name: "Rely.io", desc: "Internal developer portal with a focus on software catalog and engineering intelligence.", url: "https://www.rely.io" },
 ];
 
 const resources = [
