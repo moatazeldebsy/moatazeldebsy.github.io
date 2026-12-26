@@ -17,14 +17,14 @@ const migrationStrategies = [
 
 const tools = [
   { name: "Amazon RDS / Aurora", desc: "Managed relational databases with automated backups, read replicas, and scaling.", url: "https://aws.amazon.com/rds/" },
-  { name: "PlanetScale", desc: "Serverless MySQL with non-blocking schema changes and branching workflows.", url: "https://planetscale.com" },
+  { name: "PlanetScale", desc: "Managed MySQL (Vitess) and Postgres with database branching workflows.", url: "https://planetscale.com" },
   { name: "Cloud SQL", desc: "Google Cloud's managed PostgreSQL, MySQL, and SQL Server service.", url: "https://cloud.google.com/sql" },
-  { name: "Flyway / Liquibase", desc: "Database migration tools that version-control schema changes.", url: "https://flywaydb.org" },
+  { name: "Flyway / Liquibase", desc: "Database migration tools that version-control schema changes.", url: "https://www.red-gate.com/products/flyway/community/" },
 ];
 
 const resources = [
-  { label: "PlanetScale - Schema Changes", url: "https://planetscale.com/docs/concepts/nonblocking-schema-changes" },
-  { label: "Flyway Documentation", url: "https://flywaydb.org/documentation" },
+  { label: "PlanetScale - Schema Changes", url: "https://planetscale.com/docs/vitess/schema-changes" },
+  { label: "Flyway Documentation", url: "https://documentation.red-gate.com/flyway" },
   { label: "Expand-Contract Pattern", url: "https://openpracticelibrary.com/practice/expand-and-contract-pattern/" },
 ];
 

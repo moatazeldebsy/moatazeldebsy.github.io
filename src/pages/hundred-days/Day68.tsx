@@ -8,7 +8,7 @@ const phases = [
 ];
 
 const guardrails = [
-  "License & IP policy: enable Copilot's duplicate detection filter; document what code may not be sent to LLMs.",
+  "License & IP policy: block Copilot suggestions that match public code; document what code may not be sent to LLMs.",
   "Security review: scan AI-generated code with the same SAST/SCA tools you use for human code — never trust by default.",
   "Prompt hygiene training: give devs a 30-min onboarding on writing good prompts and verifying suggestions.",
   "Measurement plan: baseline DORA metrics + a satisfaction survey before rollout — without baseline, you can't prove ROI.",
@@ -16,7 +16,7 @@ const guardrails = [
 ];
 
 const resources = [
-  { label: "GitHub Copilot Trust Center", url: "https://resources.github.com/copilot-trust-center/" },
+  { label: "GitHub Trust Center", url: "https://github.com/trust-center" },
   { label: "Copilot Business Docs", url: "https://docs.github.com/en/copilot" },
   { label: "Measuring Copilot Impact (GitHub)", url: "https://github.blog/news-insights/research/research-quantifying-github-copilots-impact-on-developer-productivity-and-happiness/" },
   { label: "Cursor", url: "https://cursor.com" },

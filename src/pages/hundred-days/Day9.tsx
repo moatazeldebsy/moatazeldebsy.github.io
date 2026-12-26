@@ -33,7 +33,7 @@ const antiPatterns = [
 
 const tools = [
   { name: "Team Topologies", desc: "Framework for defining team types and interaction modes — essential for positioning your platform team.", url: "https://teamtopologies.com" },
-  { name: "Notion / Confluence", desc: "Document your team charter, roadmap, and ADRs in a collaborative, searchable knowledge base.", url: "https://notion.so" },
+  { name: "Notion / Confluence", desc: "Document your team charter, roadmap, and ADRs in a collaborative, searchable knowledge base.", url: "https://www.notion.com" },
   { name: "Backstage", desc: "Open-source developer portal that your platform team can build and maintain as its core product.", url: "https://backstage.io" },
   { name: "Lenny's Newsletter", desc: "Product management insights that translate well to platform-as-a-product thinking.", url: "https://www.lennysnewsletter.com" },
 ];

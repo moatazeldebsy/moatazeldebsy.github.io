@@ -17,7 +17,7 @@ const practices = [
 ];
 
 const resources = [
-  { label: "Codium AI", url: "https://www.codium.ai" },
+  { label: "Qodo", url: "https://www.qodo.ai" },
   { label: "Diffblue Cover", url: "https://www.diffblue.com" },
   { label: "GitHub Copilot for Tests", url: "https://docs.github.com/en/copilot" },
   { label: "Playwright", url: "https://playwright.dev" },
@@ -94,7 +94,7 @@ export default function Day91() {
               <div>
                 <h4 className="text-sm font-semibold text-foreground mb-1">Today's Action Item</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Pick one untested function in your codebase. Use Copilot or Codium AI to generate unit tests for it. Run mutation testing (Stryker, PIT) on the result — how many mutants does the AI suite actually kill?
+                  Pick one untested function in your codebase. Use Copilot or Qodo to generate unit tests for it. Run mutation testing (Stryker, PIT) on the result — how many mutants does the AI suite actually kill?
                 </p>
               </div>
             </div>

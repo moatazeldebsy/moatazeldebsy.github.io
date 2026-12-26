@@ -72,7 +72,7 @@ export default function Day43() {
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Policy as Code</h4>
-                  <p className="text-sm text-muted-foreground">Write infrastructure policies using CrossGuard with real programming languages.</p>
+                  <p className="text-sm text-muted-foreground">Write infrastructure policies using Pulumi Policies with real programming languages.</p>
                 </div>
               </div>
             </section>
@@ -96,16 +96,16 @@ export default function Day43() {
                   <p className="text-xs text-muted-foreground">Infrastructure as code using Python, TypeScript, Go, C#, and more.</p>
                 </a>
                 <a
-                  href="https://developer.hashicorp.com/terraform/cdktf"
+                  href="https://cdk8s.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">CDKTF</h4>
+                    <h4 className="text-sm font-semibold text-foreground">cdk8s</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Use CDK constructs to generate Terraform configurations.</p>
+                  <p className="text-xs text-muted-foreground">Define Kubernetes manifests using TypeScript, Python, Java, or Go.</p>
                 </a>
                 <a
                   href="https://aws.amazon.com/cdk/"
@@ -118,18 +118,6 @@ export default function Day43() {
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
                   <p className="text-xs text-muted-foreground">Define AWS infrastructure using TypeScript, Python, Java, or C#.</p>
-                </a>
-                <a
-                  href="https://github.com/winglang/wing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Winglang</h4>
-                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="text-xs text-muted-foreground">Cloud-oriented programming language for infrastructure and runtime.</p>
                 </a>
               </div>
             </section>
@@ -153,13 +141,13 @@ export default function Day43() {
                 </li>
                 <li>
                   <a
-                    href="https://developer.hashicorp.com/terraform/cdktf"
+                    href="https://cdk8s.io/docs/latest/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
                   >
                     <ExternalLink size={13} />
-                    CDKTF Documentation
+                    cdk8s Documentation
                   </a>
                 </li>
                 <li>

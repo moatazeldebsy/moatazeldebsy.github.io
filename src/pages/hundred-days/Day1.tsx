@@ -140,7 +140,7 @@ export default function Day1() {
                 {[
                   { name: "Backstage", desc: "Spotify's open-source developer portal framework for building IDPs.", url: "https://backstage.io" },
                   { name: "Humanitec", desc: "Platform Orchestrator for building enterprise-grade IDPs.", url: "https://humanitec.com" },
-                  { name: "Port", desc: "Internal developer portal with a focus on service catalogs and scorecards.", url: "https://getport.io" },
+                  { name: "Port", desc: "Internal developer portal with a focus on service catalogs and scorecards.", url: "https://www.port.io" },
                   { name: "Kratix", desc: "Framework for building platforms-as-a-product on Kubernetes.", url: "https://kratix.io" },
                 ].map((tool) => (
                   <a

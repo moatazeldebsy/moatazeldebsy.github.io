@@ -108,7 +108,7 @@ export default function Day69() {
                   <p className="text-xs text-muted-foreground">Async video for platform demos and walkthroughs.</p>
                 </a>
                 <a
-                  href="https://www.notion.so"
+                  href="https://www.notion.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

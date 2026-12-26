@@ -19,13 +19,13 @@ export const phase8Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP Threat Dragon", url: "https://owasp.org/www-project-threat-dragon/" },
+      { label: "OWASP Threat Dragon", url: "https://owasp.org/projects/threat-dragon" },
       { label: "Snyk: What is DevSecOps?", url: "https://snyk.io/articles/devsecops/" }
     ],
     action: "Conduct a 30-minute threat modelling session for a new or existing feature in your application."
   },
   72: {
-    intro: "The OWASP Top 10 is the standard awareness document for developers and web application security. Understanding these risks allows you to design tests that specifically target the most common vulnerabilities.",
+    intro: "The OWASP Top 10 is the standard awareness document for developers and web application security. Understanding these risks allows you to design tests that specifically target the most common vulnerabilities. The current edition is from 2025 and ranks misconfiguration second and software supply chain failures third.",
     sections: [
       {
         heading: "Injection Vulnerabilities",
@@ -42,7 +42,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP Top 10 Project", url: "https://owasp.org/www-project-top-ten/" },
+      { label: "OWASP Top 10 Project", url: "https://owasp.org/projects/top-ten" },
       { label: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security" }
     ],
     action: "Pick one item from the OWASP Top 10 and verify if your application has protections against it."
@@ -57,7 +57,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "Integrating ZAP",
-        body: "OWASP ZAP is a popular open-source DAST tool. You can automate 'baseline' scans in CI to catch common issues on every deployment."
+        body: "ZAP (formerly OWASP ZAP) is a popular open-source DAST tool. You can automate 'baseline' scans in CI to catch common issues on every deployment."
       },
       {
         heading: "Triage and False Positives",
@@ -65,10 +65,10 @@ export const phase8Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP ZAP Home", url: "https://www.zaproxy.org" },
-      { label: "GitLab: DAST Overview", url: "https://docs.gitlab.com/ee/user/application_security/dast/" }
+      { label: "ZAP Home", url: "https://www.zaproxy.org" },
+      { label: "GitLab: DAST Overview", url: "https://docs.gitlab.com/user/application_security/dast/" }
     ],
-    action: "Run an OWASP ZAP baseline scan against a non-production instance of your application."
+    action: "Run a ZAP baseline scan against a non-production instance of your application."
   },
   74: {
     intro: "Modern applications are built using thousands of third-party libraries and container images. Managing the security of these dependencies is critical to preventing supply chain attacks.",
@@ -89,7 +89,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Snyk Vulnerability DB", url: "https://security.snyk.io" },
-      { label: "Trivy Documentation", url: "https://aquasecurity.github.io/trivy/" }
+      { label: "Trivy Documentation", url: "https://trivy.dev/" }
     ],
     action: "Run 'npm audit' or a similar tool on your project and document any high-severity vulnerabilities."
   },
@@ -98,8 +98,8 @@ export const phase8Lessons: Record<number, QaLesson> = {
     sections: [
       {
         heading: "OWASP API Top 10",
-        body: "This list highlights risks specific to APIs, such as Broken Object Level Authorization (BOLA) and Mass Assignment.",
-        points: ["BOLA: accessing data via ID manipulation", "Broken Authentication", "Excessive Data Exposure"]
+        body: "This list highlights risks specific to APIs, such as Broken Object Level Authorization (BOLA) and Broken Object Property Level Authorization. The current edition is from 2023.",
+        points: ["BOLA: accessing data via ID manipulation", "Broken Authentication", "Broken Object Property Level Authorization: exposing or accepting fields it should not"]
       },
       {
         heading: "JWT Security",
@@ -111,7 +111,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP API Security", url: "https://owasp.org/www-project-api-security/" },
+      { label: "OWASP API Security", url: "https://owasp.org/projects/api-security-project" },
       { label: "42Crunch API Security", url: "https://apisecurity.io" }
     ],
     action: "Test an API endpoint by changing a resource ID in the request to see if you can access data that doesn't belong to you."
@@ -204,7 +204,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "WebAIM: Keyboard Testing", url: "https://webaim.org/techniques/keyboard/" },
-      { label: "VoiceOver Guide", url: "https://www.apple.com/accessibility/vision/" }
+      { label: "VoiceOver Guide", url: "https://www.apple.com/accessibility/features/?vision" }
     ],
     action: "Try to complete a core user journey in your app (like checking out or signing up) using only your keyboard."
   },
@@ -226,7 +226,7 @@ export const phase8Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "OWASP ASVS", url: "https://owasp.org/www-project-application-security-verification-standard/" },
+      { label: "OWASP ASVS", url: "https://asvs.owasp.org/" },
       { label: "W3C ATAG", url: "https://www.w3.org/WAI/standards-guidelines/atag/" }
     ],
     action: "Compile your findings from this phase into a lightweight Security and Accessibility report for your team."

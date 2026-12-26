@@ -68,7 +68,7 @@ export const phase4Lessons: Record<number, QaLesson> = {
       { heading: "Service Virtualization", body: "Create 'virtual' versions of complex dependencies like mainframes or external partner APIs.", points: ["Stateful simulations", "Recording and replaying traffic", "Decoupling from external availability"] },
       { heading: "MSW (Mock Service Worker)", body: "Intercept network requests at the browser level for seamless frontend testing." },
     ],
-    resources: [{ label: "WireMock", url: "https://wiremock.org" }, { label: "MSW: Mock Service Worker", url: "https://mswjs.io" }],
+    resources: [{ label: "WireMock", url: "https://www.wiremock.io" }, { label: "MSW: Mock Service Worker", url: "https://mswjs.io" }],
     action: "Set up a WireMock instance to simulate a slow 3rd-party API response and test how your app handles it.",
   },
   38: {

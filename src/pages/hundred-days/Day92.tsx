@@ -19,7 +19,7 @@ const practices = [
 const resources = [
   { label: "FinOps Foundation", url: "https://www.finops.org" },
   { label: "FinOps Framework", url: "https://www.finops.org/framework/" },
-  { label: "Kubecost", url: "https://www.kubecost.com" },
+  { label: "Kubecost", url: "https://www.ibm.com/products/kubecost" },
   { label: "AWS Cost Explorer", url: "https://aws.amazon.com/aws-cost-management/aws-cost-explorer/" },
 ];
 

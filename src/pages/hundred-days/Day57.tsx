@@ -142,7 +142,7 @@ export default function Day57() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://response.pagerduty.com"
+                    href="https://docs.pagerduty.com/ops-guides/incident-response-guide"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

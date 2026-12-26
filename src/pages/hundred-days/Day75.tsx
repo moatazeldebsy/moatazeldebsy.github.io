@@ -84,7 +84,7 @@ export default function Day75() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://www.vaultproject.io"
+                  href="https://developer.hashicorp.com/vault"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -120,7 +120,7 @@ export default function Day75() {
                   <p className="text-xs text-muted-foreground">Kubernetes operator for external secret management.</p>
                 </a>
                 <a
-                  href="https://1password.com/products/secrets"
+                  href="https://1password.com/developers/secrets-management"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

@@ -96,7 +96,7 @@ export default function Day36() {
                   <p className="text-xs text-muted-foreground">Managed container image registry with scanning.</p>
                 </a>
                 <a
-                  href="https://github.com/features/packages"
+                  href="https://docs.github.com/en/packages"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

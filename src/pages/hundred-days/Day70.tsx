@@ -42,7 +42,7 @@ export default function Day70() {
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Day 62: DORA Metrics</h4>
-                  <p className="text-sm text-muted-foreground">Deployment frequency, lead time, MTTR, and change failure rate.</p>
+                  <p className="text-sm text-muted-foreground">Deployment frequency, lead time, recovery time, change failure rate, and rework rate.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Day 63: SPACE Framework</h4>

@@ -120,7 +120,7 @@ export default function Day46() {
                   <p className="text-xs text-muted-foreground">Generate documentation from Terraform modules.</p>
                 </a>
                 <a
-                  href="https://www.pulumi.com/docs/using-pulumi/pulumi-packages/"
+                  href="https://www.pulumi.com/docs/iac/concepts/packages/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -164,7 +164,7 @@ export default function Day46() {
                 </li>
                 <li>
                   <a
-                    href="https://www.pulumi.com/docs/concepts/resources/components/"
+                    href="https://www.pulumi.com/docs/iac/concepts/components/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

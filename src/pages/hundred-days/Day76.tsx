@@ -96,7 +96,7 @@ export default function Day76() {
                   <p className="text-xs text-muted-foreground">Unified access plane for infrastructure.</p>
                 </a>
                 <a
-                  href="https://www.boundaryproject.io"
+                  href="https://developer.hashicorp.com/boundary"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -120,16 +120,16 @@ export default function Day76() {
                   <p className="text-xs text-muted-foreground">Cloud identity and access management.</p>
                 </a>
                 <a
-                  href="https://indent.com"
+                  href="https://1password.com/product/privileged-access"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Indent</h4>
+                    <h4 className="text-sm font-semibold text-foreground">1Password Privileged Access</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Just-in-time access management.</p>
+                  <p className="text-xs text-muted-foreground">Just-in-time access to cloud resources.</p>
                 </a>
               </div>
             </section>

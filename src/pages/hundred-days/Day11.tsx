@@ -12,7 +12,7 @@ const portalCapabilities = [
 
 const portalTools = [
   { name: "Backstage", desc: "Spotify's open-source developer portal framework. Highly extensible with a rich plugin ecosystem.", url: "https://backstage.io" },
-  { name: "Port", desc: "No-code internal developer portal with blueprints, self-service actions, and scorecards.", url: "https://getport.io" },
+  { name: "Port", desc: "No-code internal developer portal with blueprints, self-service actions, and scorecards.", url: "https://www.port.io" },
   { name: "Cortex", desc: "Service catalog and developer portal focused on operational maturity and scorecards.", url: "https://cortex.io" },
   { name: "OpsLevel", desc: "Service ownership platform with catalog, scorecards, and self-service capabilities.", url: "https://opslevel.com" },
 ];

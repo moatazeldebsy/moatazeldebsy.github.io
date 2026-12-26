@@ -164,7 +164,7 @@ export default function Day77() {
                 </li>
                 <li>
                   <a
-                    href="https://www.aicpa-cima.com/topic/audit-assurance/audit-and-assurance-greater-than-soc-2"
+                    href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

@@ -73,7 +73,7 @@ export const qaLessons: Record<number, QaLesson> = {
       { heading: "Severity vs. priority", body: "Severity is technical impact; priority is business urgency. They are not always the same." },
       { heading: "Tone", body: "Describe behaviour, not people. Stay factual and helpful." },
     ],
-    resources: [{ label: "Atlassian: How to write a bug report", url: "https://www.atlassian.com/software/jira/guides" }],
+    resources: [{ label: "Atlassian: Bug report template", url: "https://www.atlassian.com/software/jira/templates/bug-report" }],
     action: "Rewrite your last vague bug report using this structure and ask a developer if it is clearer.",
   },
   8: {

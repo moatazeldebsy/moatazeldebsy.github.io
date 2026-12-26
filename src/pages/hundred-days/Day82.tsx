@@ -84,7 +84,7 @@ export default function Day82() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://www.getport.io"
+                  href="https://www.port.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -96,16 +96,16 @@ export default function Day82() {
                   <p className="text-xs text-muted-foreground">Measure and incentivize adoption of platform standards.</p>
                 </a>
                 <a
-                  href="https://backstage.io"
+                  href="https://github.com/backstage/community-plugins/tree/main/workspaces/tech-insights"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Backstage Scorecards</h4>
+                    <h4 className="text-sm font-semibold text-foreground">Backstage Tech Insights</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Track adoption metrics in your developer portal.</p>
+                  <p className="text-xs text-muted-foreground">Community plugin that scores services against your standards.</p>
                 </a>
               </div>
             </section>

@@ -120,16 +120,16 @@ export default function Day45() {
                   <p className="text-xs text-muted-foreground">Policy testing for structured configuration data.</p>
                 </a>
                 <a
-                  href="https://aquasecurity.github.io/tfsec/"
+                  href="https://trivy.dev/docs/latest/scanner/misconfiguration/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">tfsec</h4>
+                    <h4 className="text-sm font-semibold text-foreground">Trivy</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Security scanner for Terraform code.</p>
+                  <p className="text-xs text-muted-foreground">Security scanner for Terraform and other IaC. Replaces tfsec.</p>
                 </a>
               </div>
             </section>
@@ -181,7 +181,7 @@ export default function Day45() {
               <div>
                 <h4 className="text-sm font-semibold text-foreground mb-1">Today's Action Item</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Add a static analysis step to your IaC CI pipeline using Checkov or tfsec. Review the findings and fix any high-severity issues.
+                  Add a static analysis step to your IaC CI pipeline using Checkov or Trivy. Review the findings and fix any high-severity issues.
                 </p>
               </div>
             </div>

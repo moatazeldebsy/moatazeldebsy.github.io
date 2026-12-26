@@ -120,16 +120,16 @@ export default function Day56() {
                   <p className="text-xs text-muted-foreground">Handles alerts from Prometheus with routing and grouping.</p>
                 </a>
                 <a
-                  href="https://www.atlassian.com/software/opsgenie"
+                  href="https://www.atlassian.com/software/jira/service-management"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">OpsGenie</h4>
+                    <h4 className="text-sm font-semibold text-foreground">Jira Service Management</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Alert management and on-call scheduling.</p>
+                  <p className="text-xs text-muted-foreground">Alerting and on-call scheduling. Replaces Opsgenie, which shuts down in December 2027.</p>
                 </a>
               </div>
             </section>
@@ -153,7 +153,7 @@ export default function Day56() {
                 </li>
                 <li>
                   <a
-                    href="https://response.pagerduty.com"
+                    href="https://docs.pagerduty.com/ops-guides/incident-response-guide"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

@@ -20,7 +20,7 @@ export const phase5Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "GitHub Actions Documentation", url: "https://docs.github.com/en/actions" },
-      { label: "GitLab CI/CD Documentation", url: "https://docs.gitlab.com/ee/ci/" }
+      { label: "GitLab CI/CD Documentation", url: "https://docs.gitlab.com/ci/" }
     ],
     action: "Map out your current deployment pipeline and identify where each type of test runs today."
   },
@@ -42,7 +42,7 @@ export const phase5Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "SonarQube Documentation", url: "https://docs.sonarqube.org/" },
+      { label: "SonarQube Documentation", url: "https://docs.sonarsource.com/sonarqube-server" },
       { label: "Snyk Security Gates", url: "https://snyk.io/" }
     ],
     action: "Look at your last 5 builds. Would they have passed a strict quality gate of 80% coverage and zero critical vulnerabilities?"
@@ -65,7 +65,7 @@ export const phase5Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Nx Affected Commands", url: "https://nx.dev/concepts/affected" },
+      { label: "Nx Affected Commands", url: "https://nx.dev/docs/features/ci-features/affected" },
       { label: "Bazel Documentation", url: "https://bazel.build/" }
     ],
     action: "Check if your build tool supports 'affected' or 'changed' flags. Try running only the tests for your last commit."
@@ -226,7 +226,7 @@ export const phase5Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "DORA Metrics Guide", url: "https://dora.dev/guides/dora-metrics-four-keys/" },
+      { label: "DORA Metrics Guide", url: "https://dora.dev/guides/dora-metrics/" },
       { label: "Accelerate Book", url: "https://itrevolution.com/product/accelerate/" }
     ],
     action: "Draft a 'Pipeline Makeover' plan for your project. What is the one change that would provide the most value today?"

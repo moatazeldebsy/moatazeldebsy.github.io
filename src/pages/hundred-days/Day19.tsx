@@ -28,7 +28,7 @@ const adoptionMetrics = [
 
 const resources = [
   { label: "Platform as a Product (Thoughtworks)", url: "https://www.thoughtworks.com/radar/techniques/platform-engineering-product-teams" },
-  { label: "Port.io Blog", url: "https://www.getport.io/blog" },
+  { label: "Port.io Blog", url: "https://www.port.io/blog" },
 ];
 
 export default function Day19() {

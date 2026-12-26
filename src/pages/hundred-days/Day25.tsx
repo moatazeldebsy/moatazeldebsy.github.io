@@ -26,7 +26,7 @@ const previewEnvBenefits = [
 const resources = [
   { label: "Argo CD - GitOps for Kubernetes", url: "https://argo-cd.readthedocs.io/en/stable/" },
   { label: "Kubernetes Namespaces Best Practices", url: "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/" },
-  { label: "Vercel Preview Deployments", url: "https://vercel.com/docs/deployments/preview-deployments" },
+  { label: "Vercel Preview Deployments", url: "https://vercel.com/docs/deployments/environments" },
 ];
 
 export default function Day25() {

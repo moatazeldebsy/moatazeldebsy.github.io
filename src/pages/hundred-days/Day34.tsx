@@ -72,7 +72,7 @@ export default function Day34() {
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Pipeline Generation</h4>
-                  <p className="text-sm text-muted-foreground">Generate pipeline configs from higher-level abstractions using tools like Dagger or Earthly.</p>
+                  <p className="text-sm text-muted-foreground">Generate pipeline configs from higher-level abstractions using tools like Dagger.</p>
                 </div>
               </div>
             </section>
@@ -84,7 +84,7 @@ export default function Day34() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://docs.github.com/en/actions/using-workflows/reusing-workflows"
+                  href="https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -108,16 +108,16 @@ export default function Day34() {
                   <p className="text-xs text-muted-foreground">CI/CD pipelines as code in Go, Python, or TypeScript.</p>
                 </a>
                 <a
-                  href="https://earthly.dev"
+                  href="https://docs.gitlab.com/ci/components/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Earthly</h4>
+                    <h4 className="text-sm font-semibold text-foreground">GitLab CI/CD Components</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Makefile + Dockerfile hybrid for reproducible builds.</p>
+                  <p className="text-xs text-muted-foreground">Versioned, reusable pipeline building blocks for GitLab.</p>
                 </a>
                 <a
                   href="https://www.jenkins.io/doc/book/pipeline/shared-libraries/"
@@ -153,7 +153,7 @@ export default function Day34() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.github.com/en/actions/using-workflows/reusing-workflows"
+                    href="https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -164,13 +164,13 @@ export default function Day34() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.earthly.dev"
+                    href="https://docs.gitlab.com/ci/components/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
                   >
                     <ExternalLink size={13} />
-                    Earthly Documentation
+                    GitLab CI/CD Components Documentation
                   </a>
                 </li>
               </ul>

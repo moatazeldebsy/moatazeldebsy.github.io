@@ -28,7 +28,7 @@ export const phase3Lessons: Record<number, QaLesson> = {
       { heading: "Intercepting Network Requests", body: "Easily stub and spy on network calls to test edge cases without a real backend.", points: ["cy.intercept()", "Mocking API responses", "Testing loading and error states"] },
       { heading: "Component Testing", body: "Test your UI components in isolation, just like you test your full application journeys." },
     ],
-    resources: [{ label: "Cypress Docs", url: "https://docs.cypress.io" }, { label: "Cypress: Network Requests", url: "https://docs.cypress.io/guides/guides/network-requests" }],
+    resources: [{ label: "Cypress Docs", url: "https://docs.cypress.io" }, { label: "Cypress: Network Requests", url: "https://docs.cypress.io/app/guides/network-requests" }],
     action: "Write a Cypress test that uses 'cy.intercept' to simulate a server error.",
   },
   24: {
@@ -78,7 +78,7 @@ export const phase3Lessons: Record<number, QaLesson> = {
       { heading: "Sharding", body: "Split your test suite across multiple machines in CI to run huge suites in minutes.", points: ["Horizontal scaling", "Merging reports", "Optimizing CI costs"] },
       { heading: "Test Isolation", body: "Ensure tests don't depend on each other so they can run in any order and in parallel safely." },
     ],
-    resources: [{ label: "Playwright: Parallelism", url: "https://playwright.dev/docs/test-parallel" }, { label: "Cypress: Parallelization", url: "https://docs.cypress.io/guides/guides/parallelization" }],
+    resources: [{ label: "Playwright: Parallelism", url: "https://playwright.dev/docs/test-parallel" }, { label: "Cypress: Parallelization", url: "https://docs.cypress.io/cloud/features/smart-orchestration/parallelization" }],
     action: "Enable parallel workers in your test config and measure the speed improvement.",
   },
   29: {

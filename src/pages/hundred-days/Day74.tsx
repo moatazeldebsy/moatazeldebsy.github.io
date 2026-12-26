@@ -108,16 +108,16 @@ export default function Day74() {
                   <p className="text-xs text-muted-foreground">Kubernetes-native policy management.</p>
                 </a>
                 <a
-                  href="https://github.com/datreeio/datree"
+                  href="https://open-policy-agent.github.io/gatekeeper/website/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Datree</h4>
+                    <h4 className="text-sm font-semibold text-foreground">OPA Gatekeeper</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Policy enforcement for Kubernetes configurations.</p>
+                  <p className="text-xs text-muted-foreground">Enforces OPA policies when resources enter a Kubernetes cluster.</p>
                 </a>
                 <a
                   href="https://www.kubewarden.io"
@@ -142,7 +142,7 @@ export default function Day74() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://www.openpolicyagent.org/docs/latest/"
+                    href="https://www.openpolicyagent.org/docs"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

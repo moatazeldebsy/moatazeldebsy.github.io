@@ -29,7 +29,7 @@ export default function Day62() {
             DORA Metrics Deep Dive
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed mb-10">
-            Master the four key metrics: deployment frequency, lead time, MTTR, and change failure rate.
+            Master the five DORA metrics: deployment frequency, lead time, failed deployment recovery time, change failure rate, and deployment rework rate.
           </p>
 
           <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
@@ -45,12 +45,16 @@ export default function Day62() {
                   <p className="text-sm text-muted-foreground">Time from code commit to running in production. Aim for under one hour.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
-                  <h4 className="text-sm font-semibold text-foreground mb-1">Mean Time to Restore</h4>
-                  <p className="text-sm text-muted-foreground">How quickly you recover from failures. Minimize through automation and runbooks.</p>
+                  <h4 className="text-sm font-semibold text-foreground mb-1">Failed Deployment Recovery Time</h4>
+                  <p className="text-sm text-muted-foreground">How quickly you recover from a failed deployment (formerly MTTR). Minimize through automation and runbooks.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Change Failure Rate</h4>
                   <p className="text-sm text-muted-foreground">Percentage of deployments causing failures. Keep under 15%.</p>
+                </div>
+                <div className="p-4 rounded-xl bg-secondary/50 border border-border">
+                  <h4 className="text-sm font-semibold text-foreground mb-1">Deployment Rework Rate</h4>
+                  <p className="text-sm text-muted-foreground">Percentage of deployments that are unplanned fixes for production problems. A rising rate points to quality issues.</p>
                 </div>
               </div>
             </section>

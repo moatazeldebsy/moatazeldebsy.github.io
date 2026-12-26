@@ -38,7 +38,7 @@ export default function Day42() {
               <div className="grid gap-3">
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Remote State</h4>
-                  <p className="text-sm text-muted-foreground">Store state remotely (S3, GCS, Terraform Cloud) for team collaboration and locking.</p>
+                  <p className="text-sm text-muted-foreground">Store state remotely (S3, GCS, HCP Terraform) for team collaboration and locking.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">State Locking</h4>
@@ -84,13 +84,13 @@ export default function Day42() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://app.terraform.io"
+                  href="https://developer.hashicorp.com/terraform/cloud-docs"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Terraform Cloud</h4>
+                    <h4 className="text-sm font-semibold text-foreground">HCP Terraform</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
                   <p className="text-xs text-muted-foreground">Managed Terraform with remote state, runs, and policy enforcement.</p>

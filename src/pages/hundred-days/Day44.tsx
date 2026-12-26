@@ -45,8 +45,8 @@ export default function Day44() {
                   <p className="text-sm text-muted-foreground">Define reusable infrastructure blueprints using Crossplane Compositions.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
-                  <h4 className="text-sm font-semibold text-foreground mb-1">Claims</h4>
-                  <p className="text-sm text-muted-foreground">Let developers request infrastructure through simple claims without knowing the details.</p>
+                  <h4 className="text-sm font-semibold text-foreground mb-1">Self-Service Requests</h4>
+                  <p className="text-sm text-muted-foreground">Let developers create a simple resource in their own namespace without knowing the details. Crossplane v2 no longer needs claims for this.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Continuous Reconciliation</h4>
@@ -164,7 +164,7 @@ export default function Day44() {
                 </li>
                 <li>
                   <a
-                    href="https://kratix.io/docs/main/intro"
+                    href="https://docs.kratix.io/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -181,7 +181,7 @@ export default function Day44() {
               <div>
                 <h4 className="text-sm font-semibold text-foreground mb-1">Today's Action Item</h4>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  Install Crossplane in a local Kubernetes cluster and create a simple Composition that provisions a managed database. Practice writing claims that abstract the underlying complexity.
+                  Install Crossplane in a local Kubernetes cluster and create a simple Composition that provisions a managed database. Practice creating namespaced composite resources that hide the underlying complexity.
                 </p>
               </div>
             </div>
