@@ -65,9 +65,9 @@ kubectl scale deploy/<name> --replicas=3`,
       {
         heading: "Repos",
         language: "bash",
-        code: `helm repo add bitnami https://charts.bitnami.com/bitnami
+        code: `helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
-helm search repo nginx`,
+helm search repo prometheus`,
       },
       {
         heading: "Lifecycle",
@@ -206,7 +206,7 @@ spec:
         code: `docker build -t app:dev .
 docker images
 docker push registry.example.com/app:dev
-docker scan app:dev`,
+docker scout cves app:dev`,
       },
       {
         heading: "Containers",
@@ -293,13 +293,14 @@ node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes`,
     icon: "🛡️",
     sections: [
       {
-        heading: "Deny non-root containers",
+        heading: "Require non-root containers",
         language: "rego",
-        code: `package k8s.security
+        code: `# Rego v1 (OPA 1.0+). Gatekeeper needs version: "v1" in the template.
+package k8s.security
 
-deny[msg] {
+deny contains msg if {
   input.kind == "Pod"
-  c := input.spec.containers[_]
+  some c in input.spec.containers
   not c.securityContext.runAsNonRoot
   msg := sprintf("container %v must run as non-root", [c.name])
 }`,
@@ -311,7 +312,7 @@ deny[msg] {
 
 required := {"owner", "team", "env"}
 
-deny[msg] {
+deny contains msg if {
   missing := required - {k | input.metadata.labels[k]}
   count(missing) > 0
   msg := sprintf("missing labels: %v", [missing])

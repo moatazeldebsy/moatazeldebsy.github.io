@@ -10,7 +10,7 @@ export interface HubTool {
 export const tools: HubTool[] = [
   // Developer Portals
   { name: "Backstage", category: "Developer Portals", description: "Open-source IDP framework by Spotify.", url: "https://backstage.io", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/backstage/icon/color/backstage-icon-color.svg" },
-  { name: "Port", category: "Developer Portals", description: "No-code internal developer portal.", url: "https://www.getport.io", emoji: "🚢" },
+  { name: "Port", category: "Developer Portals", description: "No-code internal developer portal.", url: "https://www.port.io", emoji: "🚢" },
   { name: "Cortex", category: "Developer Portals", description: "Service catalog and scorecards.", url: "https://www.cortex.io", emoji: "📇" },
   { name: "OpsLevel", category: "Developer Portals", description: "Service ownership and maturity.", url: "https://www.opslevel.com", emoji: "📈" },
 
@@ -21,7 +21,7 @@ export const tools: HubTool[] = [
   { name: "CircleCI", category: "GitOps & CD", description: "Cloud-native CI/CD platform.", url: "https://circleci.com", logo: "https://cdn.simpleicons.org/circleci" },
 
   // IaC & Provisioning
-  { name: "Terraform", category: "IaC & Provisioning", description: "Infrastructure as code by HashiCorp.", url: "https://www.terraform.io", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
+  { name: "Terraform", category: "IaC & Provisioning", description: "Infrastructure as code by HashiCorp.", url: "https://developer.hashicorp.com/terraform", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg" },
   { name: "Crossplane", category: "IaC & Provisioning", description: "Manage cloud infra with Kubernetes APIs.", url: "https://www.crossplane.io", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/crossplane/icon/color/crossplane-icon-color.svg" },
   { name: "Pulumi", category: "IaC & Provisioning", description: "IaC in real programming languages.", url: "https://www.pulumi.com", logo: "https://cdn.simpleicons.org/pulumi" },
 
@@ -41,11 +41,11 @@ export const tools: HubTool[] = [
   { name: "OPA / Gatekeeper", category: "Security & Policy", description: "Policy-as-code engine for Kubernetes.", url: "https://www.openpolicyagent.org", emoji: "🛡️" },
   { name: "Kyverno", category: "Security & Policy", description: "Kubernetes-native policy management.", url: "https://kyverno.io", logo: "https://raw.githubusercontent.com/cncf/artwork/main/projects/kyverno/icon/color/kyverno-icon-color.svg" },
   { name: "Trivy", category: "Security & Policy", description: "Vulnerability scanner for code, images, IaC.", url: "https://trivy.dev", logo: "https://cdn.simpleicons.org/trivy" },
-  { name: "Vault", category: "Security & Policy", description: "Secrets management by HashiCorp.", url: "https://www.vaultproject.io", logo: "https://cdn.simpleicons.org/vault" },
+  { name: "Vault", category: "Security & Policy", description: "Secrets management by HashiCorp.", url: "https://developer.hashicorp.com/vault", logo: "https://cdn.simpleicons.org/vault" },
 
   // DevEx
-  { name: "Gitpod", category: "DevEx", description: "Ephemeral cloud development environments.", url: "https://www.gitpod.io", logo: "https://cdn.simpleicons.org/gitpod" },
-  { name: "DevPod", category: "DevEx", description: "Open-source dev environments anywhere.", url: "https://devpod.sh", emoji: "📦" },
+  { name: "Coder", category: "DevEx", description: "Self-hosted cloud development environments.", url: "https://coder.com", logo: "https://cdn.simpleicons.org/coder" },
+  { name: "Dev Containers", category: "DevEx", description: "Open standard for dev environments as code.", url: "https://containers.dev", emoji: "📦" },
   { name: "DX", category: "DevEx", description: "Measure DevEx with DORA + DevEx index.", url: "https://getdx.com", emoji: "📊" },
   { name: "GitHub Copilot", category: "DevEx", description: "AI pair programmer.", url: "https://github.com/features/copilot", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
 
