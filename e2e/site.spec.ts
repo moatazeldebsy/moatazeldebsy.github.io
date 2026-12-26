@@ -86,8 +86,12 @@ test("with reduced motion everything is visible and nothing moves", async ({ pag
   await expect(page.locator("#contact")).toBeAttached();
   for (const section of await page.locator("section").all()) {
     // Tall sections show their parts one by one, so go to the top and then to the bottom.
-    await section.evaluate((element) => element.scrollIntoView({ block: "start" }));
-    await section.evaluate((element) => element.scrollIntoView({ block: "end" }));
+    // Wait for the browser to draw in between, or it never sees the top part.
+    await section.evaluate(async (element) => {
+      element.scrollIntoView({ block: "start" });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      element.scrollIntoView({ block: "end" });
+    });
     await expect(section.locator(".opacity-0:not([class*='group-hover']):not([class*='animate-']):not(.max-h-0)")).toHaveCount(0);
   }
   await expect.poll(() => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running").length)).toBe(0);

@@ -100,18 +100,6 @@ export default function Day63() {
                   <p className="text-xs text-muted-foreground">Developer experience surveys aligned with SPACE framework.</p>
                 </a>
                 <a
-                  href="https://www.pluralsight.com/product/flow"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
-                >
-                  <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Pluralsight Flow</h4>
-                    <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
-                  </div>
-                  <p className="text-xs text-muted-foreground">Engineering analytics platform.</p>
-                </a>
-                <a
                   href="https://www.usehaystack.io"
                   target="_blank"
                   rel="noopener noreferrer"
