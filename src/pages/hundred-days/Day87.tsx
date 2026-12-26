@@ -84,7 +84,7 @@ export default function Day87() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://www.notion.so"
+                  href="https://www.notion.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

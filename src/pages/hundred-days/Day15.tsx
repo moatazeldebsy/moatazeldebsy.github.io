@@ -18,8 +18,8 @@ const specFormats = [
 const tools = [
   { name: "Swagger UI / Redoc", desc: "Render interactive API docs from OpenAPI specs.", url: "https://swagger.io" },
   { name: "Stoplight", desc: "Design-first API platform with visual editor, mocking, and governance.", url: "https://stoplight.io" },
-  { name: "GraphQL Playground", desc: "Interactive IDE for exploring and testing GraphQL APIs.", url: "https://github.com/graphql/graphql-playground" },
-  { name: "Backstage API Docs Plugin", desc: "Surface OpenAPI, AsyncAPI, and GraphQL specs in your developer portal.", url: "https://backstage.io/docs/features/software-catalog/descriptor-format#apiversion-and-kind-optional" },
+  { name: "GraphiQL", desc: "Interactive IDE for exploring and testing GraphQL APIs.", url: "https://github.com/graphql/graphiql" },
+  { name: "Backstage API Docs Plugin", desc: "Surface OpenAPI, AsyncAPI, and GraphQL specs in your developer portal.", url: "https://backstage.io/docs/features/software-catalog/descriptor-format#kind-api" },
 ];
 
 const bestPractices = [

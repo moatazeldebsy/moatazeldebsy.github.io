@@ -92,7 +92,7 @@ export default function Day35() {
                   <p className="text-xs text-muted-foreground">Smart monorepo build system with computation caching and affected analysis.</p>
                 </a>
                 <a
-                  href="https://turbo.build"
+                  href="https://turborepo.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -138,7 +138,7 @@ export default function Day35() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://nx.dev/getting-started/intro"
+                    href="https://nx.dev/docs/getting-started/intro"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -149,7 +149,7 @@ export default function Day35() {
                 </li>
                 <li>
                   <a
-                    href="https://turbo.build/repo/docs"
+                    href="https://turborepo.dev/docs"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

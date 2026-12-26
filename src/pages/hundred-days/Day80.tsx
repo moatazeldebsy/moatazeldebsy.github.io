@@ -83,7 +83,7 @@ export default function Day80() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://owasp.org/www-community/Threat_Modeling"
+                    href="https://community.owasp.org/Threat_Modeling"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

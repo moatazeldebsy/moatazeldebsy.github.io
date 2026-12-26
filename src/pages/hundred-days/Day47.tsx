@@ -108,7 +108,7 @@ export default function Day47() {
                   <p className="text-xs text-muted-foreground">Analyze and manage AWS costs.</p>
                 </a>
                 <a
-                  href="https://www.kubecost.com"
+                  href="https://www.ibm.com/products/kubecost"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -164,7 +164,7 @@ export default function Day47() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.kubecost.com"
+                    href="https://www.ibm.com/docs/en/kubecost"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

@@ -149,7 +149,7 @@ export const qaPhases: Phase[] = [
     days: build(71, [
       ["Security Testing for QE", "Why security is part of quality — and where testers fit in.", ["Threat modelling", "Shared responsibility", "DevSecOps"]],
       ["OWASP Top 10", "The most common web risks and how to test for them.", ["Injection", "Broken access control", "Misconfiguration"]],
-      ["DAST in the Pipeline", "Automated dynamic security scans against running apps.", ["Baseline scans", "Authenticated scans", "Triage"], ["OWASP ZAP", "Burp Suite"]],
+      ["DAST in the Pipeline", "Automated dynamic security scans against running apps.", ["Baseline scans", "Authenticated scans", "Triage"], ["ZAP", "Burp Suite"]],
       ["Dependency & Container Scanning", "Find vulnerable libraries and images early.", ["SCA", "SBOM", "Image scanning"], ["Trivy", "Dependabot", "Snyk"]],
       ["API Security Testing", "Auth, rate limits and data exposure in APIs.", ["OWASP API Top 10", "JWT testing", "BOLA"]],
       ["Secrets & Privacy Testing", "Keep keys out of code and personal data safe.", ["Secret scanning", "GDPR", "Data masking"], ["Gitleaks"]],
@@ -183,8 +183,8 @@ export const qaPhases: Phase[] = [
     title: "Quality Leadership",
     subtitle: "Metrics, DORA, building and leading QA teams, capstone",
     days: build(91, [
-      ["Quality Metrics That Matter", "Measure outcomes, not test counts.", ["Escaped defects", "MTTR", "Change failure rate"]],
-      ["DORA & Quality", "How quality practices drive the four key metrics.", ["DORA metrics", "Stability", "Throughput"]],
+      ["Quality Metrics That Matter", "Measure outcomes, not test counts.", ["Escaped defects", "Recovery time", "Change failure rate"]],
+      ["DORA & Quality", "How quality practices drive the five DORA metrics.", ["DORA metrics", "Stability", "Throughput"]],
       ["Building a QE Team", "Hiring, structure and embedding quality engineers.", ["Team models", "Hiring", "Onboarding"]],
       ["Leading Quality Engineers", "1:1s, growth plans and career ladders for QE.", ["Coaching", "Career frameworks", "Feedback"]],
       ["Quality Culture & Coaching", "Help every engineer own quality.", ["Quality champions", "Guilds", "Workshops"]],

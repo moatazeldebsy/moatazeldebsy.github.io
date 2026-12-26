@@ -20,7 +20,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Google AI Research", url: "https://ai.google/research/" },
-      { label: "OpenAI Blog", url: "https://openai.com/blog" }
+      { label: "OpenAI News", url: "https://openai.com/news/" }
     ],
     action: "List three manual, repetitive tasks in your current workflow and evaluate if an LLM could help automate them."
   },
@@ -84,7 +84,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "LLM-as-a-Judge",
-        body: "Use a more powerful model (like GPT-4) to grade the output of a smaller, faster model used in your application."
+        body: "Use a more capable model to grade the output of a smaller, faster model used in your application."
       }
     ],
     resources: [
@@ -112,7 +112,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "OWASP Top 10 for LLMs", url: "https://genai.owasp.org/llm-top-10/" },
-      { label: "NVIDIA NeMo Guardrails", url: "https://github.com/NVIDIA/NeMo-Guardrails" }
+      { label: "NVIDIA NeMo Guardrails", url: "https://github.com/NVIDIA-NeMo/Guardrails" }
     ],
     action: "Try to 'trick' a simple chatbot to ignore its rules using a basic prompt injection technique."
   },
@@ -135,7 +135,7 @@ export const phase9Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Langfuse: LLM Observability", url: "https://langfuse.com" },
-      { label: "Arize Phoenix", url: "https://phoenix.arize.com" }
+      { label: "Arize Phoenix", url: "https://arize.com/phoenix/" }
     ],
     action: "View a trace of an LLM request and identify the 'latency bottleneck' in the chain."
   },
@@ -157,8 +157,8 @@ export const phase9Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "LangChain: Testing Agents", url: "https://python.langchain.com/docs/guides/development/testing/" },
-      { label: "AutoGPT Benchmarks", url: "https://github.com/Significant-Gravitas/AutoGPT" }
+      { label: "LangChain: Testing Agents", url: "https://docs.langchain.com/oss/python/langchain/test" },
+      { label: "tau2-bench: Agent Benchmark", url: "https://github.com/sierra-research/tau2-bench" }
     ],
     action: "Write a test case for an agent that must use a 'search' tool and then a 'summary' tool to answer a question."
   },
@@ -180,8 +180,8 @@ export const phase9Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Anthropic MCP Introduction", url: "https://modelcontextprotocol.io" },
-      { label: "Playwright MCP Server", url: "https://github.com/modelcontextprotocol/servers" }
+      { label: "MCP Introduction", url: "https://modelcontextprotocol.io" },
+      { label: "Playwright MCP Server", url: "https://github.com/microsoft/playwright-mcp" }
     ],
     action: "Explore the MCP server for Playwright and think of one manual test flow an agent could execute using it."
   },

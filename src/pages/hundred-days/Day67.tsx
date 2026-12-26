@@ -96,7 +96,7 @@ export default function Day67() {
                   <p className="text-xs text-muted-foreground">Code review built into GitHub.</p>
                 </a>
                 <a
-                  href="https://graphite.dev"
+                  href="https://graphite.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -108,16 +108,16 @@ export default function Day67() {
                   <p className="text-xs text-muted-foreground">Stacked PRs and faster code review workflows.</p>
                 </a>
                 <a
-                  href="https://reviewpad.com"
+                  href="https://docs.github.com/en/copilot/concepts/agents/code-review"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Reviewpad</h4>
+                    <h4 className="text-sm font-semibold text-foreground">GitHub Copilot Code Review</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Automated code review workflows.</p>
+                  <p className="text-xs text-muted-foreground">AI review comments on pull requests, before a human looks.</p>
                 </a>
               </div>
             </section>
@@ -141,7 +141,7 @@ export default function Day67() {
                 </li>
                 <li>
                   <a
-                    href="https://graphite.dev/blog"
+                    href="https://graphite.com/blog"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

@@ -30,7 +30,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
       {
         heading: "Appium Architecture",
         body: "Appium acts as a server that translates your test commands into native automation frameworks (XCUITest for iOS, UIAutomator2 for Android).",
-        points: ["Desired Capabilities: configuring the session", "Appium Inspector: finding element locators", "Drivers: platform-specific implementations"]
+        points: ["Capabilities: configuring the session", "Appium Inspector: finding element locators", "Drivers: platform-specific implementations"]
       },
       {
         heading: "Writing Resilient Tests",
@@ -67,7 +67,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Espresso Documentation", url: "https://developer.android.com/training/testing/espresso" },
-      { label: "XCUITest Guide", url: "https://developer.apple.com/library/archive/documentation/DeveloperTools/Conceptual/testing_with_xcode/chapters/09-ui_testing.html" }
+      { label: "XCUIAutomation Documentation", url: "https://developer.apple.com/documentation/xcuiautomation" }
     ],
     action: "If you have an Android project, add a simple Espresso test that clicks a button and verifies a label change."
   },
@@ -90,7 +90,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Maestro Documentation", url: "https://maestro.mobile.dev/" },
+      { label: "Maestro Documentation", url: "https://docs.maestro.dev/" },
       { label: "Detox Documentation", url: "https://wix.github.io/Detox/" }
     ],
     action: "Write a 5-line Maestro flow to open your app, tap a button, and assert that a piece of text is visible."
@@ -132,12 +132,12 @@ export const phase6Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "Mobile-Specific CI Tools",
-        body: "Tools like Bitrise and AppCenter are purpose-built for mobile, offering pre-configured workflows for building and testing apps."
+        body: "Tools like Bitrise and Codemagic are purpose-built for mobile, offering pre-configured workflows for building and testing apps."
       }
     ],
     resources: [
       { label: "Fastlane Documentation", url: "https://docs.fastlane.tools/" },
-      { label: "Bitrise Documentation", url: "https://devcenter.bitrise.io/" }
+      { label: "Bitrise Documentation", url: "https://docs.bitrise.io/en/" }
     ],
     action: "Research how your team currently manages iOS certificates. Is it manual or automated via a tool like Fastlane Match?"
   },
@@ -205,7 +205,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Mobile DevOps Playbook", url: "https://www.bitrise.io/mobile-devops" },
+      { label: "Mobile DevOps Playbook", url: "https://bitrise.io/platform/mobile-devops" },
       { label: "Google Play Console Documentation", url: "https://support.google.com/googleplay/android-developer/" }
     ],
     action: "Identify the biggest bottleneck in your current mobile release process. Is it manual testing, signing, or store review?"
@@ -229,7 +229,7 @@ export const phase6Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Fastlane Examples", url: "https://github.com/fastlane/examples" },
-      { label: "Microsoft App Center Documentation", url: "https://learn.microsoft.com/en-us/appcenter/" }
+      { label: "Bitrise Documentation", url: "https://docs.bitrise.io/en/" }
     ],
     action: "Draw an ideal mobile CI/CD pipeline for your app, from 'git push' to 'App Store Release'."
   }

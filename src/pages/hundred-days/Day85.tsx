@@ -96,7 +96,7 @@ export default function Day85() {
                   <p className="text-xs text-muted-foreground">Automated code migration tool for Java and other languages.</p>
                 </a>
                 <a
-                  href="https://github.com/facebook/jscodeshift"
+                  href="https://github.com/meta/jscodeshift"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

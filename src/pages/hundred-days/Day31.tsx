@@ -96,7 +96,7 @@ export default function Day31() {
                   <p className="text-xs text-muted-foreground">CI/CD built into GitHub with marketplace actions and reusable workflows.</p>
                 </a>
                 <a
-                  href="https://docs.gitlab.com/ee/ci/"
+                  href="https://docs.gitlab.com/ci/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -164,7 +164,7 @@ export default function Day31() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.gitlab.com/ee/ci/"
+                    href="https://docs.gitlab.com/ci/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

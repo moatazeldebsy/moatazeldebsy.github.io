@@ -50,7 +50,7 @@ export default function Day50() {
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Day 44: Crossplane</h4>
-                  <p className="text-sm text-muted-foreground">Kubernetes-native IaC with Compositions and Claims.</p>
+                  <p className="text-sm text-muted-foreground">Kubernetes-native IaC with Compositions and composite resources.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Day 45: IaC Testing</h4>

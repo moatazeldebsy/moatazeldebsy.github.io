@@ -96,7 +96,7 @@ export default function Day86() {
                   <p className="text-xs text-muted-foreground">Build platform metrics dashboards.</p>
                 </a>
                 <a
-                  href="https://www.getport.io"
+                  href="https://www.port.io"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"

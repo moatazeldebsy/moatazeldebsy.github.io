@@ -23,8 +23,8 @@ const otherPortals = [
 ];
 
 const resources = [
-  { label: "Port.io", url: "https://getport.io" },
-  { label: "Port Documentation", url: "https://docs.getport.io" },
+  { label: "Port.io", url: "https://www.port.io" },
+  { label: "Port Documentation", url: "https://docs.port.io" },
   { label: "Portal Tools Comparison", url: "https://internaldeveloperplatform.org/developer-portals/" },
 ];
 

@@ -3,9 +3,10 @@ import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from
 
 const doraMetrics = [
   { metric: "Deployment Frequency", what: "How often your team deploys to production.", elite: "On-demand (multiple times per day)", low: "Less than once per month" },
-  { metric: "Lead Time for Changes", what: "Time from code commit to running in production.", elite: "Less than one hour", low: "More than six months" },
-  { metric: "Change Failure Rate", what: "Percentage of deployments that cause failures requiring remediation.", elite: "0–15%", low: "46–60%" },
-  { metric: "Mean Time to Restore (MTTR)", what: "How long it takes to recover from a failure in production.", elite: "Less than one hour", low: "More than six months" },
+  { metric: "Lead Time for Changes", what: "Time from code commit to running in production.", elite: "Less than one day", low: "More than one month" },
+  { metric: "Change Failure Rate", what: "Percentage of deployments that cause failures requiring remediation.", elite: "0–15%", low: "Above 30%" },
+  { metric: "Failed Deployment Recovery Time", what: "How long it takes to recover from a deployment that fails and needs immediate action (formerly MTTR).", elite: "Less than one hour", low: "More than one week" },
+  { metric: "Deployment Rework Rate", what: "Percentage of deployments that are unplanned and only happen to fix a production problem.", elite: "Low and falling", low: "Rising over time" },
 ];
 
 const spaceDimensions = [
@@ -76,7 +77,7 @@ export default function Day6() {
             <section>
               <h2 className="text-xl font-semibold text-foreground mb-3">DORA Metrics</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">
-                The DORA (DevOps Research and Assessment) framework identifies four key metrics that predict software delivery performance and organizational outcomes. These are the gold standard for measuring CI/CD effectiveness:
+                The DORA (DevOps Research and Assessment) framework identifies five metrics that predict software delivery performance and organizational outcomes. The first version had four; deployment rework rate was added in 2024. The targets below are rough starting points, so use the DORA Quick Check for current industry benchmarks:
               </p>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm border border-border rounded-lg overflow-hidden">
@@ -84,8 +85,8 @@ export default function Day6() {
                     <tr className="bg-secondary">
                       <th className="text-left p-3 font-semibold text-foreground">Metric</th>
                       <th className="text-left p-3 font-semibold text-foreground">What It Measures</th>
-                      <th className="text-left p-3 font-semibold text-foreground">Elite</th>
-                      <th className="text-left p-3 font-semibold text-foreground">Low</th>
+                      <th className="text-left p-3 font-semibold text-foreground">Good Target</th>
+                      <th className="text-left p-3 font-semibold text-foreground">Warning Sign</th>
                     </tr>
                   </thead>
                   <tbody className="text-muted-foreground">

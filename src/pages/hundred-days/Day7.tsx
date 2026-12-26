@@ -24,7 +24,7 @@ const frictionLogSteps = [
 ];
 
 const tools = [
-  { name: "Gitpod / Codespaces", desc: "Cloud-based dev environments that eliminate 'works on my machine' friction and slash onboarding time.", url: "https://www.gitpod.io" },
+  { name: "Codespaces / Coder", desc: "Cloud-based dev environments that eliminate 'works on my machine' friction and slash onboarding time.", url: "https://github.com/features/codespaces" },
   { name: "Backstage Software Templates", desc: "Golden paths that reduce cognitive load by providing pre-configured, best-practice project scaffolds.", url: "https://backstage.io/docs/features/software-templates/" },
   { name: "DevContainers", desc: "Standardized development containers that ensure consistent environments across the team.", url: "https://containers.dev" },
   { name: "Nix", desc: "Reproducible development environments that guarantee identical setups across machines.", url: "https://nixos.org" },

@@ -28,7 +28,7 @@ const improvingDiscoverability = [
 
 const resources = [
   { label: "Backstage Search Platform", url: "https://backstage.io/docs/features/search/" },
-  { label: "Port.io Blog", url: "https://www.getport.io/blog" },
+  { label: "Port.io Blog", url: "https://www.port.io/blog" },
 ];
 
 export default function Day18() {

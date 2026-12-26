@@ -142,7 +142,7 @@ export default function Day72() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://slsa.dev/spec/v1.0/"
+                    href="https://slsa.dev/spec/v1.2/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -164,7 +164,7 @@ export default function Day72() {
                 </li>
                 <li>
                   <a
-                    href="https://www.cisa.gov/sbom"
+                    href="https://www.cisa.gov/topics/information-communications-technology-supply-chain-security/sbom"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

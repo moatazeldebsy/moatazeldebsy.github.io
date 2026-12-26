@@ -26,7 +26,7 @@ const antiPatterns = [
 
 const tools = [
   { name: "Miro / FigJam", desc: "Visual collaboration tools for mapping developer journeys, stakeholder workshops, and strategy canvases.", url: "https://miro.com" },
-  { name: "Notion", desc: "Document your platform vision, roadmap, and team charter in a collaborative knowledge base.", url: "https://notion.so" },
+  { name: "Notion", desc: "Document your platform vision, roadmap, and team charter in a collaborative knowledge base.", url: "https://www.notion.com" },
   { name: "Backstage", desc: "Spotify's open-source developer portal — a reference implementation of what an IDP can look like.", url: "https://backstage.io" },
   { name: "Platform Engineering Maturity Model", desc: "Assess where your organization stands and plan your next steps.", url: "https://tag-app-delivery.cncf.io/whitepapers/platform-eng-maturity-model/" },
 ];

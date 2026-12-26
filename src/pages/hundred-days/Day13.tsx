@@ -28,7 +28,7 @@ const catalogBenefits = [
 
 const resources = [
   { label: "Backstage System Model", url: "https://backstage.io/docs/features/software-catalog/system-model" },
-  { label: "Service Ownership at Scale", url: "https://www.cortex.io/post/service-ownership" },
+  { label: "Backstage Software Catalog", url: "https://backstage.io/docs/features/software-catalog/" },
   { label: "Spotify Engineering Blog", url: "https://engineering.atspotify.com" },
 ];
 

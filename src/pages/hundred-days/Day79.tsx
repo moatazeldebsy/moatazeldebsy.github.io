@@ -84,7 +84,7 @@ export default function Day79() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://owasp.org/www-project-threat-dragon/"
+                  href="https://owasp.org/projects/threat-dragon"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -130,7 +130,7 @@ export default function Day79() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://owasp.org/www-project-security-champions-guidebook/"
+                    href="https://owasp.org/projects/security-champions-guide"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -141,7 +141,7 @@ export default function Day79() {
                 </li>
                 <li>
                   <a
-                    href="https://owasp.org/www-project-security-champions-guidebook/"
+                    href="https://owasp.org/projects/security-champions-guide"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

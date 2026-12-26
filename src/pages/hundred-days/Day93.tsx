@@ -18,7 +18,7 @@ const practices = [
 
 const resources = [
   { label: "Datadog Watchdog", url: "https://docs.datadoghq.com/watchdog/" },
-  { label: "Dynatrace Davis AI", url: "https://www.dynatrace.com/platform/artificial-intelligence/" },
+  { label: "Dynatrace Intelligence", url: "https://www.dynatrace.com/platform/artificial-intelligence/" },
   { label: "New Relic AI", url: "https://newrelic.com/platform/applied-intelligence" },
   { label: "Grafana Cloud AI Tools", url: "https://grafana.com/docs/grafana-cloud/ai-tools/" },
   { label: "Google SRE: Eliminating Toil", url: "https://sre.google/sre-book/eliminating-toil/" },

@@ -120,7 +120,9 @@ export default function Day30() {
             <Link to="/100-days/day/29" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
               <ArrowLeft size={16} /> Day 29
             </Link>
-            <span className="text-sm text-muted-foreground">Phase 4 coming soon</span>
+            <Link to="/100-days/day/31" className="inline-flex items-center gap-2 text-sm text-accent hover:underline">
+              Day 31 <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
       </article>

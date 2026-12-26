@@ -109,7 +109,7 @@ export default function Day63() {
                     <h4 className="text-sm font-semibold text-foreground">Haystack</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Engineering analytics for GitHub teams.</p>
+                  <p className="text-xs text-muted-foreground">Delivery tracking and reporting across Jira and Git.</p>
                 </a>
               </div>
             </section>

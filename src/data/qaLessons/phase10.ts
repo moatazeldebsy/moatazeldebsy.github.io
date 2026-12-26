@@ -11,7 +11,7 @@ export const phase10Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "Key Quality Metrics",
-        body: "Monitor metrics that drive business value: Change Failure Rate, Mean Time to Recovery (MTTR), and Test Cycle Time."
+        body: "Monitor metrics that drive business value: Change Failure Rate, Failed Deployment Recovery Time, and Test Cycle Time."
       },
       {
         heading: "Visualizing Quality",
@@ -20,7 +20,7 @@ export const phase10Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "DORA: Quality Metrics", url: "https://dora.dev" },
-      { label: "Accelerate by Nicole Forsgren", url: "https://itrevolution.com/book/accelerate/" }
+      { label: "Accelerate by Nicole Forsgren", url: "https://itrevolution.com/product/accelerate/" }
     ],
     action: "Identify the top three metrics your team tracks today and evaluate if they measure outputs or outcomes."
   },
@@ -28,9 +28,9 @@ export const phase10Lessons: Record<number, QaLesson> = {
     intro: "The DORA metrics are the industry standard for measuring software delivery performance. Quality practices are the foundation that allows teams to move fast without breaking things.",
     sections: [
       {
-        heading: "The Four Key Metrics",
-        body: "Deployment Frequency, Lead Time for Changes, Change Failure Rate, and MTTR. High-performing teams excel at all four.",
-        points: ["Quality affects Change Failure Rate directly", "Automation improves Lead Time", "Observability reduces MTTR"]
+        heading: "The Five Metrics",
+        body: "Deployment Frequency, Lead Time for Changes, Failed Deployment Recovery Time (formerly MTTR), Change Failure Rate, and Deployment Rework Rate. Look at them together, never one alone.",
+        points: ["Quality affects Change Failure Rate directly", "Automation improves Lead Time", "Observability shortens recovery time"]
       },
       {
         heading: "Stability vs. Throughput",
@@ -135,7 +135,7 @@ export const phase10Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "ISTQB: Economics of Testing", url: "https://www.istqb.org" },
-      { label: "DORA: ROI of DevOps", url: "https://dora.dev/publications/" }
+      { label: "DORA: ROI of DevOps", url: "https://dora.dev/research/publications/" }
     ],
     action: "Estimate the total cost (hours * rate) of a recent production incident, including fix time and support effort."
   },
@@ -202,7 +202,7 @@ export const phase10Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "Etsy: Debriefing Facilitation", url: "https://codeascraft.com/2012/05/22/blameless-postmortems/" },
+      { label: "Etsy: Debriefing Facilitation", url: "https://www.etsy.com/codeascraft/blameless-postmortems/" },
       { label: "Google SRE: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/" }
     ],
     action: "Schedule a 'Mini-Retro' after your next release specifically focused on what went well and what didn't regarding quality."

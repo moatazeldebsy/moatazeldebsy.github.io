@@ -42,13 +42,13 @@ export const phase7Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "k6 Documentation", url: "https://k6.io/docs/" },
-      { label: "k6 Examples", url: "https://github.com/grafana/k6-learn" }
+      { label: "k6 Documentation", url: "https://grafana.com/docs/k6/latest/" },
+      { label: "k6 Examples", url: "https://grafana.com/docs/k6/latest/examples/" }
     ],
     action: "Install k6 and run a simple 10-VU load test against a non-production endpoint. What was the median response time?"
   },
   63: {
-    intro: "JMeter and Gatling are the heavyweights of the performance testing world. JMeter is the classic GUI-based tool, while Gatling offers a powerful Scala/Java DSL for high-throughput testing.",
+    intro: "JMeter and Gatling are the heavyweights of the performance testing world. JMeter is the classic GUI-based tool, while Gatling offers code-based tests in Java, Kotlin, Scala, JavaScript or TypeScript for high-throughput testing.",
     sections: [
       {
         heading: "Apache JMeter",
@@ -57,7 +57,7 @@ export const phase7Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "Gatling",
-        body: "Gatling is built on Akka and Netty, making it extremely efficient at simulating thousands of concurrent users with minimal hardware.",
+        body: "Gatling is built on Netty with a non-blocking engine, making it extremely efficient at simulating thousands of concurrent users with minimal hardware.",
         points: ["DSL: code-based test definitions", "High performance: asynchronous architecture", "Rich HTML reports"]
       },
       {
@@ -67,7 +67,7 @@ export const phase7Lessons: Record<number, QaLesson> = {
     ],
     resources: [
       { label: "Apache JMeter Documentation", url: "https://jmeter.apache.org/" },
-      { label: "Gatling Documentation", url: "https://gatling.io/docs/" }
+      { label: "Gatling Documentation", url: "https://docs.gatling.io/" }
     ],
     action: "Compare the 'getting started' guide for JMeter and Gatling. Which one fits your team's skillset better?"
   },
@@ -112,7 +112,7 @@ export const phase7Lessons: Record<number, QaLesson> = {
       }
     ],
     resources: [
-      { label: "web.dev: Core Web Vitals", url: "https://web.dev/vitals/" },
+      { label: "web.dev: Core Web Vitals", url: "https://web.dev/articles/vitals" },
       { label: "PageSpeed Insights", url: "https://pagespeed.web.dev/" }
     ],
     action: "Run a Lighthouse report on your homepage. What is your 'Performance' score and your LCP value?"
@@ -127,7 +127,7 @@ export const phase7Lessons: Record<number, QaLesson> = {
       },
       {
         heading: "Trend Tracking",
-        body: "Automated tools can compare current test results with the 'master' branch, alerting you if performance drops by more than a certain percentage."
+        body: "Automated tools can compare current test results with the main branch, alerting you if performance drops by more than a certain percentage."
       },
       {
         heading: "Smoke Performance Tests",

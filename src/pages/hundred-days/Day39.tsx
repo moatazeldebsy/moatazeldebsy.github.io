@@ -142,7 +142,7 @@ export default function Day39() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://slsa.dev/spec/v1.0/"
+                    href="https://slsa.dev/spec/v1.2/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -153,7 +153,7 @@ export default function Day39() {
                 </li>
                 <li>
                   <a
-                    href="https://docs.github.com/en/actions/security-guides/security-hardening-for-github-actions"
+                    href="https://docs.github.com/en/actions/reference/security/secure-use"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -164,7 +164,7 @@ export default function Day39() {
                 </li>
                 <li>
                   <a
-                    href="https://owasp.org/www-project-top-10-ci-cd-security-risks/"
+                    href="https://owasp.org/projects/top-10-cicd-security-risks"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

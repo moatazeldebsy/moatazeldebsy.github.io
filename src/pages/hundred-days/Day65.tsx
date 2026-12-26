@@ -96,28 +96,28 @@ export default function Day65() {
                   <p className="text-xs text-muted-foreground">Cloud development environments in GitHub.</p>
                 </a>
                 <a
-                  href="https://www.gitpod.io"
+                  href="https://coder.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Gitpod</h4>
+                    <h4 className="text-sm font-semibold text-foreground">Coder</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Automated, ready-to-code development environments.</p>
+                  <p className="text-xs text-muted-foreground">Self-hosted cloud development environments.</p>
                 </a>
                 <a
-                  href="https://devpod.sh"
+                  href="https://containers.dev"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">DevPod</h4>
+                    <h4 className="text-sm font-semibold text-foreground">Dev Containers</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Open-source dev environments as code.</p>
+                  <p className="text-xs text-muted-foreground">Open standard for defining dev environments as code.</p>
                 </a>
                 <a
                   href="https://www.jetify.com/devbox"
@@ -142,13 +142,13 @@ export default function Day65() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://www.gitpod.io/docs"
+                    href="https://coder.com/docs"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
                   >
                     <ExternalLink size={13} />
-                    Gitpod Documentation
+                    Coder Documentation
                   </a>
                 </li>
                 <li>
@@ -164,13 +164,13 @@ export default function Day65() {
                 </li>
                 <li>
                   <a
-                    href="https://devpod.sh/docs/what-is-devpod"
+                    href="https://containers.dev/overview"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
                   >
                     <ExternalLink size={13} />
-                    DevPod Documentation
+                    Dev Containers Overview
                   </a>
                 </li>
               </ul>

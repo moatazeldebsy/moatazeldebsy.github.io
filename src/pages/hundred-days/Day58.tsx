@@ -84,13 +84,13 @@ export default function Day58() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://www.jeli.io"
+                  href="https://www.pagerduty.com/platform/jeli/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Jeli</h4>
+                    <h4 className="text-sm font-semibold text-foreground">PagerDuty Jeli</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
                   <p className="text-xs text-muted-foreground">Post-incident analysis and organizational learning platform.</p>
@@ -108,16 +108,16 @@ export default function Day58() {
                   <p className="text-xs text-muted-foreground">Incident management with built-in post-mortems.</p>
                 </a>
                 <a
-                  href="https://www.blameless.com"
+                  href="https://firehydrant.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
                 >
                   <div className="flex items-center justify-between mb-1">
-                    <h4 className="text-sm font-semibold text-foreground">Blameless</h4>
+                    <h4 className="text-sm font-semibold text-foreground">FireHydrant</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">SRE and incident management platform.</p>
+                  <p className="text-xs text-muted-foreground">Alerting, on-call, and incident management platform.</p>
                 </a>
               </div>
             </section>

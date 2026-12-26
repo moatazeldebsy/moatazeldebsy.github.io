@@ -84,7 +84,7 @@ export default function Day49() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 <a
-                  href="https://terragrunt.gruntwork.io"
+                  href="https://terragrunt.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -108,7 +108,7 @@ export default function Day49() {
                   <p className="text-xs text-muted-foreground">IaC management platform with policies, drift detection, and workflows.</p>
                 </a>
                 <a
-                  href="https://www.env0.com"
+                  href="https://www.envzero.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -142,7 +142,7 @@ export default function Day49() {
               <ul className="space-y-2">
                 <li>
                   <a
-                    href="https://terragrunt.gruntwork.io/docs/"
+                    href="https://docs.terragrunt.com/getting-started/quick-start/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -164,7 +164,7 @@ export default function Day49() {
                 </li>
                 <li>
                   <a
-                    href="https://gruntwork.io/infrastructure-as-code-library/"
+                    href="https://www.gruntwork.io/platform/iac-library"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

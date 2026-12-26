@@ -23,7 +23,7 @@ const tools = [
 
 const resources = [
   { label: "DevEx: What Actually Drives Productivity (ACM Queue)", url: "https://dl.acm.org/doi/10.1145/3595878" },
-  { label: "SPACE Framework Paper (arXiv)", url: "https://arxiv.org/abs/2404.18590" },
+  { label: "SPACE Framework Paper (ACM Queue)", url: "https://queue.acm.org/detail.cfm?id=3454124" },
   { label: "The Developer Experience Book", url: "https://dx.addy.ie/" },
 ];
 

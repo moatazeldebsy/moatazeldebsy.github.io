@@ -93,7 +93,7 @@ export default function Day53() {
                     <h4 className="text-sm font-semibold text-foreground">Jaeger</h4>
                     <ExternalLink size={14} className="text-muted-foreground group-hover:text-accent transition-colors" />
                   </div>
-                  <p className="text-xs text-muted-foreground">Open-source distributed tracing platform by Uber.</p>
+                  <p className="text-xs text-muted-foreground">Open-source distributed tracing platform and CNCF project, now built on OpenTelemetry.</p>
                 </a>
                 <a
                   href="https://zipkin.io"
@@ -164,7 +164,7 @@ export default function Day53() {
                 </li>
                 <li>
                   <a
-                    href="https://www.honeycomb.io/distributed-tracing"
+                    href="https://www.honeycomb.io/platform/distributed-tracing"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

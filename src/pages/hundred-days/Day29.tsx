@@ -10,7 +10,7 @@ const platformAPIDesignPrinciples = [
 ];
 
 const contractTypes = [
-  { type: "Resource Contracts", desc: "Define what developers can request: 'I need a PostgreSQL database with 10GB storage'", example: "Kubernetes CRDs, Crossplane Claims, Terraform modules" },
+  { type: "Resource Contracts", desc: "Define what developers can request: 'I need a PostgreSQL database with 10GB storage'", example: "Kubernetes CRDs, Crossplane composite resources, Terraform modules" },
   { type: "Service Level Contracts", desc: "Define what the platform promises: 'Databases will be provisioned within 5 minutes'", example: "SLOs, SLAs, platform guarantees" },
   { type: "Interface Contracts", desc: "Define how services interact with the platform: API specs, CLI commands, UI workflows", example: "OpenAPI specs, CLI documentation, SDK types" },
   { type: "Migration Contracts", desc: "Define how breaking changes are communicated and managed over time", example: "Deprecation timelines, migration guides, backward compatibility windows" },

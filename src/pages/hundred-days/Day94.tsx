@@ -59,8 +59,8 @@ export default function Day94() {
               <h2 className="text-xl font-semibold text-foreground mb-3">Patterns & Practices</h2>
               <div className="grid gap-3">
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
-                  <h4 className="text-sm font-semibold text-foreground mb-1">AI Code Generation</h4>
-                  <p className="text-sm text-muted-foreground">AI tools that generate platform configurations, IaC, and pipeline definitions.</p>
+                  <h4 className="text-sm font-semibold text-foreground mb-1">AI Agents & MCP</h4>
+                  <p className="text-sm text-muted-foreground">Agents that generate configuration and act on the platform through the Model Context Protocol, within the same guardrails as people.</p>
                 </div>
                 <div className="p-4 rounded-xl bg-secondary/50 border border-border">
                   <h4 className="text-sm font-semibold text-foreground mb-1">Self-Healing Platforms</h4>

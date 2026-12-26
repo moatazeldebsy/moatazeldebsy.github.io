@@ -48,7 +48,7 @@ export const phase2Lessons: Record<number, QaLesson> = {
       { heading: "Data Seeding Strategies", body: "Decide whether to seed data via APIs, DB scripts, or by creating it during test setup.", points: ["Speed vs. realism", "Data isolation between tests", "Cleanup and reset procedures"] },
       { heading: "Test Data Tools", body: "Use libraries to generate fake data or tools to manage database state." },
     ],
-    resources: [{ label: "Testcontainers", url: "https://www.testcontainers.org" }, { label: "Faker.js", url: "https://fakerjs.dev" }],
+    resources: [{ label: "Testcontainers", url: "https://testcontainers.com/" }, { label: "Faker.js", url: "https://fakerjs.dev" }],
     action: "Audit your current test data: how much is manual, how much is hardcoded, and how much is PII?",
   },
   16: {
@@ -58,7 +58,7 @@ export const phase2Lessons: Record<number, QaLesson> = {
       { heading: "Ephemeral Environments", body: "Create short-lived, isolated environments for every Pull Request to test changes in isolation.", points: ["Cloud scalability", "Cost optimization", "Instant feedback for developers"] },
       { heading: "Service Virtualization", body: "Use mocks and stubs to simulate external systems that are expensive or unstable." },
     ],
-    resources: [{ label: "Docker Docs", url: "https://docs.docker.com" }, { label: "WireMock", url: "https://wiremock.org" }],
+    resources: [{ label: "Docker Docs", url: "https://docs.docker.com" }, { label: "WireMock", url: "https://www.wiremock.io" }],
     action: "List the differences between your staging and production environments that could hide bugs.",
   },
   17: {

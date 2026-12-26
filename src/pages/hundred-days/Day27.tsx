@@ -25,14 +25,14 @@ const configManagementPatterns = [
 ];
 
 const tools = [
-  { name: "HashiCorp Vault", desc: "Industry-standard secrets management with dynamic secrets, encryption, and PKI.", url: "https://www.vaultproject.io" },
+  { name: "HashiCorp Vault", desc: "Industry-standard secrets management with dynamic secrets, encryption, and PKI.", url: "https://developer.hashicorp.com/vault" },
   { name: "AWS Secrets Manager", desc: "Managed secrets with automatic rotation for AWS services.", url: "https://aws.amazon.com/secrets-manager/" },
   { name: "External Secrets Operator", desc: "Kubernetes operator that syncs secrets from external stores into K8s secrets.", url: "https://external-secrets.io" },
   { name: "SOPS", desc: "Encrypts files with AWS KMS, GCP KMS, or PGP — secrets stay in Git, encrypted.", url: "https://github.com/getsops/sops" },
 ];
 
 const resources = [
-  { label: "HashiCorp Vault Getting Started", url: "https://developer.hashicorp.com/vault/tutorials/getting-started" },
+  { label: "HashiCorp Vault Getting Started", url: "https://developer.hashicorp.com/vault/tutorials/get-started" },
   { label: "External Secrets Operator Docs", url: "https://external-secrets.io/latest/" },
   { label: "12-Factor App - Config", url: "https://12factor.net/config" },
 ];

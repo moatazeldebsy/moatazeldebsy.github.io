@@ -153,7 +153,7 @@ export default function Day71() {
                 </li>
                 <li>
                   <a
-                    href="https://semgrep.dev/docs/"
+                    href="https://docs.semgrep.dev/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -164,7 +164,7 @@ export default function Day71() {
                 </li>
                 <li>
                   <a
-                    href="https://owasp.org/www-project-devsecops-guideline/"
+                    href="https://owasp.org/projects/devsecops-guideline"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

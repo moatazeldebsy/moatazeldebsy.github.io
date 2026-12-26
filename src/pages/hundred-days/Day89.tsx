@@ -140,7 +140,7 @@ export default function Day89() {
                 </li>
                 <li>
                   <a
-                    href="https://resources.github.com/innersource/fundamentals/"
+                    href="https://github.com/resources/articles/innersource"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

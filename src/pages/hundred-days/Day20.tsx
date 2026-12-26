@@ -36,7 +36,7 @@ const handsOnChecklist = [
 
 const resources = [
   { label: "Backstage Getting Started", url: "https://backstage.io/docs/getting-started/" },
-  { label: "Port Quickstart", url: "https://docs.getport.io/quickstart" },
+  { label: "Port Quickstart", url: "https://docs.port.io/getting-started/overview/" },
   { label: "CNCF Developer Portal Landscape", url: "https://internaldeveloperplatform.org/developer-portals/" },
   { label: "Backstage Community", url: "https://backstage.io/community" },
 ];

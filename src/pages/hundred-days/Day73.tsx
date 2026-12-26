@@ -120,7 +120,7 @@ export default function Day73() {
                   <p className="text-xs text-muted-foreground">Container image vulnerability scanning.</p>
                 </a>
                 <a
-                  href="https://www.chainguard.dev/chainguard-images"
+                  href="https://www.chainguard.dev/products/containers"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-4 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors group"
@@ -164,7 +164,7 @@ export default function Day73() {
                 </li>
                 <li>
                   <a
-                    href="https://edu.chainguard.dev"
+                    href="https://www.chainguard.dev/docs"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"

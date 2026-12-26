@@ -164,7 +164,7 @@ export default function Day32() {
                 </li>
                 <li>
                   <a
-                    href="https://fluxcd.io/docs/"
+                    href="https://fluxcd.io/flux/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
@@ -175,13 +175,13 @@ export default function Day32() {
                 </li>
                 <li>
                   <a
-                    href="https://github.com/gitops-working-group/gitops-working-group"
+                    href="https://github.com/open-gitops"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-sm text-accent hover:underline"
                   >
                     <ExternalLink size={13} />
-                    GitOps Working Group
+                    OpenGitOps on GitHub
                   </a>
                 </li>
               </ul>

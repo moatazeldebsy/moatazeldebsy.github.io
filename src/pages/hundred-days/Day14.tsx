@@ -50,7 +50,7 @@ const scaffoldingTools = [
   { name: "Backstage Software Templates", desc: "Built-in scaffolding with multi-step wizards, parameter validation, and catalog registration.", url: "https://backstage.io/docs/features/software-templates/" },
   { name: "Cookiecutter", desc: "Language-agnostic project templating tool. Great for simpler use cases or non-Backstage environments.", url: "https://cookiecutter.readthedocs.io" },
   { name: "Yeoman", desc: "Node.js scaffolding ecosystem with a rich library of generators for various frameworks.", url: "https://yeoman.io" },
-  { name: "Proton", desc: "AWS-native service templating integrated with AWS infrastructure provisioning.", url: "https://aws.amazon.com/proton/" },
+  { name: "Copier", desc: "Project templating that can also update existing projects when the template changes.", url: "https://copier.readthedocs.io/en/stable/" },
 ];
 
 const goldenPathTips = [
