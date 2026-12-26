@@ -145,6 +145,13 @@ const workWithMe = [
     href: "/100-days/qa",
     cta: "Start the journey",
   },
+  {
+    icon: MessageSquare,
+    title: "Mentoring and consultation",
+    desc: "1:1 mentoring for engineers and new managers, and a second opinion for teams on test strategy, CI/CD and quality gates.",
+    href: "/work-with-me",
+    cta: "See how I can help",
+  },
 ];
 
 export default function QualityEngineering() {

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 export default function Day1() {
   return (
@@ -187,6 +188,8 @@ export default function Day1() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={1} />
 
             {/* Tip */}
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">

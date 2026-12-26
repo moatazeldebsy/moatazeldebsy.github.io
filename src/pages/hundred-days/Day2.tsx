@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const keyPrinciples = [
   { term: "Fast Feedback Loops", definition: "Developers should see the results of their work in seconds, not hours. This includes build times, test execution, deployment previews, and code review turnaround." },
@@ -156,6 +157,8 @@ export default function Day2() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={2} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

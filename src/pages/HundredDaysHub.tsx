@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Rocket, FlaskConical } from "lucide-react";
+import { ArrowLeft, ArrowRight, Rocket, FlaskConical, Handshake, Sparkles, Users } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { TaughtBy } from "@/components/AuthorNote";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import { SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 import { AVAILABLE_DAYS } from "@/components/hundred-days/DayCard";
+import { AI_AVAILABLE_DAYS } from "@/data/hundredDaysAiData";
+import { EM_AVAILABLE_DAYS } from "@/data/hundredDaysEmData";
+import { FDE_AVAILABLE_DAYS } from "@/data/hundredDaysFdeData";
 import { QA_AVAILABLE_DAYS } from "@/data/hundredDaysQaData";
 
 const tracks = [
@@ -21,6 +24,27 @@ const tracks = [
     title: "Quality Engineering & Test Automation",
     description: "From QA foundations to quality leadership — test strategy, UI and API automation, contract testing, mobile, performance, security and AI in testing.",
     published: QA_AVAILABLE_DAYS.length,
+  },
+  {
+    to: "/100-days/ai",
+    icon: Sparkles,
+    title: "AI Engineering",
+    description: "Build reliable software with AI models — prompts, RAG, tools and MCP, agents, evals, security and running AI in production.",
+    published: AI_AVAILABLE_DAYS.length,
+  },
+  {
+    to: "/100-days/fde",
+    icon: Handshake,
+    title: "Forward Deployed Engineering",
+    description: "Make software succeed at the customer — discovery, scoping, integrations, AI deployments, security, adoption and feedback to the product.",
+    published: FDE_AVAILABLE_DAYS.length,
+  },
+  {
+    to: "/100-days/em",
+    icon: Users,
+    title: "Engineering Management",
+    description: "Lead people and deliver through a team — 1:1s, feedback, growth, hiring, planning, technical leadership and leading through change.",
+    published: EM_AVAILABLE_DAYS.length,
   },
 ];
 
@@ -42,7 +66,7 @@ export default function HundredDaysHub() {
           </div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 leading-tight">100 Days</h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            Two structured, hands-on tracks. Pick one and learn a little every day.
+            Five structured, hands-on tracks. Pick one and learn a little every day.
           </p>
           <TaughtBy />
         </div>
@@ -54,7 +78,7 @@ export default function HundredDaysHub() {
             <Link
               key={t.to}
               to={t.to}
-              className="group p-8 rounded-2xl bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col"
+              className="group md:last:odd:col-span-2 p-8 rounded-2xl bg-card border border-border hover:border-accent/50 transition-all duration-300 hover:shadow-lg hover:shadow-accent/5 flex flex-col"
             >
               <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6">
                 <t.icon size={24} className="text-accent" />

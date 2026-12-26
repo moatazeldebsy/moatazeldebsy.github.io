@@ -102,7 +102,7 @@ export default function HeroSection() {
               Also: creator of an{" "}
               <Link to="/platform" className="text-accent underline underline-offset-4">open-source platform template</Link>, author of the{" "}
               <a href="#speaking" className="text-accent underline underline-offset-4">Mobile DevOps Playbook</a>, and teacher of{" "}
-              <Link to="/100-days" className="text-accent underline underline-offset-4">200 free lessons</Link>.
+              <Link to="/100-days" className="text-accent underline underline-offset-4">500 free lessons</Link>.
             </p>
 
             <div className="flex items-center gap-5 opacity-0 animate-fade-up" style={{ animationDelay: "0.75s" }}>

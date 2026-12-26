@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Cloud } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const multiCloudDrivers = [
   { driver: "Regulatory Compliance", desc: "Data residency laws may require workloads in specific regions or providers." },
@@ -113,6 +114,8 @@ export default function Day28() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={28} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

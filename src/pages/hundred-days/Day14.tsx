@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const templateBenefits = [
   { title: "Consistency", desc: "Every new service starts with the same structure, CI/CD pipeline, security scanning, and documentation." },
@@ -177,6 +178,8 @@ export default function Day14() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={14} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

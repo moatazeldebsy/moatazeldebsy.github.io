@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const elements = [
   { title: "Champion Charter", desc: "A written agreement: what champions do (give feedback, run training, file issues), the time commitment (e.g. 4h/week protected), and what they get back (recognition, budget, career signal)." },
@@ -87,6 +88,8 @@ export default function Day83() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={83} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

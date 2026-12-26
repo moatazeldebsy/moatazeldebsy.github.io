@@ -15,11 +15,12 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { label: "Experience", href: "#experience" },
-  { label: "Speaking", href: "#speaking" },
+  { label: "Speaking", href: "/speaking", isRoute: true },
   { label: "Blog", href: "#blog" },
   { label: "100 Days", href: "/100-days", isRoute: true, icon: GraduationCap, badge: "New" },
   { label: "Platform", href: "/platform", isRoute: true },
   { label: "Quality", href: "/qa", isRoute: true },
+  { label: "Work with me", href: "/work-with-me", isRoute: true },
 ];
 
 /** Label markup shared by the desktop nav and the mobile menu. */
@@ -82,7 +83,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {navItems.map((item) => {
               const active = isActive(item);
               return item.isRoute ? (

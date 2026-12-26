@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const ownershipPrinciples = [
   { title: "Every Service Has an Owner", desc: "No orphan services. Every component in your catalog must have a team or individual responsible for it." },
@@ -130,6 +131,8 @@ export default function Day13() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={13} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

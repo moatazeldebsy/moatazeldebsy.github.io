@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const phases = [
   { phase: "Crawl (Weeks 1–4)", desc: "Pilot with 1–2 willing teams. Set up Copilot Business, baseline metrics (PR cycle time, lines reviewed, satisfaction). Document early wins and friction." },
@@ -87,6 +88,8 @@ export default function Day68() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={68} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

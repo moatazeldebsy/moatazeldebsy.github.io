@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Database } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const dbAsServiceFeatures = [
   { feature: "One-Click Provisioning", desc: "Developers request a database and get it in minutes — no tickets, no waiting." },
@@ -118,6 +119,8 @@ export default function Day26() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={26} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

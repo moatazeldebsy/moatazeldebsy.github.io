@@ -26,13 +26,21 @@ const pages: [path: string, heading: string][] = [
   ["/", "I help developers ship faster"],
   ["/platform", "Internal Developer Platform template"],
   ["/qa", "Quality engineered"],
+  ["/work-with-me", "Practical help with platform"],
+  ["/speaking", "Talks and workshops"],
   ["/hub", "Platform Engineering Hub"],
   ["/hub/cheatsheets/kubectl", "kubectl Essentials"],
   ["/100-days", "100 Days"],
   ["/100-days/platform", "100 Days of"],
   ["/100-days/qa", "100 Days of"],
+  ["/100-days/ai", "100 Days of AI Engineering"],
+  ["/100-days/fde", "100 Days of Forward Deployed Engineering"],
+  ["/100-days/em", "100 Days of Engineering Management"],
   ["/100-days/day/1", "What is Platform Engineering?"],
   ["/100-days/qa/day/1", "What is Quality Engineering?"],
+  ["/100-days/ai/day/3", "Your First API Call"],
+  ["/100-days/fde/day/10", "Your First Engagement Brief"],
+  ["/100-days/em/day/5", "1:1s That Are Worth the Time"],
 ];
 
 for (const [path, heading] of pages) {
@@ -69,7 +77,7 @@ test("projects still show when GitHub refuses requests", async ({ page }) => {
 
 test("each main page has its own sharing image", async ({ page, request }) => {
   const images = new Set<string>();
-  const paths = ["/", "/platform", "/qa", "/hub", "/100-days", "/100-days/platform", "/100-days/qa"];
+  const paths = ["/", "/platform", "/qa", "/work-with-me", "/speaking", "/hub", "/100-days", "/100-days/platform", "/100-days/qa", "/100-days/ai", "/100-days/fde", "/100-days/em"];
   for (const path of paths) {
     await page.goto(path);
     const url = await page.locator('meta[property="og:image"]').getAttribute("content");
@@ -111,24 +119,43 @@ test("the menu fits the screen and doesn't cover the top of the homepage", async
 
 test("each interview question shows its own answer", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#about button")).toHaveCount(4);
+  await expect(page.locator("#about button")).toHaveCount(6);
   const answer = page.locator("#about [aria-live]");
   const answers = new Set<string>();
   for (const question of await page.locator("#about button").all()) {
     await question.click();
     await expect(question).toHaveAttribute("aria-pressed", "true");
+    await expect(answer.getByRole("link")).toHaveCount(1);
     answers.add(await answer.innerText());
   }
-  expect(answers.size).toBe(4);
+  expect(answers.size).toBe(6);
 });
 
-test("every talk shows after Show all, with a picture or its event name", async ({ page }) => {
-  await page.goto("/");
-  const cards = page.locator("#speaking li a:has(.aspect-video)");
-  await expect(cards).toHaveCount(6);
-  await page.getByRole("button", { name: "Show all 14 talks" }).click();
+test("the speaking page lists every talk, with a picture or its event name", async ({ page }) => {
+  await page.goto("/speaking");
+  const cards = page.locator("#talks li a:has(.aspect-video)");
   await expect(cards).toHaveCount(14);
   await expect(cards.locator("img")).toHaveCount(13);
+});
+
+test("the homepage leads to all talks", async ({ page }) => {
+  await page.goto("/");
+  await page.locator("#speaking").getByRole("link", { name: "See all talks" }).click();
+  await expect(page).toHaveURL("/speaking");
+});
+
+test("organisers can copy the bio and download both photos", async ({ page, context, request }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/speaking");
+  await page.getByRole("button", { name: "Copy bio" }).click();
+  await expect(page.getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Moataz Eldebsy");
+  const photos = page.locator("#organisers a[download]");
+  await expect(photos).toHaveCount(2);
+  for (const photo of await photos.all()) {
+    const file = await request.get((await photo.getAttribute("href"))!);
+    expect(file.headers()["content-type"]).toMatch(/^image\//);
+  }
 });
 
 for (const width of [375, 1280]) {
@@ -146,7 +173,7 @@ for (const width of [375, 1280]) {
   });
 }
 
-for (const path of ["/100-days/day/42", "/100-days/qa/day/42"]) {
+for (const path of ["/100-days/day/42", "/100-days/qa/day/42", "/100-days/ai/day/2", "/100-days/fde/day/2", "/100-days/em/day/2"]) {
   test(`${path} ends with a note about the author`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByText("Written by Moataz Eldebsy")).toHaveCount(1);
@@ -206,12 +233,38 @@ test("a section link from another page stays on target while projects load", asy
     });
   });
   await page.goto("/platform");
-  await page.getByRole("navigation").first().getByRole("link", { name: "Speaking" }).click();
+  await page.getByRole("navigation").first().getByRole("link", { name: "Blog" }).click();
   await expect(page.locator("#projects h3").nth(5)).toBeAttached();
   await expect
-    .poll(() => page.locator("#speaking").evaluate((el) => Math.round(el.getBoundingClientRect().top)))
+    .poll(() => page.locator("#blog").evaluate((el) => Math.round(el.getBoundingClientRect().top)))
     .toBe(32);
 });
+
+test("each offer on the work with me page opens its own email", async ({ page }) => {
+  await page.goto("/work-with-me");
+  const offers = page.locator("#offers li");
+  await expect(offers).toHaveCount(2);
+  await expect(page.getByText("Paid", { exact: true })).toHaveCount(0);
+  const subjects = new Set<string | null>();
+  for (const offer of await offers.all()) {
+    const href = await offer.getByRole("link").getAttribute("href");
+    expect(href).toMatch(/^mailto:moatazeldebsy@gmail\.com\?/);
+    subjects.add(new URL(href!).searchParams.get("subject"));
+  }
+  expect(subjects.size).toBe(2);
+  expect(subjects).not.toContain(null);
+});
+
+for (const track of ["ai", "fde", "em"]) {
+  test(`${track} track has 100 lessons and ends on day 100`, async ({ page }) => {
+    await page.goto(`/100-days/${track}`);
+    await expect(page.getByText("100 of 100 days published")).toBeVisible();
+    await page.goto(`/100-days/${track}/day/100`);
+    await expect(page.getByText("You've completed the track")).toBeVisible();
+    await page.goto(`/100-days/${track}/day/101`);
+    await expect(page.getByText("Page not found")).toBeVisible();
+  });
+}
 
 test("an unknown address shows the not-found page", async ({ page }) => {
   await page.goto("/no-such-page");

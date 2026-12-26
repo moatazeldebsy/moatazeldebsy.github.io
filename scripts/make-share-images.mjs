@@ -29,6 +29,18 @@ const cards = [
     text: "Shift-left testing, contract testing, AI-assisted automation and mobile quality.",
   },
   {
+    file: "public/og/speaking.png",
+    eyebrow: "Speaking",
+    title: "Talks and workshops",
+    text: "AI in testing, contract testing, mobile DevOps and CI/CD.",
+  },
+  {
+    file: "public/og/work-with-me.png",
+    eyebrow: "Work with me",
+    title: "Practical help with platform and quality",
+    text: "1:1 mentoring for engineers and new managers, and consultation for teams.",
+  },
+  {
     file: "public/og/hub.png",
     eyebrow: "Free resources",
     title: "Platform Engineering Hub",
@@ -38,7 +50,7 @@ const cards = [
     file: "public/og/100-days.png",
     eyebrow: "Free curricula",
     title: "100 Days Learning Journeys",
-    text: "Platform Engineering & DevEx, and Quality Engineering & Test Automation.",
+    text: "Platform, Quality, AI and Forward Deployed Engineering, and Engineering Management.",
   },
   {
     file: "public/og/100-days-platform.png",
@@ -51,6 +63,24 @@ const cards = [
     eyebrow: "Free 100-day curriculum",
     title: "100 Days of Quality Engineering & Test Automation",
     text: "Test strategy, automation, contract testing, performance, security and AI in testing.",
+  },
+  {
+    file: "public/og/100-days-ai.png",
+    eyebrow: "Free 100-day curriculum",
+    title: "100 Days of AI Engineering",
+    text: "Prompts, RAG, tools and MCP, agents, evals, security and production.",
+  },
+  {
+    file: "public/og/100-days-fde.png",
+    eyebrow: "Free 100-day curriculum",
+    title: "100 Days of Forward Deployed Engineering",
+    text: "Discovery, scoping, integrations, AI deployments, security and adoption.",
+  },
+  {
+    file: "public/og/100-days-em.png",
+    eyebrow: "Free 100-day curriculum",
+    title: "100 Days of Engineering Management",
+    text: "1:1s, feedback, growth, hiring, delivery, technical leadership and change.",
   },
 ];
 

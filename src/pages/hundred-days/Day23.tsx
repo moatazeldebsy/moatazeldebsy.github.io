@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Zap } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const selfServiceCapabilities = [
   { capability: "Environment Provisioning", desc: "Spin up dev/staging environments on demand without waiting for ops.", example: "\"Create a new staging environment\" → Kubernetes namespace + DB + secrets in 5 minutes" },
@@ -104,6 +105,8 @@ export default function Day23() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={23} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

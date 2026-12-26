@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const adoptionPhases = [
   { phase: "Phase 1: Seed", desc: "Get 1-2 champion teams to adopt the portal. Solve their most painful problem first. Their success becomes your case study.", timeline: "Weeks 1–4" },
@@ -123,6 +124,8 @@ export default function Day19() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={19} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

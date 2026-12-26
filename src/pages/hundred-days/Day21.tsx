@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Layers } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const idpLayers = [
   { layer: "Developer Portal", desc: "The UI layer — where developers interact with the platform. Service catalogs, templates, docs, and dashboards.", examples: "Backstage, Port, Cortex" },
@@ -112,6 +113,8 @@ export default function Day21() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={21} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

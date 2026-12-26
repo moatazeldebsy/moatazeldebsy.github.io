@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Server } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const environmentTypes = [
   { type: "Local Development", purpose: "Fast iteration on individual developer machines", challenges: "Parity with prod, dependency management, resource constraints" },
@@ -116,6 +117,8 @@ export default function Day25() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={25} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

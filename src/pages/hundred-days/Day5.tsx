@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const visionComponents = [
   { term: "Platform Mission Statement", definition: "A concise statement of why your platform exists, who it serves, and what outcomes it enables. This becomes the north star for every decision the platform team makes." },
@@ -162,6 +163,8 @@ export default function Day5() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={5} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

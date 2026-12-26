@@ -23,12 +23,25 @@ const days = Array.from({ length: 100 }, (_, i) => i + 1);
 const routes = {
   platform: "src/pages/PlatformOSS.tsx",
   qa: "src/pages/QualityEngineering.tsx",
+  speaking: "src/pages/Speaking.tsx",
+  "work-with-me": "src/pages/WorkWithMe.tsx",
   hub: "src/pages/Hub.tsx",
   "100-days": "src/pages/HundredDaysHub.tsx",
   "100-days/platform": "src/pages/HundredDays.tsx",
   "100-days/qa": "src/pages/HundredDaysQA.tsx",
+  "100-days/ai": "src/pages/HundredDaysAI.tsx",
+  "100-days/fde": "src/pages/HundredDaysFDE.tsx",
+  "100-days/em": "src/pages/HundredDaysEM.tsx",
   "100-days-qa": "src/pages/HundredDaysQA.tsx",
   ...Object.fromEntries(slugs.map((s) => [`hub/cheatsheets/${s}`, "src/pages/CheatSheetDetail.tsx"])),
+  // Tracks that are still being written: only the days that already have a lesson.
+  ...Object.fromEntries(
+    Object.entries({ ai: "AiLessonPage", fde: "FdeLessonPage", em: "EmLessonPage" }).flatMap(([track, page]) =>
+      Object.keys(pageMeta)
+        .filter((path) => path.startsWith(`/100-days/${track}/day/`))
+        .map((path) => [path.slice(1), `src/components/hundred-days/${page}.tsx`]),
+    ),
+  ),
   ...Object.fromEntries(
     days.flatMap((d) => [
       [`100-days/day/${d}`, `src/pages/hundred-days/Day${d}.tsx`],

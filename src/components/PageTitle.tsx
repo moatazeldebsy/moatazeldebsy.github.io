@@ -10,7 +10,7 @@ export default function PageTitle() {
     if (pathname === firstPath.current) return;
     firstPath.current = "";
     let current = true;
-    // Loaded on demand: it includes the text of 200 lessons.
+    // Loaded on demand: it includes the text of 500 lessons.
     import("@/data/pageMeta").then(({ pageMeta, notFoundMeta }) => {
       if (!current) return;
       const meta = pageMeta[pathname.replace(/(.)\/$/, "$1")] ?? notFoundMeta;

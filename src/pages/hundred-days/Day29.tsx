@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, FileCode } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const platformAPIDesignPrinciples = [
   { principle: "Developer-First Design", desc: "APIs should be intuitive for application developers, not just infrastructure engineers." },
@@ -114,6 +115,8 @@ export default function Day29() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={29} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

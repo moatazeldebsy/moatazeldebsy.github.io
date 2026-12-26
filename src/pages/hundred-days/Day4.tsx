@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const keyConcepts = [
   { term: "Conway's Law", definition: "Organizations which design systems are constrained to produce designs which are copies of the communication structures of these organizations. — Melvin Conway, 1967" },
@@ -180,6 +181,8 @@ export default function Day4() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={4} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

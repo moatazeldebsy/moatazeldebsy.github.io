@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Route } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const goldenPathPrinciples = [
   { principle: "Opinionated but Not Mandatory", desc: "Golden paths are strongly recommended defaults, not enforced mandates. Developers can deviate when they have a good reason." },
@@ -113,6 +114,8 @@ export default function Day22() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={22} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

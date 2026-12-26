@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const docsAsCodePrinciples = [
   { title: "Docs Live With Code", desc: "Documentation resides in the same repo as the code it describes. PRs update both code and docs atomically." },
@@ -148,6 +149,8 @@ export default function Day16() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={16} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

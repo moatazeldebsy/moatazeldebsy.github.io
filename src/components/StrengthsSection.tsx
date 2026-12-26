@@ -25,7 +25,7 @@ const strengths = [
     title: "Speaker and teacher",
     text: "I share what I learn on stage, in the Mobile DevOps Playbook and in free courses.",
     link: "Watch my talks",
-    to: "/#speaking",
+    to: "/speaking",
   },
 ];
 

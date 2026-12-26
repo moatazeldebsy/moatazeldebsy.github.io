@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, KeyRound } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const secretsChallenges = [
   "Secrets scattered across .env files, CI variables, and Slack messages",
@@ -137,6 +138,8 @@ export default function Day27() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={27} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

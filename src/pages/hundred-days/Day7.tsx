@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, Wrench, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const loadTypes = [
   { type: "Intrinsic Cognitive Load", desc: "The inherent complexity of the task itself — understanding business logic, algorithms, or domain rules. This is unavoidable and should be the primary focus of a developer's mental energy.", example: "Designing a pricing engine that handles discounts, taxes, and currency conversion." },
@@ -156,6 +157,8 @@ export default function Day7() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={7} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

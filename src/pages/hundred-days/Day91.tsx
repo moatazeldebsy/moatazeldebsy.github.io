@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const useCases = [
   { title: "Unit Test Generation", desc: "Feed the LLM a function + its types. Get a baseline of happy-path and edge-case unit tests in seconds. Best ROI for green-field code." },
@@ -88,6 +89,8 @@ export default function Day91() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={91} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

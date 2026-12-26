@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink, CheckCircle } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const phaseRecap = [
   { day: 1, title: "What is Platform Engineering?", takeaway: "Platform Engineering is the discipline of building Internal Developer Platforms to reduce cognitive load and accelerate delivery." },
@@ -137,6 +138,8 @@ export default function Day10() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={10} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

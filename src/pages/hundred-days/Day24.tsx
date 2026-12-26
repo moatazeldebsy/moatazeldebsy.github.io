@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, ExternalLink, Workflow } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const orchestratorRoles = [
   { role: "Intent Translation", desc: "Converts developer requests ('I need a database') into infrastructure actions (Terraform apply, Helm install)." },
@@ -116,6 +117,8 @@ export default function Day24() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={24} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Lightbulb, BookOpen, ExternalLink, CheckCircle } from "lucide-react";
+import DayExtra from "@/components/hundred-days/DayExtra";
 
 const phaseRecap = [
   { day: 11, title: "What is a Developer Portal?", takeaway: "A developer portal is the front door to your platform — centralizing discovery, docs, templates, and self-service workflows." },
@@ -137,6 +138,8 @@ export default function Day20() {
                 ))}
               </ul>
             </section>
+
+            <DayExtra day={20} />
 
             <div className="flex items-start gap-3 p-4 rounded-xl bg-accent/5 border border-accent/10">
               <Lightbulb size={18} className="text-accent shrink-0 mt-0.5" />

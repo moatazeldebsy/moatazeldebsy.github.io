@@ -1,6 +1,6 @@
 export interface QaLesson {
   intro: string;
-  sections: { heading: string; body: string; points?: string[] }[];
+  sections: { heading: string; body: string; points?: string[]; code?: { language: string; code: string } }[];
   resources: { label: string; url: string }[];
   action: string;
 }
