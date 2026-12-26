@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ClipboardCheck, Mail, MessagesSquare, Phone, Presentation, Users } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PhotoBanner from "@/components/PhotoBanner";
+import portrait from "@/assets/portrait.webp";
 import { SHOW_PAID_OFFERS } from "@/lib/featureFlags";
 
 const emailLink = (subject: string) =>
@@ -98,23 +98,35 @@ export default function WorkWithMe() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
 
-      <PhotoBanner>
-        <h1 className="text-4xl lg:text-[2.75rem] xl:text-5xl font-bold mb-6 leading-[1.1]">
-          Practical help with platform, quality and developer experience
-        </h1>
-        <p className="text-lg text-hero-muted max-w-xl leading-relaxed mb-8">
-          I've spent 15+ years in software and now lead two platform teams.{" "}
-          {SHOW_PAID_OFFERS
-            ? "I mentor people for free, and help teams with advice, reviews and workshops."
-            : "I mentor engineers and new managers, and advise teams that want to ship faster with fewer defects."}
-        </p>
-        <a
-          href="#offers"
-          className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
-        >
-          See how I can help <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      </PhotoBanner>
+      <section className="section-padding bg-hero text-hero-foreground pt-28 pb-12 md:pt-36 md:pb-20">
+        <div className="max-w-6xl mx-auto flex flex-col-reverse md:flex-row md:items-center md:justify-between gap-8 md:gap-12">
+          <div className="md:flex-1 md:max-w-2xl">
+            <h1 className="text-4xl lg:text-[2.75rem] xl:text-5xl font-bold mb-6 leading-[1.1]">
+              Practical help with platform, quality and developer experience
+            </h1>
+            <p className="text-lg text-hero-muted max-w-xl leading-relaxed mb-8">
+              I've spent 15+ years in software and now lead two platform teams.{" "}
+              {SHOW_PAID_OFFERS
+                ? "I mentor people for free, and help teams with advice, reviews and workshops."
+                : "I mentor engineers and new managers, and advise teams that want to ship faster with fewer defects."}
+            </p>
+            <a
+              href="#offers"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-lg bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity"
+            >
+              See how I can help <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+          <img
+            src={portrait}
+            alt="Portrait of Moataz Eldebsy"
+            width={800}
+            height={800}
+            fetchPriority="high"
+            className="w-44 h-44 md:w-64 md:h-64 lg:w-96 lg:h-96 shrink-0 rounded-3xl object-cover dark:brightness-90"
+          />
+        </div>
+      </section>
 
       <section id="offers" className="py-12 md:py-16 section-padding bg-section-alt">
         <div className="max-w-6xl mx-auto">

@@ -17,8 +17,8 @@ export default function PhotoBanner({ children }: { children: ReactNode }) {
         <img
           src={stagePhoto}
           alt="Moataz Eldebsy giving a talk on stage"
-          width={800}
-          height={1040}
+          width={1280}
+          height={1664}
           fetchPriority="high"
           className="h-full w-[114%] max-w-none -ml-[14%] md:w-full md:ml-0 object-cover object-[50%_12%] md:object-[45%_12%] dark:brightness-[0.82]"
         />

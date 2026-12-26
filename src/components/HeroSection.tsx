@@ -1,6 +1,6 @@
 import { ArrowDown, Github, Linkedin, BookOpen, Download } from "lucide-react";
 import { Link } from "react-router-dom";
-import stagePhoto from "@/assets/stage.webp";
+import stagePhoto from "@/assets/stage-react-day.webp";
 import { SHOW_CV_DOWNLOAD, SHOW_SUBSTACK_CTA } from "@/lib/featureFlags";
 
 export default function HeroSection() {
@@ -20,11 +20,11 @@ export default function HeroSection() {
       <div className="hero-photo relative -mx-6 h-80 shrink-0 overflow-hidden md:absolute md:inset-y-0 md:right-0 md:mx-0 md:h-auto md:w-1/2 opacity-0 animate-fade-in" style={{ animationDelay: "0.1s" }}>
         <img
           src={stagePhoto}
-          alt="Moataz Eldebsy giving a talk on stage"
-          width={800}
-          height={1040}
+          alt="Moataz Eldebsy speaking on stage at React Day Berlin"
+          width={1050}
+          height={1200}
           fetchPriority="high"
-          className="h-full w-[114%] max-w-none -ml-[14%] md:w-full md:ml-0 object-cover object-[50%_12%] md:object-[45%_12%] dark:brightness-[0.82]"
+          className="h-full w-[122%] max-w-none -ml-[12%] md:w-full md:ml-0 object-cover object-[50%_12%] md:object-[33%_0%] lg:object-[0%_0%] dark:brightness-[0.82]"
         />
       </div>
 
